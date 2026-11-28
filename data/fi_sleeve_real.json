@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2026-11-28T00:02:50.632891",
+  "refreshedAt": "2026-11-28T13:13:43.898780",
   "source": "Reconstruido desde 12 statements oficiales de Pershing (jul-2025 a jun-2026) + transacciones reales NetX360/Pershing (Modified Dietz mensual). Jul-2026 en adelante: pipeline V2 diario.",
   "sleeve": "Fixed Income",
   "benchmark": "AGG (IUAG.L UCITS Acc)",
@@ -6532,48 +6532,48 @@
     },
     {
       "date": "2026-11-28",
-      "mv_usd": 11435086.322077999,
+      "mv_usd": 11449589.723658001,
       "holdings": [
         {
           "ticker": "MANIG",
           "qty": 16621.485,
-          "price": 124.02,
-          "mv": 2061396.5697,
+          "price": 124.2,
+          "mv": 2064388.4370000002,
           "source": "daily_close"
         },
         {
           "ticker": "PIMCO-INC",
           "qty": 235926.136,
-          "price": 19.86,
-          "mv": 4685493.060959999,
+          "price": 19.89,
+          "mv": 4692570.84504,
           "source": "daily_close"
         },
         {
           "ticker": "MANEM",
           "qty": 4060.017,
-          "price": 114.1,
-          "mv": 463247.93969999993,
+          "price": 113.79,
+          "mv": 461989.33443,
           "source": "daily_close"
         },
         {
           "ticker": "PIMCO-LD",
           "qty": 102086.926,
-          "price": 14.0,
-          "mv": 1429216.9640000002,
+          "price": 14.03,
+          "mv": 1432279.57178,
           "source": "daily_close"
         },
         {
           "ticker": "GAMCB",
           "qty": 22165.72,
-          "price": 25.1709,
-          "mv": 557931.121548,
+          "price": 25.1774,
+          "mv": 558075.198728,
           "source": "daily_close"
         },
         {
           "ticker": "NBCLO",
           "qty": 16556.291,
-          "price": 18.07,
-          "mv": 299172.17837000004,
+          "price": 18.08,
+          "mv": 299337.74128,
           "source": "daily_close"
         },
         {
@@ -6586,8 +6586,8 @@
         {
           "ticker": "MSEMD",
           "qty": 38668.46,
-          "price": 14.61,
-          "mv": 564946.2006,
+          "price": 14.67,
+          "mv": 567266.3082,
           "source": "daily_close"
         },
         {
@@ -10622,10 +10622,10 @@
     },
     {
       "date": "2026-11-28",
-      "mv_usd": 11435086.322077999,
+      "mv_usd": 11449589.723658001,
       "flow_in": -196404.29,
-      "twr": -0.0036437227544887604,
-      "index": 104.8628
+      "twr": -0.0023724482586465344,
+      "index": 104.9966
     }
   ],
   "agg_index_series": [
@@ -13247,8 +13247,8 @@
     },
     {
       "date": "2026-11-28",
-      "price": 90.79,
-      "index": 100.8683
+      "price": 90.4,
+      "index": 100.435
     }
   ],
   "fi_flows_by_month": {
@@ -17463,10 +17463,10 @@
     },
     {
       "date": "2026-11-28",
-      "mv_usd": 11435086.322077999,
+      "mv_usd": 11449589.723658001,
       "flow_in": -196404.29,
-      "twr": -0.0036437227544887604,
-      "index": 104.8628
+      "twr": -0.0023724482586465344,
+      "index": 104.9966
     }
   ],
   "_july_ramp_note": "FIX 2026-08-14: se prepende el mes de rampa de capital (1-jul a 31-jul-2025). Ver equity_sleeve_real.json para el detalle completo -- mismo fix, misma logica. FI Modified Dietz 1-jul->31-jul: mv_start=0, mv_end=$6,818,058.18 (statement oficial verificado), flows=MANIG/PIMCO-INC/WELLCRED (7-jul) + TGF (16-jul): twr=+0.3344%. Serie reescalada por (1+0.3344%).",
@@ -20091,8 +20091,8 @@
     },
     {
       "date": "2026-11-28",
-      "price": 90.79,
-      "index": 100.8683
+      "price": 90.4,
+      "index": 100.435
     }
   ],
   "_agg_index_series_note": "2026-10-14: un punto real por dia de mercado (yfinance IUAG.L, cierre X etiquetado X+1), ver scripts/bench_series.py. Re-derivado desde 2026-06-15."
