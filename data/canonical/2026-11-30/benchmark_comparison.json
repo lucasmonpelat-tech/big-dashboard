@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-11-30",
-  "generated_at": "2026-11-30T13:14:50Z",
+  "generated_at": "2026-11-30T18:44:20Z",
   "note": "Comparaciones portfolio vs benchmark con fechas alineadas y rebased 100 en fecha comun. Fixes bug del dashboard viejo (arrays x separados sin intersect ni rebase).",
   "comparisons": {
     "total_vs_6040": {
@@ -10,8 +10,8 @@
       "portfolio_source": "data/lynk_nav_series.json",
       "benchmark_source": "data/bmk_6040.json",
       "inception": "2025-06-30",
-      "as_of": "2026-11-25",
-      "n_observations": 353,
+      "as_of": "2026-11-27",
+      "n_observations": 354,
       "correcciones_nav": [
         {
           "fecha": "2026-05-07",
@@ -2138,56 +2138,62 @@
           "portfolio": 103.2242,
           "benchmark": 111.7809,
           "alpha_bp": -855.67
+        },
+        {
+          "date": "2026-11-27",
+          "portfolio": 103.986,
+          "benchmark": 112.8111,
+          "alpha_bp": -882.51
         }
       ],
       "returns": {
         "1M": {
-          "portfolio_pct": -3.08,
-          "benchmark_pct": -3.16,
-          "alpha_bp": 7.6,
-          "ref_date": "2026-10-26"
+          "portfolio_pct": -2.59,
+          "benchmark_pct": -2.88,
+          "alpha_bp": 28.6,
+          "ref_date": "2026-10-28"
         },
         "3M": {
-          "portfolio_pct": -4.66,
-          "benchmark_pct": -4.99,
-          "alpha_bp": 32.9,
-          "ref_date": "2026-08-26"
+          "portfolio_pct": -3.7,
+          "benchmark_pct": -4.03,
+          "alpha_bp": 33.2,
+          "ref_date": "2026-08-28"
         },
         "6M": {
-          "portfolio_pct": -2.21,
-          "benchmark_pct": -3.33,
-          "alpha_bp": 112.3,
-          "ref_date": "2026-05-27"
+          "portfolio_pct": -1.76,
+          "benchmark_pct": -2.86,
+          "alpha_bp": 110.2,
+          "ref_date": "2026-05-29"
         },
         "YTD": {
-          "portfolio_pct": -0.54,
-          "benchmark_pct": 3.56,
-          "alpha_bp": -409.3,
+          "portfolio_pct": 0.2,
+          "benchmark_pct": 4.51,
+          "alpha_bp": -431.3,
           "ref_date": "2025-12-31"
         },
         "LTM": {
-          "portfolio_pct": 0.1,
-          "benchmark_pct": 4.9,
-          "alpha_bp": -479.5,
-          "ref_date": "2025-11-25"
+          "portfolio_pct": 0.47,
+          "benchmark_pct": 5.31,
+          "alpha_bp": -484.2,
+          "ref_date": "2025-11-26"
         },
         "SI": {
-          "portfolio_pct": 3.22,
-          "benchmark_pct": 11.78,
-          "alpha_bp": -855.7,
+          "portfolio_pct": 3.99,
+          "benchmark_pct": 12.81,
+          "alpha_bp": -882.5,
           "ref_date": "2025-06-30"
         }
       },
       "stats": {
-        "n_days": 352,
-        "tracking_error_pct_ann": 6.89,
-        "info_ratio": -0.876,
-        "sharpe_portfolio": 0.523,
-        "sharpe_benchmark": 0.897,
-        "beta": 0.348,
-        "correlation": 0.718,
-        "volatility_portfolio_pct_ann": 4.54,
-        "volatility_benchmark_pct_ann": 9.38
+        "n_days": 353,
+        "tracking_error_pct_ann": 6.88,
+        "info_ratio": -0.894,
+        "sharpe_portfolio": 0.632,
+        "sharpe_benchmark": 0.962,
+        "beta": 0.351,
+        "correlation": 0.72,
+        "volatility_portfolio_pct_ann": 4.58,
+        "volatility_benchmark_pct_ann": 9.4
       }
     },
     "total_vs_4060": {
@@ -2196,8 +2202,8 @@
       "portfolio_source": "data/lynk_nav_series.json",
       "benchmark_source": "data/bmk_4060.json",
       "inception": "2025-06-30",
-      "as_of": "2026-11-25",
-      "n_observations": 353,
+      "as_of": "2026-11-27",
+      "n_observations": 354,
       "correcciones_nav": [
         {
           "fecha": "2026-05-07",
@@ -4324,55 +4330,61 @@
           "portfolio": 103.2242,
           "benchmark": 108.7807,
           "alpha_bp": -555.64
+        },
+        {
+          "date": "2026-11-27",
+          "portfolio": 103.986,
+          "benchmark": 109.3946,
+          "alpha_bp": -540.86
         }
       ],
       "returns": {
         "1M": {
-          "portfolio_pct": -3.08,
-          "benchmark_pct": -1.93,
-          "alpha_bp": -115.7,
-          "ref_date": "2026-10-26"
+          "portfolio_pct": -2.59,
+          "benchmark_pct": -1.74,
+          "alpha_bp": -85.6,
+          "ref_date": "2026-10-28"
         },
         "3M": {
-          "portfolio_pct": -4.66,
-          "benchmark_pct": -3.48,
-          "alpha_bp": -118.5,
-          "ref_date": "2026-08-26"
+          "portfolio_pct": -3.7,
+          "benchmark_pct": -2.82,
+          "alpha_bp": -88.6,
+          "ref_date": "2026-08-28"
         },
         "6M": {
-          "portfolio_pct": -2.21,
-          "benchmark_pct": -2.31,
-          "alpha_bp": 10.2,
-          "ref_date": "2026-05-27"
+          "portfolio_pct": -1.76,
+          "benchmark_pct": -2.15,
+          "alpha_bp": 39.3,
+          "ref_date": "2026-05-29"
         },
         "YTD": {
-          "portfolio_pct": -0.54,
-          "benchmark_pct": 2.35,
-          "alpha_bp": -288.5,
+          "portfolio_pct": 0.2,
+          "benchmark_pct": 2.93,
+          "alpha_bp": -272.8,
           "ref_date": "2025-12-31"
         },
         "LTM": {
-          "portfolio_pct": 0.1,
-          "benchmark_pct": 3.15,
-          "alpha_bp": -304.5,
-          "ref_date": "2025-11-25"
+          "portfolio_pct": 0.47,
+          "benchmark_pct": 3.45,
+          "alpha_bp": -297.8,
+          "ref_date": "2025-11-26"
         },
         "SI": {
-          "portfolio_pct": 3.22,
-          "benchmark_pct": 8.78,
-          "alpha_bp": -555.6,
+          "portfolio_pct": 3.99,
+          "benchmark_pct": 9.39,
+          "alpha_bp": -540.9,
           "ref_date": "2025-06-30"
         }
       },
       "stats": {
-        "n_days": 352,
-        "tracking_error_pct_ann": 5.17,
-        "info_ratio": -0.755,
-        "sharpe_portfolio": 0.523,
-        "sharpe_benchmark": 0.88,
-        "beta": 0.44,
-        "correlation": 0.692,
-        "volatility_portfolio_pct_ann": 4.54,
+        "n_days": 353,
+        "tracking_error_pct_ann": 5.16,
+        "info_ratio": -0.73,
+        "sharpe_portfolio": 0.632,
+        "sharpe_benchmark": 0.933,
+        "beta": 0.444,
+        "correlation": 0.693,
+        "volatility_portfolio_pct_ann": 4.58,
         "volatility_benchmark_pct_ann": 7.14
       }
     },
