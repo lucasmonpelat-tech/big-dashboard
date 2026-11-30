@@ -78,6 +78,10 @@ NAV_DEC31 = {
     "LU2049315265": 2079.2600,  # SGCB       (Schroder GAIA Cat Bond C Accumulation, USD)
     "IE00089T5MA6": 108.5400,   # MANEM      (Man EM Corporate Credit Alternative IV USD)
 }
+try:
+    _YEAR_ANCHORS = json.load(open(Path(__file__).parent.parent / "data" / "year_start_anchors.json", encoding="utf-8")).get("anchors_2026", {})
+except Exception:
+    _YEAR_ANCHORS = {}
 NAV_INCEPTION = {
     # NAV al 30-jun-2025 (inception BIG) por ISIN — opcional, para SI exacto.
     # Si falta, SI cae al fallback (calibracion / mensual).
@@ -307,6 +311,18 @@ def main():
             continue
 
         dec31 = NAV_DEC31.get(isin)
+        # FIX 2026-11-30: si el ISIN no esta en NAV_DEC31, usar el ancla REAL de
+        # year_start_anchors.json (la misma que usa la tabla de holdings) antes de caer a la
+        # calibracion mensual. TGF mostraba -3,03% (devengo sintetico) contra -4,18% en holdings;
+        # GAMCB 8,66% contra 8,74%. TGF cotiza por 100 de nominal: se pasa a precio por unidad.
+        if not dec31:
+            anc = _YEAR_ANCHORS.get(isin) or {}
+            px = anc.get("price_2025_dec_31")
+            if px and anc.get("mv_2025_dec_31") and anc.get("qty_2025_dec_31"):
+                unit = anc["mv_2025_dec_31"] / anc["qty_2025_dec_31"]
+                if abs(unit / px - 0.01) < 0.0005:
+                    px = unit
+            dec31 = px or None
         incep = NAV_INCEPTION.get(isin)
 
         # ---- YTD ----

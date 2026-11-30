@@ -1548,7 +1548,10 @@
           <td class="num ${glClass(h.return_pct)}">${_fmtPct(h.return_pct)}</td>
           <td class="num" style="color:var(--text-mute)">${_fmtPct(h.bench_dw_pct)}</td>
           <td class="num ${glClass(h.alpha_real_pp)}"><strong>${_fmtBp(h.alpha_real_pp * 100)}</strong></td>
-          <td class="num ${glClass(h.ytd_pct)}" title="${h.ytd_as_of ? `Precio de Pershing al ${h.ytd_as_of} / NAV al 31-Dic-25` : (h.ytd_metodo || "")}">${_fmtPct(h.ytd_pct)}</td>
+          <td class="num ${glClass(h.ytd_pct)}" title="${h.ytd_as_of ? `Precio de Pershing al ${h.ytd_as_of} / NAV al 31-Dic-25` : (h.ytd_metodo || "")}">${_fmtPct(h.ytd_pct)}${
+            /* 2026-11-30: fondo comprado este anio sin ancla 31-Dic -> el numero NO es YTD calendario */
+            (h.ytd_metodo || "").startsWith("Pershing UGL") && h.ytd_pct != null
+              ? `<div style="font-size:10px;color:var(--gold);font-weight:400">desde compra${h.first_buy_date ? " (" + h.first_buy_date.slice(8,10) + "/" + h.first_buy_date.slice(5,7) + ")" : ""}</div>` : ""}</td>
           <td class="num" style="color:var(--text-mute)">${_fmtPct(h.bench_ytd_pct)}</td>
           <td class="num ${glClass(h.alpha_ytd_pp)}"><strong>${_fmtBp(h.alpha_ytd_pp * 100)}</strong></td>
         </tr>`;

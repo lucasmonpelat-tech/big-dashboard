@@ -159,7 +159,15 @@ def load_ytd_per_holding():
         for isin, v in navs.items():
             tk = v.get('ticker')
             nav = v.get('nav')
-            anchor_px = (anchors.get(isin) or {}).get('price_2025_dec_31')
+            anc = anchors.get(isin) or {}
+            anchor_px = anc.get('price_2025_dec_31')
+            # FIX 2026-11-30: TGF (Tenac) cotiza por 100 de nominal en Pershing (ancla 150,16)
+            # pero su NAV en ucits_daily_nav es por unidad (1,4387): daba YTD -99,04%. Si el
+            # ancla trae MV y cantidad, el precio por unidad sale de ahi (sin ambiguedad de unidades).
+            if anc.get('mv_2025_dec_31') and anc.get('qty_2025_dec_31') and anchor_px:
+                unit = anc['mv_2025_dec_31'] / anc['qty_2025_dec_31']
+                if abs(unit / anchor_px - 0.01) < 0.0005:   # el ancla esta por 100 de nominal
+                    anchor_px = unit
             if not (tk and nav and anchor_px):
                 continue
             ytd_spot = round((nav / anchor_px - 1) * 100, 2)
