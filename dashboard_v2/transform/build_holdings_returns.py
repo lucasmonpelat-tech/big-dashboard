@@ -314,7 +314,29 @@ def build_holding(h_legacy: dict, positions_data: dict, pnl_agg: dict,
     first_buy_date = h_legacy.get("first_buy_date")
     if not first_buy_date and buys:
         first_buy_date = min((b["date"] for b in buys if b.get("date")), default=None)
-    bench_dw_pct = _compute_bench_price_return(bench_prices, first_buy_date) if first_buy_date else None
+    # 2026-12-01 (Lucas: "implementa la 2"): Bench SI vuelve a ser DOLLAR-WEIGHTED, sobre los
+    # LOTES ABIERTOS. El Return SI es MV vs costo de los lotes que siguen en cartera (taxlots del
+    # UGL), asi que el bench comparable es "los mismos USD, en las mismas fechas, en el benchmark".
+    # La version Jul-2026 (precio del bench desde la PRIMERA compra) comparaba cosas distintas en
+    # los fondos con compras repartidas o lotes viejos ya vendidos: CSPX mostraba +18,6% de bench
+    # (ACWI desde Jul-2025) cuando su lote mas viejo abierto es del 31-Jul-2025 y el 40% del costo
+    # entro en Abr-2026; Janus +18,6% con lotes de Feb/Abr-2026. Fallback (sin lotes): el metodo
+    # anterior, precio del bench desde la primera compra.
+    _lotes = []
+    if pos is not None and status == "OPEN":
+        _agg_b = pnl_agg.get(pos.get("cusip")) or pnl_agg.get(pos.get("security_id")) or {}
+        _lotes = _agg_b.get("buys") or []
+    bench_metodo = None
+    bench_dw_pct = None
+    if _lotes:
+        bench_dw_pct, _ = _compute_bench_dw(_lotes, bench_prices, None)
+        bench_metodo = "dollar-weighted sobre lotes abiertos (UGL)"
+    if bench_dw_pct is None and buys and status == "OPEN":
+        bench_dw_pct, _ = _compute_bench_dw(buys, bench_prices, None)
+        bench_metodo = "dollar-weighted sobre buys_history"
+    if bench_dw_pct is None:
+        bench_dw_pct = _compute_bench_price_return(bench_prices, first_buy_date) if first_buy_date else None
+        bench_metodo = "precio del bench desde la primera compra" if bench_dw_pct is not None else None
     alpha_real_pp = (
         round(return_pct - bench_dw_pct, 2)
         if (return_pct is not None and bench_dw_pct is not None)
@@ -449,6 +471,7 @@ def build_holding(h_legacy: dict, positions_data: dict, pnl_agg: dict,
         "return_pct": return_pct,
         "bench_label": bench_label,
         "bench_dw_pct": bench_dw_pct,
+        "bench_si_metodo": bench_metodo,
         "alpha_real_pp": alpha_real_pp,
         "ytd_pct": ytd_pct,
         # De donde salio el YTD y a que cierre corresponde. Sin esto, un YTD de
@@ -822,7 +845,10 @@ def build(as_of: str) -> dict:
                 first_buy_date = eh.get("first_buy_date")
                 if not first_buy_date and buys:
                     first_buy_date = min((b["date"] for b in buys if b.get("date")), default=None)
-                bench_dw_pct = _compute_bench_price_return(bench_prices, first_buy_date) if first_buy_date else None
+                # 2026-12-01: dollar-weighted sobre las compras (igual que el resto); fallback precio desde 1a compra
+                bench_dw_pct = _compute_bench_dw(buys, bench_prices, None)[0] if buys else None
+                if bench_dw_pct is None:
+                    bench_dw_pct = _compute_bench_price_return(bench_prices, first_buy_date) if first_buy_date else None
                 alpha_real_pp = None
                 if eh.get("return_pct") is not None and bench_dw_pct is not None:
                     alpha_real_pp = round(eh["return_pct"] - bench_dw_pct, 2)
