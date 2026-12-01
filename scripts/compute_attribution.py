@@ -53,11 +53,12 @@ BENCH_W_EQUITY = 0.30
 BENCH_W_FI = 0.40
 BENCH_W_ALTS = 0.30
 # 2026-12-01 (Lucas: "Alpha Attribution solo vs 40/60, sacar el 60/40"): el benchmark del cuadro
-# pasa a ser 40% ACWI / 60% AGG (ETF AOM, data/bmk_4060.json). Para que las tres filas sumen ese
-# 40/60 con los pesos del mandato (30/40/30): Equity 30% x ACWI, Fixed Income 40% x AGG y
-# Alternatives 30% x (1/3 ACWI + 2/3 AGG) = 10% ACWI + 20% AGG.  Total: 40% ACWI + 60% AGG.
-BENCH_ALTS_ACWI = 1.0 / 3.0
-BENCH_ALTS_AGG = 2.0 / 3.0
+# pasa a ser el ETF AOM (40/60) en el TOTAL. Las filas (decision de Lucas, mismo dia: "alts contra
+# equity, pero el final lo que marca el ETF AOM"): Equity 30% x ACWI, Fixed Income 40% x AGG,
+# Alternatives 30% x ACWI. Las filas NO suman el AOM (suman 60% ACWI + 40% AGG): la diferencia
+# queda en el Residual, a proposito.
+BENCH_ALTS_ACWI = 1.0
+BENCH_ALTS_AGG = 0.0
 
 
 def load_json(path):
@@ -246,7 +247,7 @@ def main():
         alpha_residual = (actual_alpha - sum_attribution) if actual_alpha is not None else None
 
         alpha_attribution = {
-            "_description": "Decomposicion del alpha YTD por asset class. Benchmark 40/60 (40% ACWI / 60% AGG, ETF AOM). Contribucion del bench con pesos fijos del mandato: 30% ACWI (Equity) + 40% AGG (FI) + 30% x (1/3 ACWI + 2/3 AGG) (Alts) = 40% ACWI + 60% AGG.",
+            "_description": "Decomposicion del alpha YTD por asset class. Benchmark 40/60 (40% ACWI / 60% AGG, ETF AOM). Contribucion del bench con pesos fijos del mandato: 30% ACWI (Equity) + 40% AGG (FI) + 30% ACWI (Alts). El TOTAL es el ETF AOM; la diferencia entre la suma de las filas y el AOM va al Residual.",
             "bench_label": "40/60 (AOM)",
             "bench_weights": {"Equity": BENCH_W_EQUITY, "Fixed Income": BENCH_W_FI, "Alternatives": BENCH_W_ALTS, "Cash": 0.0},
             "bench_ytd_aor_etf": bmk_ytd,
@@ -277,7 +278,7 @@ def main():
                     "big_contrib_pp": alts_dict["contribution_pp"],
                     "bench_contrib_pp": round(bench_alts_contrib, 3),
                     "alpha_pp": round(alts_alpha, 3),
-                    "comment": f"BIG {alts_dict['weight_pct']:.1f}% @ {alts_dict['ytd_pct']:+.2f}% vs {BENCH_W_ALTS*100:.0f}% (1/3 ACWI + 2/3 AGG) @ {bench_alts_ytd:+.2f}%"
+                    "comment": f"BIG {alts_dict['weight_pct']:.1f}% @ {alts_dict['ytd_pct']:+.2f}% vs {BENCH_W_ALTS*100:.0f}% ACWI @ {bench_alts_ytd:+.2f}%"
                 },
                 {
                     "name": "Cash",
