@@ -1,20 +1,20 @@
 {
-  "refreshedAt": "2026-11-30",
+  "refreshedAt": "2026-12-01",
   "generatedBy": "scripts/build_equity_lookthrough.py",
   "method": "Look-through: para cada fondo, peso_sleeve x peso_holding_en_fondo. Companies con el mismo nombre canonico se suman across fondos. Pesos del sleeve tomados de holdings_returns_equity.json (data del dia), holdings de _factsheet_top10 en fund_holdings_top10.json.",
-  "sleeve_mv_usd": 8424272.48,
+  "sleeve_mv_usd": 8565303.34,
   "sleeve_weights": {
-    "CSPX": 18.37,
-    "NBGMT": 16.73,
-    "MFSCV": 15.67,
-    "DYNF": 13.11,
-    "THOR": 9.59,
-    "JHGSC": 6.4,
+    "CSPX": 19.23,
+    "NBGMT": 16.46,
+    "MFSCV": 15.41,
+    "DYNF": 12.99,
+    "THOR": 9.43,
+    "JHGSC": 6.3,
+    "EMXC": 5.55,
     "MAGS": 5.45,
-    "EMXC": 5.43,
     "ARGT": 3.88,
-    "HEWJ": 2.85,
-    "ILF": 2.5
+    "HEWJ": 2.83,
+    "ILF": 2.47
   },
   "fund_asof": {
     "CSPX": "2026-11-13",
@@ -23,8 +23,8 @@
     "DYNF": "2026-11-13",
     "THOR": "2026-09-30",
     "JHGSC": "2026-07-31",
-    "MAGS": "2026-07-15",
     "EMXC": "2026-11-05",
+    "MAGS": "2026-07-15",
     "ARGT": "2026-08-14",
     "HEWJ": "2026-07-17",
     "ILF": "2026-08-20"
@@ -32,251 +32,251 @@
   "consolidated_top10": [
     {
       "name": "Apple (AAPL)",
-      "weight_in_sleeve_pct": 3.368,
+      "weight_in_sleeve_pct": 3.425,
       "rank": 1,
       "funds": [
         {
           "fund": "CSPX",
           "weight_in_fund": 7.97,
-          "contribution": 1.464
+          "contribution": 1.532
         },
         {
           "fund": "DYNF",
           "weight_in_fund": 8.24,
-          "contribution": 1.081
+          "contribution": 1.071
         },
         {
           "fund": "MAGS",
           "weight_in_fund": 15.1,
-          "contribution": 0.823
+          "contribution": 0.822
         }
       ]
     },
     {
       "name": "NVIDIA (NVDA)",
-      "weight_in_sleeve_pct": 2.66,
+      "weight_in_sleeve_pct": 2.703,
       "rank": 2,
       "funds": [
         {
           "fund": "CSPX",
           "weight_in_fund": 6.04,
-          "contribution": 1.11
+          "contribution": 1.161
         },
         {
           "fund": "DYNF",
           "weight_in_fund": 6.0,
-          "contribution": 0.787
+          "contribution": 0.78
         },
         {
           "fund": "MAGS",
           "weight_in_fund": 14.0,
-          "contribution": 0.763
+          "contribution": 0.762
         }
       ]
     },
     {
       "name": "Microsoft (MSFT)",
-      "weight_in_sleeve_pct": 2.503,
+      "weight_in_sleeve_pct": 2.547,
       "rank": 3,
       "funds": [
         {
           "fund": "CSPX",
           "weight_in_fund": 5.96,
-          "contribution": 1.095
+          "contribution": 1.146
         },
         {
           "fund": "MAGS",
           "weight_in_fund": 14.2,
-          "contribution": 0.774
+          "contribution": 0.773
         },
         {
           "fund": "DYNF",
           "weight_in_fund": 4.83,
-          "contribution": 0.633
+          "contribution": 0.628
         }
       ]
     },
     {
       "name": "Amazon (AMZN)",
-      "weight_in_sleeve_pct": 2.089,
+      "weight_in_sleeve_pct": 2.117,
       "rank": 4,
       "funds": [
         {
           "fund": "MAGS",
           "weight_in_fund": 14.2,
-          "contribution": 0.774
+          "contribution": 0.773
         },
         {
           "fund": "CSPX",
           "weight_in_fund": 4.01,
-          "contribution": 0.737
+          "contribution": 0.771
         },
         {
           "fund": "DYNF",
           "weight_in_fund": 4.41,
-          "contribution": 0.578
+          "contribution": 0.573
         }
       ]
     },
     {
       "name": "Alphabet (GOOGL)",
-      "weight_in_sleeve_pct": 1.921,
+      "weight_in_sleeve_pct": 1.958,
       "rank": 5,
       "funds": [
         {
           "fund": "CSPX",
           "weight_in_fund": 4.79,
-          "contribution": 0.88
+          "contribution": 0.921
         },
         {
           "fund": "MAGS",
           "weight_in_fund": 13.8,
-          "contribution": 0.753
+          "contribution": 0.752
         },
         {
           "fund": "DYNF",
           "weight_in_fund": 2.2,
-          "contribution": 0.288
+          "contribution": 0.286
         }
       ]
     },
     {
       "name": "Meta (META)",
-      "weight_in_sleeve_pct": 1.558,
+      "weight_in_sleeve_pct": 1.573,
       "rank": 6,
       "funds": [
         {
           "fund": "MAGS",
           "weight_in_fund": 15.4,
-          "contribution": 0.84
+          "contribution": 0.839
         },
         {
           "fund": "CSPX",
           "weight_in_fund": 2.17,
-          "contribution": 0.399
+          "contribution": 0.417
         },
         {
           "fund": "DYNF",
           "weight_in_fund": 2.44,
-          "contribution": 0.32
+          "contribution": 0.317
         }
       ]
     },
     {
       "name": "TAIWAN SEMICONDUCTOR",
-      "weight_in_sleeve_pct": 1.076,
+      "weight_in_sleeve_pct": 1.099,
       "rank": 7,
       "funds": [
         {
           "fund": "EMXC",
           "weight_in_fund": 19.79,
-          "contribution": 1.076
+          "contribution": 1.099
         }
       ]
     },
     {
       "name": "Broadcom (AVGO)",
-      "weight_in_sleeve_pct": 1.057,
+      "weight_in_sleeve_pct": 1.071,
       "rank": 8,
       "funds": [
         {
           "fund": "CSPX",
           "weight_in_fund": 2.53,
-          "contribution": 0.465
+          "contribution": 0.486
         },
         {
           "fund": "DYNF",
           "weight_in_fund": 2.54,
-          "contribution": 0.333
+          "contribution": 0.33
         },
         {
           "fund": "THOR",
           "weight_in_fund": 2.7,
-          "contribution": 0.259
+          "contribution": 0.255
         }
       ]
     },
     {
       "name": "MercadoLibre (MELI)",
-      "weight_in_sleeve_pct": 0.973,
+      "weight_in_sleeve_pct": 0.974,
       "rank": 9,
       "funds": [
         {
           "fund": "ARGT",
           "weight_in_fund": 25.09,
-          "contribution": 0.973
+          "contribution": 0.974
         }
       ]
     },
     {
       "name": "Perrigo",
-      "weight_in_sleeve_pct": 0.842,
+      "weight_in_sleeve_pct": 0.828,
       "rank": 10,
       "funds": [
         {
           "fund": "NBGMT",
           "weight_in_fund": 5.03,
-          "contribution": 0.842
+          "contribution": 0.828
         }
       ]
     },
     {
       "name": "Wuxi Biologics",
-      "weight_in_sleeve_pct": 0.838,
+      "weight_in_sleeve_pct": 0.824,
       "rank": 11,
       "funds": [
         {
           "fund": "NBGMT",
           "weight_in_fund": 5.01,
-          "contribution": 0.838
+          "contribution": 0.824
         }
       ]
     },
     {
       "name": "Zeta Global",
-      "weight_in_sleeve_pct": 0.81,
+      "weight_in_sleeve_pct": 0.796,
       "rank": 12,
       "funds": [
         {
           "fund": "NBGMT",
           "weight_in_fund": 4.84,
-          "contribution": 0.81
+          "contribution": 0.796
         }
       ]
     },
     {
       "name": "NICE Ltd",
-      "weight_in_sleeve_pct": 0.801,
+      "weight_in_sleeve_pct": 0.788,
       "rank": 13,
       "funds": [
         {
           "fund": "NBGMT",
           "weight_in_fund": 4.79,
-          "contribution": 0.801
+          "contribution": 0.788
         }
       ]
     },
     {
       "name": "ON Semiconductor",
-      "weight_in_sleeve_pct": 0.785,
+      "weight_in_sleeve_pct": 0.772,
       "rank": 14,
       "funds": [
         {
           "fund": "NBGMT",
           "weight_in_fund": 4.69,
-          "contribution": 0.785
+          "contribution": 0.772
         }
       ]
     },
     {
       "name": "Alibaba",
-      "weight_in_sleeve_pct": 0.756,
+      "weight_in_sleeve_pct": 0.744,
       "rank": 15,
       "funds": [
         {
           "fund": "NBGMT",
           "weight_in_fund": 4.52,
-          "contribution": 0.756
+          "contribution": 0.744
         }
       ]
     }
