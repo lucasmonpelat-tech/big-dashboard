@@ -52,6 +52,12 @@ MGMT_FEE_ANNUAL = 1.8         # Lynk management fee (Lucas confirmed)
 BENCH_W_EQUITY = 0.30
 BENCH_W_FI = 0.40
 BENCH_W_ALTS = 0.30
+# 2026-12-01 (Lucas: "Alpha Attribution solo vs 40/60, sacar el 60/40"): el benchmark del cuadro
+# pasa a ser 40% ACWI / 60% AGG (ETF AOM, data/bmk_4060.json). Para que las tres filas sumen ese
+# 40/60 con los pesos del mandato (30/40/30): Equity 30% x ACWI, Fixed Income 40% x AGG y
+# Alternatives 30% x (1/3 ACWI + 2/3 AGG) = 10% ACWI + 20% AGG.  Total: 40% ACWI + 60% AGG.
+BENCH_ALTS_ACWI = 1.0 / 3.0
+BENCH_ALTS_AGG = 2.0 / 3.0
 
 
 def load_json(path):
@@ -213,7 +219,7 @@ def main():
         agg_ytd = (fi_bench[-1]["index"] / agg_anchor - 1) * 100 if agg_anchor else None
 
         # Bench actual (AOR)
-        bmk = load_json(ROOT / "data" / "bmk_6040.json")
+        bmk = load_json(ROOT / "data" / "bmk_4060.json")   # AOM (40/60), antes bmk_6040 (AOR)
         bmk_ytd = bmk["periods"]["returns"]["YTD"]
 
         # Helper para acceder a sleeves por nombre
@@ -225,7 +231,8 @@ def main():
         # Contribucion del bench por componente, con los pesos FIJOS del mandato
         bench_eq_contrib = BENCH_W_EQUITY * acwi_ytd if acwi_ytd is not None else 0
         bench_fi_contrib = BENCH_W_FI * agg_ytd if agg_ytd is not None else 0
-        bench_alts_contrib = BENCH_W_ALTS * acwi_ytd if acwi_ytd is not None else 0
+        bench_alts_ytd = (BENCH_ALTS_ACWI * acwi_ytd + BENCH_ALTS_AGG * agg_ytd) if (acwi_ytd is not None and agg_ytd is not None) else None
+        bench_alts_contrib = BENCH_W_ALTS * bench_alts_ytd if bench_alts_ytd is not None else 0
 
         # Alpha por sleeve = BIG contrib - Bench contrib equivalente
         equity_alpha = eq_dict["contribution_pp"] - bench_eq_contrib
@@ -239,8 +246,8 @@ def main():
         alpha_residual = (actual_alpha - sum_attribution) if actual_alpha is not None else None
 
         alpha_attribution = {
-            "_description": "Decomposicion del alpha YTD por asset class. Contribucion del bench con pesos fijos del mandato: 30% ACWI (Equity) + 40% AGG (FI) + 30% ACWI (Alts).",
-            "bench_label": "60/40 (AOR)",
+            "_description": "Decomposicion del alpha YTD por asset class. Benchmark 40/60 (40% ACWI / 60% AGG, ETF AOM). Contribucion del bench con pesos fijos del mandato: 30% ACWI (Equity) + 40% AGG (FI) + 30% x (1/3 ACWI + 2/3 AGG) (Alts) = 40% ACWI + 60% AGG.",
+            "bench_label": "40/60 (AOM)",
             "bench_weights": {"Equity": BENCH_W_EQUITY, "Fixed Income": BENCH_W_FI, "Alternatives": BENCH_W_ALTS, "Cash": 0.0},
             "bench_ytd_aor_etf": bmk_ytd,
             "acwi_ytd": round(acwi_ytd, 3) if acwi_ytd is not None else None,
@@ -270,7 +277,7 @@ def main():
                     "big_contrib_pp": alts_dict["contribution_pp"],
                     "bench_contrib_pp": round(bench_alts_contrib, 3),
                     "alpha_pp": round(alts_alpha, 3),
-                    "comment": f"BIG {alts_dict['weight_pct']:.1f}% @ {alts_dict['ytd_pct']:+.2f}% vs {BENCH_W_ALTS*100:.0f}% ACWI @ {acwi_ytd:+.2f}%"
+                    "comment": f"BIG {alts_dict['weight_pct']:.1f}% @ {alts_dict['ytd_pct']:+.2f}% vs {BENCH_W_ALTS*100:.0f}% (1/3 ACWI + 2/3 AGG) @ {bench_alts_ytd:+.2f}%"
                 },
                 {
                     "name": "Cash",
@@ -284,7 +291,7 @@ def main():
                     "big_contrib_pp": round(-mgmt_fee, 3),
                     "bench_contrib_pp": 0,
                     "alpha_pp": round(fee_alpha, 3),
-                    "comment": f"Lynk mgmt fee {MGMT_FEE_ANNUAL}%/yr (bench AOR fee 0.15% no incluido)"
+                    "comment": f"Lynk mgmt fee {MGMT_FEE_ANNUAL}%/yr (bench AOM fee 0.15% no incluido)"
                 },
                 {
                     "name": "Nuestro Cálculo (NET)",
@@ -299,14 +306,14 @@ def main():
                     "big_contrib_pp": round(residual, 3) if residual is not None else None,
                     "bench_contrib_pp": None,
                     "alpha_pp": round(alpha_residual, 3) if alpha_residual is not None else None,
-                    "comment": f"Nuestro calculo ({net_reconstructed:+.2f}%) - Lynk oficial ({lynk_ytd:+.2f}%), mas la diferencia entre el bench por pesos del mandato ({bench_eq_contrib + bench_fi_contrib + bench_alts_contrib:+.2f}%) y el AOR ({bmk_ytd:+.2f}%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
+                    "comment": f"Nuestro calculo ({net_reconstructed:+.2f}%) - Lynk oficial ({lynk_ytd:+.2f}%), mas la diferencia entre el bench por pesos del mandato ({bench_eq_contrib + bench_fi_contrib + bench_alts_contrib:+.2f}%) y el AOM 40/60 ({bmk_ytd:+.2f}%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
                 }
             ]
         }
         print()
         print(f"=== ALPHA ATTRIBUTION YTD ===")
         print(f"  BIG YTD:        {lynk_ytd:+.2f}%")
-        print(f"  Bench AOR YTD:  {bmk_ytd:+.2f}%")
+        print(f"  Bench AOM (40/60) YTD:  {bmk_ytd:+.2f}%")
         print(f"  ALPHA TOTAL:    {actual_alpha:+.2f}pp")
         print()
         for c in alpha_attribution["components"]:
