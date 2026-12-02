@@ -1,138 +1,138 @@
 {
   "_description": "NAV T-1 (aprox) de cada UCITS/ETF-DE del equity sleeve, desde el precio oficial de Pershing (custodio) via NetX360. Reemplaza el scrape de baha.com (nunca funciono en CI, ver git history pre-2026-07-28).",
-  "refreshedAt": "2026-12-01T13:13:53.453459",
-  "source": "Pershing/NetX360 via canonical/2026-12-01/positions.json (sync_ucits_nav_from_pershing.py)",
-  "snapshot_date": "2026-12-01",
+  "refreshedAt": "2026-12-02T11:11:42.695540",
+  "source": "Pershing/NetX360 via canonical/2026-12-02/positions.json (sync_ucits_nav_from_pershing.py)",
+  "snapshot_date": "2026-12-02",
   "navs": {
     "IE00BFMHRK20": {
       "ticker": "NBGMT",
-      "nav": 24.76,
+      "nav": 24.77,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "NB Global Equity Megatrends I USD",
-      "price_date": "2026-11-27",
+      "price_date": "2026-11-30",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453370"
+      "scrapedAt": "2026-12-02T11:11:42.695417"
     },
     "LU1985812756": {
       "ticker": "MFSCV",
-      "nav": 324.86,
+      "nav": 322.86,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "MFS Meridian Contrarian Value I1 USD",
-      "price_date": "2026-11-27",
+      "price_date": "2026-11-30",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453394"
+      "scrapedAt": "2026-12-02T11:11:42.695440"
     },
     "LU2940405447": {
       "ticker": "JHGSC",
-      "nav": 52.11,
+      "nav": 52.09,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "Janus Henderson Horizon Global Smaller Cos F2 USD",
-      "price_date": "2026-11-30",
+      "price_date": "2026-12-01",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453401"
+      "scrapedAt": "2026-12-02T11:11:42.695449"
     },
     "IE00B6YCBF59": {
       "ticker": "THOR",
-      "nav": 43.47,
+      "nav": 43.57,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "Thornburg Equity Income Builder I Acc USD",
-      "price_date": "2026-11-27",
+      "price_date": "2026-11-30",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453406"
+      "scrapedAt": "2026-12-02T11:11:42.695456"
     },
     "IE00B5BMR087": {
       "ticker": "CSPX",
-      "nav": 791.69,
+      "nav": 799.8,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "iShares Core S&P 500 UCITS ETF",
-      "price_date": "2026-11-30",
+      "price_date": null,
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453410"
+      "scrapedAt": "2026-12-02T11:11:42.695463"
     },
     "US37950E2596": {
       "ticker": "ARGT",
-      "nav": 71.06,
+      "nav": 70.75,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "Global X MSCI Argentina ETF",
-      "price_date": "2026-11-30",
+      "price_date": "2026-12-01",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453413"
+      "scrapedAt": "2026-12-02T11:11:42.695468"
     },
     "US4642873909": {
       "ticker": "ILF",
-      "nav": 31.75,
+      "nav": 31.46,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "iShares Latin America 40 ETF",
-      "price_date": "2026-11-30",
+      "price_date": "2026-12-01",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453416"
+      "scrapedAt": "2026-12-02T11:11:42.695473"
     },
     "IE000OE87WX6": {
       "ticker": "MANIG",
-      "nav": 124.05,
+      "nav": 124.28,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "Man GLG Global Investment Grade Opportunities IVY USD",
-      "price_date": "2026-11-27",
+      "price_date": "2026-11-30",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453418"
+      "scrapedAt": "2026-12-02T11:11:42.695480"
     },
     "IE00B87KCF77": {
       "ticker": "PIMCO-INC",
-      "nav": 19.89,
+      "nav": 19.75,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "PIMCO GIS Income Fund Inst Acc USD",
-      "price_date": "2026-11-30",
+      "price_date": "2026-12-01",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453423"
+      "scrapedAt": "2026-12-02T11:11:42.695485"
     },
     "IE00BDT57R20": {
       "ticker": "PIMCO-LD",
-      "nav": 14.03,
+      "nav": 13.99,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "PIMCO GIS Low Duration Income Inst Acc USD",
-      "price_date": null,
+      "price_date": "2026-12-01",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453426"
+      "scrapedAt": "2026-12-02T11:11:42.695490"
     },
     "LU2049315265": {
       "ticker": "SGCB",
-      "nav": 2259.75,
+      "nav": 2260.49,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "Schroder GAIA Cat Bond C Acc USD",
-      "price_date": "2026-11-27",
+      "price_date": "2026-11-30",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453430"
+      "scrapedAt": "2026-12-02T11:11:42.695495"
     },
     "IE00089T5MA6": {
       "ticker": "MANEM",
-      "nav": 113.94,
+      "nav": 114.0,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "Man EM Corporate Credit Alternative IV USD",
-      "price_date": "2026-11-27",
+      "price_date": "2026-11-30",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453434"
+      "scrapedAt": "2026-12-02T11:11:42.695500"
     },
     "IE00BF4NG566": {
       "ticker": "NBCLO",
-      "nav": 18.1,
+      "nav": 18.09,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "Neuberger Berman CLO Income Fund I Acc USD",
-      "price_date": "2026-11-27",
+      "price_date": "2026-11-30",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453438"
+      "scrapedAt": "2026-12-02T11:11:42.695506"
     },
     "LU2631835845": {
       "ticker": "MSEMD",
@@ -140,19 +140,19 @@
       "currency": "USD",
       "baha_fund_id": null,
       "name": "Morgan Stanley INVF Emerging Markets Debt Opportunities I USD",
-      "price_date": "2026-11-30",
+      "price_date": "2026-12-01",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453441"
+      "scrapedAt": "2026-12-02T11:11:42.695511"
     },
     "IE00B6WYL972": {
       "ticker": "GAMCB",
-      "nav": 25.1781,
+      "nav": 25.1847,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "GAM Swiss Re Cat Bond Institutional USD Acc",
-      "price_date": "2026-11-27",
+      "price_date": "2026-11-30",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453444"
+      "scrapedAt": "2026-12-02T11:11:42.695515"
     },
     "XS2324777171": {
       "ticker": "TGF",
@@ -162,27 +162,27 @@
       "name": "LFEEDER DAC EMTN (Tenac)",
       "price_date": "2026-11-27",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453447"
+      "scrapedAt": "2026-12-02T11:11:42.695520"
     },
     "US46438F1012": {
       "ticker": "IBIT",
-      "nav": 32.92,
+      "nav": 34.19,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "iShares Bitcoin Trust",
-      "price_date": "2026-11-30",
+      "price_date": "2026-12-01",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453453"
+      "scrapedAt": "2026-12-02T11:11:42.695530"
     },
     "US78463V1070": {
       "ticker": "GLD",
-      "nav": 332.15,
+      "nav": 330.62,
       "currency": "USD",
       "baha_fund_id": null,
       "name": "SPDR Gold Trust",
-      "price_date": "2026-11-30",
+      "price_date": "2026-12-01",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-01T13:13:53.453455"
+      "scrapedAt": "2026-12-02T11:11:42.695534"
     }
   }
 }
