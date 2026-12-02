@@ -1,6 +1,6 @@
 {
   "_description": "Atribucion YTD del fondo BIG: peso x retorno por sleeve. Compara contra Lynk oficial. Residuo = inputs imperfectos (otros fees Lynk, alts data lag, cash approx).",
-  "refreshedAt": "2026-12-02T11:11:48.907874",
+  "refreshedAt": "2026-12-02T13:13:24.856642",
   "as_of_date": "2026-12-02",
   "ytd_anchor": "2025-12-31",
   "days_ytd": 336,
@@ -38,9 +38,9 @@
   "mgmt_fee_pp": -1.657,
   "mgmt_fee_rate_annual_pct": 1.8,
   "net_reconstructed_pct": 0.474,
-  "lynk_ytd_pct": 0.46,
-  "lynk_refreshed_at": "2026-12-02T11:09:04.685964",
-  "residual_pp": 0.014,
+  "lynk_ytd_pct": 0.64,
+  "lynk_refreshed_at": "2026-12-02T13:11:24.868809",
+  "residual_pp": -0.166,
   "alts_detail": [
     {
       "ticker": "CALP",
@@ -149,8 +149,8 @@
     "bench_eq_contrib_pp": 2.636,
     "bench_fi_contrib_pp": -1.37,
     "bench_alts_contrib_pp": 2.636,
-    "big_ytd": 0.46,
-    "alpha_ytd_total_pp": -2.66,
+    "big_ytd": 0.64,
+    "alpha_ytd_total_pp": -2.48,
     "components": [
       {
         "name": "Equity",
@@ -193,14 +193,14 @@
         "bench_contrib_pp": null,
         "alpha_pp": null,
         "is_subtotal": true,
-        "comment": "Suma Equity+FI+Alts+Cash+Fee = reconstruccion bottom-up (vs Lynk oficial +0.46%)"
+        "comment": "Suma Equity+FI+Alts+Cash+Fee = reconstruccion bottom-up (vs Lynk oficial +0.64%)"
       },
       {
         "name": "Residual",
-        "big_contrib_pp": 0.014,
+        "big_contrib_pp": -0.166,
         "bench_contrib_pp": null,
-        "alpha_pp": 0.768,
-        "comment": "Nuestro calculo (+0.47%) - Lynk oficial (+0.46%), mas la diferencia entre el bench por pesos del mandato (+3.90%) y el AOM 40/60 (+3.12%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
+        "alpha_pp": 0.948,
+        "comment": "Nuestro calculo (+0.47%) - Lynk oficial (+0.64%), mas la diferencia entre el bench por pesos del mandato (+3.90%) y el AOM 40/60 (+3.12%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
       }
     ]
   }
