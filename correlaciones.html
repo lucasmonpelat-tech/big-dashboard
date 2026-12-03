@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correlaciones BIG</title>
+<!-- Pestana "Correlaciones" del dashboard (iframe desde dashboard_v2/presentation/index.html).
+     Datos: data/correlaciones.json, generado por scripts/build_correlaciones.py (lunes, weekly-regional.yml).
+     La matriz de Maximus se refresca a mano al cierre de mes: python scripts/build_correlaciones.py --deck <pptx>. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  /* Layout: una columna de lectura (resumen -> Bitcoin -> evolucion -> matriz Maximus -> metodo). Look unico navy + dorado, el del dashboard de BIG. */
+  :root {
+    color-scheme: dark;
+    --bg: #0b1626; --surface: #0f1f36; --surface-2: #14294a; --line: #223a5e;
+    --ink: #e9eef6; --ink-2: #a9b8cd; --ink-3: #7e90a8;
+    --gold: #d4af37; --pos: #4fbf8f; --neg: #e07a6f;
+    --s-spx: #3B82F6; --s-oro: #AE8C22; --s-agg: #2FA37F;
+    --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding-block: 28px 56px;
+          padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+          display: flex; flex-direction: column; gap: 28px; }
+  header .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  h1 { font-family: var(--display); font-size: clamp(26px, 4vw, 36px); font-weight: 700; margin: 6px 0 6px; text-wrap: balance; letter-spacing: -.01em; }
+  header p { color: var(--ink-2); margin: 0; max-width: 68ch; }
+  h2 { font-family: var(--display); font-size: 19px; font-weight: 600; margin: 0 0 4px; text-wrap: balance; }
+  .sub { color: var(--ink-2); font-size: 13.5px; margin: 0 0 14px; max-width: 78ch; }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; min-width: 0; }
+  .claves { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .clave { border-left: 2px solid var(--gold); padding: 2px 0 2px 12px; }
+  .clave b { display: block; font-family: var(--display); font-size: 22px; font-variant-numeric: tabular-nums; }
+  .clave span { color: var(--ink-2); font-size: 13px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+  th:first-child, td:first-child { text-align: left; }
+  td .r { font-weight: 600; font-size: 15px; }
+  td .ic { display: block; font-size: 11px; color: var(--ink-3); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 6px; }
+  .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .tip { position: absolute; pointer-events: none; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px;
+         padding: 8px 10px; font-size: 12px; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .tip b { color: var(--ink); } .tip span { color: var(--ink-2); }
+  .tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .rango { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .rango b { color: var(--ink); }
+  .hm { border-collapse: separate; border-spacing: 2px; font-size: 10.5px; width: auto; }
+  .hm th, .hm td { border: 0; padding: 0; }
+  .hm td.c { width: 30px; min-width: 30px; height: 26px; text-align: center; border-radius: 3px; cursor: default; }
+  .hm th.row { text-align: left; padding-right: 8px; font-size: 11.5px; letter-spacing: 0; text-transform: none; color: var(--ink-2); font-weight: 500; }
+  .hm th.col { font-size: 10px; letter-spacing: 0; color: var(--ink-3); font-weight: 500; text-align: center; padding-bottom: 3px; }
+  .hm tr.foco th.row { color: var(--gold); font-weight: 700; }
+  .hm th.col.foco { color: var(--gold); font-weight: 700; }
+  .escala { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-3); margin-top: 10px; }
+  .escala div { height: 8px; width: 160px; border-radius: 4px; background: linear-gradient(90deg, #14294a, #5a5a3c, #b8962e, #f0cf62); }
+  .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 18px; }
+  .dos h3 { font-family: var(--display); font-size: 14px; margin: 0 0 8px; font-weight: 600; }
+  .lista { list-style: none; padding: 0; margin: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .lista li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+  .lista li b { color: var(--ink); font-weight: 600; }
+  .notas { color: var(--ink-2); font-size: 13.5px; }
+  .notas ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; max-width: 80ch; }
+  .notas b { color: var(--ink); }
+  footer { color: var(--ink-3); font-size: 12px; }
+</style>
+</head>
+<body style="margin:0">
+
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">BIG · Correlaciones</div>
+    <h1>Correlaciones de Bitcoin y de la cartera</h1>
+    <p id="lede"></p>
+  </header>
+
+  <section>
+    <h2>En tres números</h2>
+    <p class="sub">Correlación va de −1 (se mueven al revés) a +1 (se mueven igual). Cerca de 0, no tienen relación.</p>
+    <div class="claves" id="claves"></div>
+  </section>
+
+  <section>
+    <h2>Bitcoin contra cada activo, según el período</h2>
+    <p class="sub">Retornos semanales de Bitcoin (BTC-USD). Debajo de cada número, el rango en el que está la correlación real con 95% de confianza: cuanto más corto el período, más ancho el rango.</p>
+    <div class="scroll"><table id="tabla"></table></div>
+  </section>
+
+  <section>
+    <h2>Cómo cambió en el tiempo</h2>
+    <p class="sub">Correlación de Bitcoin con cada activo en ventanas móviles de 52 semanas. No es estable: sube cuando hay estrés de mercado.</p>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="chart"></div>
+    <div class="rango" id="rango"></div>
+  </section>
+
+  <section>
+    <h2>Matriz de correlaciones de la cartera (Maximus)</h2>
+    <p class="sub" id="maxsub"></p>
+    <div class="scroll" style="position:relative" id="hmwrap"><table class="hm" id="hm"></table></div>
+    <div class="escala"><span>0</span><div></div><span>1</span><span style="margin-left:10px">Bitcoin y oro resaltados en dorado. Pasá el cursor por una celda para ver el par.</span></div>
+    <div class="dos">
+      <div><h3>Los que menos se mueven con el resto</h3><ul class="lista" id="menos"></ul></div>
+      <div><h3>Bitcoin y oro contra los principales</h3><ul class="lista" id="pares"></ul></div>
+    </div>
+  </section>
+
+  <section class="notas">
+    <h2>Cómo leerlo y qué falta</h2>
+    <ul id="notas"></ul>
+  </section>
+
+  <footer id="pie"></footer>
+</div>
+
+
+<script>
+(async function () {
+  let D;
+  try {
+    const r = await fetch("data/correlaciones.json?_=" + Date.now());
+    if (!r.ok) throw new Error(r.status);
+    D = await r.json();
+  } catch (e) {
+    document.querySelector(".wrap").innerHTML = '<section><h2>No pude cargar las correlaciones</h2><p class="sub">Falta data/correlaciones.json (' + e.message + '). Correr scripts/build_correlaciones.py.</p></section>';
+    return;
+  }
+
+
+const f2 = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2).replace(".", ",");
+const f2s = v => v.toFixed(2).replace(".", ",");
+const fecha = s => { const [y, m, d] = s.split("-"); return d + "/" + m + "/" + y; };
+const SER = [{k: "SPY", n: "S&P 500", c: "var(--s-spx)"}, {k: "GLD", n: "Oro", c: "var(--s-oro)"}, {k: "AGG", n: "Bonos (AGG)", c: "var(--s-agg)"}];
+
+// ---- encabezado y claves
+document.getElementById("lede").textContent =
+  "Dos miradas: la correlación histórica de Bitcoin contra bolsa, oro y bonos (" + D.n + " semanas, desde " + fecha(D.inicio).slice(3) +
+  "), y la matriz entre los 20 fondos de BIG que publica Maximus. Datos al " + fecha(D.ultimo) + ".";
+const fila = a => D.tabla.find(t => t.activo.startsWith(a));
+const hist = a => fila(a).vals[0], anio = a => fila(a).vals[3];
+document.getElementById("claves").innerHTML = [
+  [f2(hist("S&P").r), "Bitcoin vs S&P 500, toda la historia. Baja: se mueven juntos solo en parte."],
+  [f2(hist("Oro").r), "Bitcoin vs oro, toda la historia. Casi sin relación: no son el mismo refugio."],
+  [f2(anio("S&P").r), "Bitcoin vs S&P 500, último año. Más alta que la histórica, pero con margen de error amplio."],
+].map(([n, t]) => `<div class="clave"><b>${n}</b><span>${t}</span></div>`).join("");
+
+// ---- tabla
+const per = D.tabla[0].vals.map(v => v.p);
+document.getElementById("tabla").innerHTML =
+  `<thead><tr><th>Bitcoin contra</th>${per.map((p, i) => `<th>${p}<br><span style="font-weight:400;letter-spacing:0;text-transform:none">${D.tabla[0].vals[i].n} semanas</span></th>`).join("")}</tr></thead><tbody>` +
+  D.tabla.map(t => `<tr><td>${t.activo}</td>${t.vals.map(v =>
+    `<td><span class="r">${f2(v.r)}</span><span class="ic">${f2(v.lo)} a ${f2(v.hi)}</span></td>`).join("")}</tr>`).join("") + "</tbody>";
+
+// ---- grafico movil
+(function () {
+  const W = 920, H = 340, L = 44, R = 132, T = 14, B = 30, n = D.fechas.length;
+  const y0 = -0.6, y1 = 0.8;
+  const X = i => L + (W - L - R) * i / (n - 1), Y = v => T + (H - T - B) * (y1 - v) / (y1 - y0);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Correlación móvil de 52 semanas de Bitcoin contra S&P 500, oro y bonos">`;
+  for (const g of [-0.5, 0, 0.5]) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${Y(g)}" y2="${Y(g)}" stroke="${g === 0 ? "#3b5580" : "#1c3150"}" stroke-width="1"/>`;
+    s += `<text x="${L - 8}" y="${Y(g) + 4}" text-anchor="end" font-size="11" fill="#7e90a8">${g === 0 ? "0" : f2(g)}</text>`;
+  }
+  let prev = "";
+  D.fechas.forEach((d, i) => { const y = d.slice(0, 4); if (y !== prev && d.slice(5, 7) === "01") { prev = y;
+    s += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#7e90a8">${y}</text>`; } });
+  const ends = SER.map(z => ({...z, v: D.roll[z.k][n - 1]})).sort((a, b) => b.v - a.v);
+  let last = -1e9; const ly = {};
+  ends.forEach(e => { let y = Math.max(Y(e.v), last + 15); ly[e.k] = y; last = y; });
+  SER.forEach(z => {
+    const p = D.roll[z.k].map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join("");
+    s += `<path d="${p}" fill="none" stroke="${z.c}" stroke-width="2" stroke-linejoin="round"/>`;
+    s += `<circle cx="${X(n - 1)}" cy="${Y(D.roll[z.k][n - 1])}" r="4" fill="${z.c}" stroke="#0f1f36" stroke-width="2"/>`;
+    s += `<text x="${W - R + 10}" y="${ly[z.k] + 4}" font-size="11.5" fill="#e9eef6">${z.n} ${f2(D.roll[z.k][n - 1])}</text>`;
+  });
+  s += `<line id="cx" y1="${T}" y2="${H - B}" stroke="#a9b8cd" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>`;
+  s += `<rect id="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg><div class="tip" hidden></div>`;
+  const box = document.getElementById("chart"); box.innerHTML = s;
+  const svg = box.querySelector("svg"), cx = box.querySelector("#cx"), tip = box.querySelector(".tip");
+  const mover = ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / (W - L - R) * (n - 1))));
+    cx.setAttribute("x1", X(i)); cx.setAttribute("x2", X(i)); cx.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>52 semanas al ${fecha(D.fechas[i])}</b><br>` + SER.map(z =>
+      `<i style="background:${z.c}"></i><span>${z.n}</span> <b>${f2(D.roll[z.k][i])}</b>`).join("<br>");
+    tip.hidden = false;
+    const left = X(i) / W * r.width, tw = tip.offsetWidth;
+    tip.style.left = (left + 14 + tw > r.width ? left - tw - 14 : left + 14) + "px"; tip.style.top = "10px";
+  };
+  box.querySelector("#hit").addEventListener("pointermove", mover);
+  box.addEventListener("pointerleave", () => { tip.hidden = true; cx.setAttribute("visibility", "hidden"); });
+  document.getElementById("legend").innerHTML = SER.map(z => `<span><i style="background:${z.c}"></i>Bitcoin vs ${z.n}</span>`).join("");
+  document.getElementById("rango").innerHTML = SER.map(z => { const q = D.resumen[z.k];
+    return `<div><b>${z.n}</b>: entre ${f2(q.min)} y ${f2(q.max)}, promedio ${f2(q.prom)}, hoy ${f2(q.hoy)}</div>`; }).join("");
+})();
+
+// ---- matriz Maximus
+(function () {
+  const stops = [[0, [20, 41, 74]], [0.45, [90, 90, 60]], [0.75, [184, 150, 46]], [1, [240, 207, 98]]];
+  const col = v => { v = Math.max(0, Math.min(1, v)); let a = stops[0], b = stops[stops.length - 1];
+    for (let i = 0; i < stops.length - 1; i++) if (v >= stops[i][0] && v <= stops[i + 1][0]) { a = stops[i]; b = stops[i + 1]; }
+    const t = (v - a[0]) / (b[0] - a[0] || 1); return "rgb(" + a[1].map((x, i) => Math.round(x + (b[1][i] - x) * t)).join(",") + ")"; };
+  const foco = i => i === D.i_btc || i === D.i_oro;
+  let h = `<thead><tr><th></th>${D.labels.map((l, j) => `<th class="col${foco(j) ? " foco" : ""}" title="${l}">${j + 1}</th>`).join("")}</tr></thead><tbody>`;
+  D.matriz.forEach((row, i) => {
+    h += `<tr class="${foco(i) ? "foco" : ""}"><th class="row">${i + 1}. ${D.labels[i]}</th>` + row.map((v, j) =>
+      `<td class="c" data-i="${i}" data-j="${j}" style="background:${col(v)};color:${v > 0.62 ? "#1a1503" : "#e9eef6"}">${i === j ? "" : f2s(v).replace("0,", ",")}</td>`).join("") + "</tr>";
+  });
+  const tb = document.getElementById("hm"); tb.innerHTML = h + "</tbody>";
+  const wrap = document.getElementById("hmwrap"); const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; wrap.appendChild(tip);
+  tb.addEventListener("pointermove", ev => { const c = ev.target.closest("td.c"); if (!c) { tip.hidden = true; return; }
+    const i = +c.dataset.i, j = +c.dataset.j; if (i === j) { tip.hidden = true; return; }
+    tip.innerHTML = `<span>${D.labels[i]}</span><br><span>${D.labels[j]}</span><br><b>${f2s(D.matriz[i][j])}</b>`; tip.hidden = false;
+    const r = wrap.getBoundingClientRect(); let x = ev.clientX - r.left + wrap.scrollLeft + 14, y = ev.clientY - r.top + 14;
+    if (x + tip.offsetWidth > wrap.scrollLeft + r.width) x -= tip.offsetWidth + 28;
+    tip.style.left = x + "px"; tip.style.top = y + "px"; });
+  tb.addEventListener("pointerleave", () => tip.hidden = true);
+  document.getElementById("maxsub").textContent = "Entre los 20 fondos de BIG, tal como la publica Maximus en el deck de estrategia (" + D.deck +
+    "). Usa " + (D.nota_max || "rendimientos de los últimos años") + ". Todas son positivas: cuanto más oscura la celda, menos se mueven juntos.";
+  document.getElementById("menos").innerHTML = D.prom.slice(0, 6).map(([l, v]) => `<li><span>${l}</span><b>${f2s(v)} promedio</b></li>`).join("");
+  const par = (a, b) => `<li><span>${D.labels[a]} vs ${D.labels[b]}</span><b>${f2s(D.matriz[a][b])}</b></li>`;
+  const pim = D.labels.findIndex(l => l === "PIMCO Income");
+  document.getElementById("pares").innerHTML = [par(D.i_btc, D.i_spx), par(D.i_btc, D.i_oro), par(D.i_btc, pim), par(D.i_oro, D.i_spx), par(D.i_oro, pim)].join("");
+  const mx = D.matriz[D.i_btc][D.i_spx];
+  document.getElementById("notas").innerHTML = [
+    `<b>Las dos fuentes miden distinto, por eso Bitcoin vs S&P 500 no da igual.</b> Maximus da ${f2s(mx)} con ${D.nota_max || "su método"}; el cálculo semanal de 3 años da ${f2s(fila("S&P").vals[2].r)}. Repitiendo el método de Maximus (mensual, 5 años) con Bitcoin y el S&P 500, el cálculo propio da ${f2s(D.men5.SPY)}: la diferencia es de frecuencia y ventana, no de datos.`,
+    `<b>Qué es sólido:</b> Bitcoin se mueve poco con el oro y casi nada con los bonos, y algo con la bolsa. Aparece en todos los períodos y en las dos fuentes.`,
+    `<b>Qué no es firme:</b> el número de un solo año. Con 52 semanas, el rango de Bitcoin vs S&P 500 va de ${f2(anio("S&P").lo)} a ${f2(anio("S&P").hi)}.`,
+    `<b>Método del cálculo propio:</b> retornos semanales (cierre de viernes) de BTC-USD, SPY, ACWI, GLD y AGG, fuente Yahoo Finance. Control: S&P 500 vs ACWI da ${f2s(D.ctrl)}, lo esperado.`,
+    `<b>Actualización:</b> el cálculo de Bitcoin se rehace solo todos los lunes. La matriz de Maximus se carga a mano con el deck de cada cierre de mes.`,
+  ].map(t => `<li>${t}</li>`).join("");
+  document.getElementById("pie").textContent = "Pampa Capital · BIG. Cálculo propio con datos al " + fecha(D.ultimo) + " (se actualiza los lunes). Matriz de Maximus: " + D.deck + " (se carga al cierre de mes).";
+})();
+
+})();
+</script>
+</body>
+</html>
