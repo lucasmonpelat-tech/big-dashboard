@@ -61,6 +61,10 @@ PERSHING_TO_MY = {
     # Rotation (reemplazo parcial de CSPX); CPER = tesis cobre -> commodity, como GLD.
     'DYNF':        ('DYNF',     'Equity'),
     'CPER':        ('CPER',     'Alternatives'),
+    # 2026-12-03: Neuberger Berman Commodities Fund USD I Acc (compra 30-Nov, $95k). Alternatives
+    # por decision de Lucas (commodity, como CPER y GLD). ISIN + CUSIP juntos: sin mapear caia en Equity.
+    'IE000MVZ49F4': ('NBCOM',   'Alternatives'),
+    'G64401204':    ('NBCOM',   'Alternatives'),
     'ILF':         ('ILF',      'Equity'),
     # Fixed Income
     'G7113P361':   ('PIMCO-INC', 'Fixed Income'),
@@ -87,6 +91,8 @@ PERSHING_TO_MY = {
     # FI y el fondo quedaba fuera del TWR (ni MV ni flujo).
     'G37271460':    ('GAMCB',    'Fixed Income'),
     'HEWJ':        ('HEWJ',     'Equity'),
+    # 2026-12-03: EWJ (iShares MSCI Japan, SIN cobertura) reemplaza a HEWJ: swap del 02-Dec ($249k).
+    'EWJ':         ('EWJ',      'Equity'),
     'MAGS':        ('MAGS',     'Equity'),
     # Alternatives
     'L4680C117':   ('HLGPI',    'Alternatives'),

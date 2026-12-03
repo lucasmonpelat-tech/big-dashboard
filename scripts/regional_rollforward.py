@@ -41,7 +41,7 @@ BASE = DATA / "equity_breakdown_latest.json"
 OUT = DATA / "regional_estimado.json"
 
 # Fondos con geografia exacta (ficha por pais). El resto se trata como activo.
-PASIVOS = {"CSPX", "DYNF", "MAGS", "HEWJ", "ILF", "ARGT", "4BRZ", "EMXC"}
+PASIVOS = {"CSPX", "DYNF", "MAGS", "HEWJ", "EWJ", "ILF", "ARGT", "4BRZ", "EMXC"}
 # Para estos, el pais "OTHER" de la ficha es de la misma region que el fondo (ILF: Panama, etc.).
 OTHER_ES_LATAM = {"ILF", "ARGT", "4BRZ"}
 
@@ -70,7 +70,7 @@ def region(code: str, tk: str) -> str:
 # Fondos cuya region es la misma por DEFINICION del indice (no se mira el pais de cada posicion):
 # ILF = S&P Latin America 40 (su CSV trae un "Sweden" suelto), ARGT, 4BRZ, HEWJ (= EWJ, el CSV dice
 # "United States" porque el fondo tiene el ETF listado en NYSE), MAGS (Magnificent 7).
-FORZAR_REGION = {"ILF": "LatAm", "ARGT": "LatAm", "4BRZ": "LatAm", "HEWJ": "Japan", "MAGS": "N. America"}
+FORZAR_REGION = {"ILF": "LatAm", "ARGT": "LatAm", "4BRZ": "LatAm", "HEWJ": "Japan", "EWJ": "Japan", "MAGS": "N. America"}
 
 
 def geografia(tk: str) -> dict[str, float]:

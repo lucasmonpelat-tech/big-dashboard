@@ -334,6 +334,30 @@
       "countries_as_of": "2026-11-27",
       "countries_nota": "EXACTO: suma posicion por posicion del CSV de holdings de iShares (campo Location) al 2026-11-27, 605 acciones, normalizado a 100. Generado por scripts/fetch_passive_geo.py."
     },
+    "US46434G8226": {
+      "ticker": "EWJ",
+      "name": "ISHARES INC MSCI JAPAN ETF",
+      "sleeve": "Equity",
+      "archivo": "EWJ.json",
+      "as_of_factsheet": null,
+      "yield": {
+        "valor": 2.0,
+        "tipo": "Distribution Yield",
+        "as_of": "2026-05-14",
+        "fuente": "Estimacion heredada de la ficha de HEWJ (mismo subyacente, MSCI Japan div yield ~2%); falta el factsheet de iShares.",
+        "de_factsheet": false,
+        "nota": null
+      },
+      "countries": [
+        {
+          "c": "JP",
+          "p": 100
+        }
+      ],
+      "countries_de_factsheet": false,
+      "countries_as_of": "2026-12-03",
+      "countries_nota": "ETF del indice MSCI Japan: Japon 100% por definicion. SIN cobertura cambiaria (expuesto al yen), a diferencia de HEWJ, al que reemplaza desde el 02-Dec-2026."
+    },
     "LU2966298809": {
       "ticker": "FLEX",
       "name": "FRANKLIN LEXINGTON PE SECONDARIES FUND CLASS I (ACC)(USD) IS",
@@ -864,6 +888,30 @@
       "countries_de_factsheet": true,
       "countries_as_of": "2026-09-30",
       "countries_nota": "El factsheet no publica desglose por pais; se usa 'Currency Allocations' (USD 45.15% / EUR 54.85%) como proxy del origen del colateral (CLOs de EE.UU. y Europa)."
+    },
+    "IE000MVZ49F4": {
+      "ticker": "NBCOM",
+      "name": "Neuberger Berman Commodities Fund USD I Accumulating Class",
+      "sleeve": "Alternatives",
+      "archivo": "NBCOM.json",
+      "as_of_factsheet": "2026-02-27",
+      "yield": {
+        "valor": 0,
+        "tipo": "N/A",
+        "as_of": "2026-02-27",
+        "fuente": "Factsheet 27-Feb-2026: clase de acumulacion, exposicion a commodities via derivados; no distribuye.",
+        "de_factsheet": true,
+        "nota": null
+      },
+      "countries": [
+        {
+          "c": "GLOBAL",
+          "p": 100
+        }
+      ],
+      "countries_de_factsheet": true,
+      "countries_as_of": "2026-02-27",
+      "countries_nota": "Commodity: canasta global de futuros (energia, metales, agricultura, ganado). Sin exposicion por pais, igual que CPER y GLD."
     },
     "IE00BFMHRK20": {
       "ticker": "NBGMT",

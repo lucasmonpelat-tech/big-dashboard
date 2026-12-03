@@ -3,7 +3,7 @@
   "method": "Cost basis ponderado (UGL Pershing) + Bench Dollar-Weighted (transactions). Alpha Real = Return - Bench DW.",
   "sleeve": "Alternatives",
   "period_end": "2026-12-03",
-  "n_open": 8,
+  "n_open": 9,
   "n_closed": 3,
   "holdings": [
     {
@@ -360,6 +360,29 @@
       "first_buy_date": "2026-11-05",
       "last_sell_date": "Multiple",
       "n_lots": 1
+    },
+    {
+      "ticker": "NBCOM",
+      "sleeve": "Alternatives",
+      "status": "OPEN",
+      "isin": "IE000MVZ49F4",
+      "name": "NEUBERGER COMMODITIES FUND CLASS I (ACC)(USD)",
+      "qty": 5875.077,
+      "mv_usd": 95000.0,
+      "cost_basis_usd": 95030.0,
+      "unrealized_gl_usd": -30.0,
+      "return_pct": -0.03,
+      "last_price_pershing": 16.17,
+      "bench_label": "ACWI",
+      "first_buy_date": "2026-12-02",
+      "period_end": "2026-12-03",
+      "n_trades": 1,
+      "buys_history": [
+        {
+          "date": "2026-12-02",
+          "cost": 95030.0
+        }
+      ]
     }
   ],
   "_daily_refresh_note": "Daily refresh 2026-12-03: MV con precios T-1, bench DW recalculado. Cost basis y qty fijos del ultimo Pershing dump."

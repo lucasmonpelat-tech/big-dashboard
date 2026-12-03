@@ -73,6 +73,9 @@ INSTRUMENTS = {
     "IE00B5BMR087": {"ticker": "CSPX", "name": "iShares Core S&P 500 UCITS ETF"},
     "US37950E2596": {"ticker": "ARGT", "name": "Global X MSCI Argentina ETF"},
     "US4642873909": {"ticker": "ILF",  "name": "iShares Latin America 40 ETF"},
+    # 2026-12-03: EWJ (reemplaza a HEWJ desde el 02-Dec). Sin precio aca, refresh_equity_daily lo
+    # omitia del MV pero SI contaba la compra como flujo: el Equity sleeve caia -2,9% falso.
+    "US46434G8226": {"ticker": "EWJ",  "name": "iShares MSCI Japan ETF"},
     # FI open-end funds (2026-07-28): mismo problema que las UCITS de arriba --
     # fi_fund_nav.json (baha) nunca trajo nada ("navs": {} desde siempre). NO se
     # incluyen aca TGF/BPCC (bonos, precio per-100-face, ya resueltos via

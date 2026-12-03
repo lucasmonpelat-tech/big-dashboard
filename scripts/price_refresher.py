@@ -41,6 +41,7 @@ STOOQ_TICKERS = {
     "THOR":  {"symbol": "TIBIX",   "currency": "USD"},
     "4BRZ":  {"symbol": "EWZ",     "currency": "USD"},  # US-listed proxy de MSCI Brazil
     "MAGS":  {"symbol": "MAGS",    "currency": "USD"},  # Roundhill Mag 7 ETF (entrada 2026-07-02)
+    "EWJ":   {"symbol": "EWJ",     "currency": "USD"},  # iShares MSCI Japan (entrada 2026-12-02, reemplaza a HEWJ)
     "HEWJ":  {"symbol": "HEWJ",    "currency": "USD"},  # iShares Currency Hedged MSCI Japan (entrada 2026-07-02)
     "DYNF":  {"symbol": "DYNF",    "currency": "USD"},  # iShares U.S. Equity Factor Rotation (entrada 2026-10-02)
     "CPER":  {"symbol": "CPER",    "currency": "USD"},  # US Copper Index Fund (entrada 2026-10-02)

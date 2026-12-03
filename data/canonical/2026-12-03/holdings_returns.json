@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-03",
-  "generated_at": "2026-12-03T13:14:28Z",
+  "generated_at": "2026-12-03T13:23:31Z",
   "note": "Holdings con MV/return DIRECTO de Pershing UGL (canonical v2 pnl.json). Bench DW calculado desde buys_history + bench indices. Fixes bug de precio staleado del compute_holdings_returns.py viejo.",
   "sources": {
     "positions": "data/canonical/2026-12-03/positions.json",
@@ -10,7 +10,7 @@
   "sleeves": {
     "equity": {
       "bench_label": "ACWI",
-      "n_open": 12,
+      "n_open": 11,
       "holdings": [
         {
           "ticker": "CSPX",
@@ -482,12 +482,12 @@
           "bench_dw_pct": 0.0,
           "bench_si_metodo": "dollar-weighted sobre lotes abiertos (UGL)",
           "alpha_real_pp": -0.27,
-          "ytd_pct": null,
-          "ytd_metodo": "sin anchor 31-Dic (comprado en 2026): falta el NAV del fondo al 31-Dic-25",
-          "ytd_as_of": null,
+          "ytd_pct": 13.59,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_as_of": "2026-12-02",
           "ytd_fuente": null,
           "bench_ytd_pct": 8.91,
-          "alpha_ytd_pp": null,
+          "alpha_ytd_pp": 4.68,
           "first_buy_date": "2026-12-02",
           "n_trades": 1,
           "buys_history": [
@@ -525,37 +525,6 @@
             {
               "date": "2026-02-03",
               "cost": 367141.0
-            }
-          ],
-          "_mv_source": "pershing_ugl"
-        },
-        {
-          "ticker": "G64401204",
-          "name": "NEUBERGER COMMODITIES FUND CLASS I (ACC)(USD)",
-          "isin": "IE000MVZ49F4",
-          "pershing_id": "G64401204",
-          "status": "OPEN",
-          "qty": 5875.077,
-          "mv_usd": 95000.0,
-          "cost_basis_usd": 95030.0,
-          "unrealized_gl_usd": -30.0,
-          "return_pct": -0.03,
-          "bench_label": "ACWI",
-          "bench_dw_pct": 0.0,
-          "bench_si_metodo": "dollar-weighted sobre lotes abiertos (UGL)",
-          "alpha_real_pp": -0.03,
-          "ytd_pct": null,
-          "ytd_metodo": "sin anchor 31-Dic (comprado en 2026): falta el NAV del fondo al 31-Dic-25",
-          "ytd_as_of": null,
-          "ytd_fuente": null,
-          "bench_ytd_pct": 8.91,
-          "alpha_ytd_pp": null,
-          "first_buy_date": "2026-12-02",
-          "n_trades": 1,
-          "buys_history": [
-            {
-              "date": "2026-12-02",
-              "cost": 95030.0
             }
           ],
           "_mv_source": "pershing_ugl"
@@ -933,7 +902,7 @@
     },
     "alternatives": {
       "bench_label": "ACWI",
-      "n_open": 9,
+      "n_open": 10,
       "holdings": [
         {
           "ticker": "CALP",
@@ -1274,6 +1243,37 @@
             {
               "date": "2025-09-22",
               "cost": 490050.0
+            }
+          ],
+          "_mv_source": "pershing_ugl"
+        },
+        {
+          "ticker": "NBCOM",
+          "name": "NEUBERGER COMMODITIES FUND CLASS I (ACC)(USD)",
+          "isin": "IE000MVZ49F4",
+          "pershing_id": "G64401204",
+          "status": "OPEN",
+          "qty": 5875.077,
+          "mv_usd": 95000.0,
+          "cost_basis_usd": 95030.0,
+          "unrealized_gl_usd": -30.0,
+          "return_pct": -0.03,
+          "bench_label": "ACWI",
+          "bench_dw_pct": 0.0,
+          "bench_si_metodo": "dollar-weighted sobre lotes abiertos (UGL)",
+          "alpha_real_pp": -0.03,
+          "ytd_pct": null,
+          "ytd_metodo": "sin anchor 31-Dic (comprado en 2026): falta el NAV del fondo al 31-Dic-25",
+          "ytd_as_of": null,
+          "ytd_fuente": null,
+          "bench_ytd_pct": 8.91,
+          "alpha_ytd_pp": null,
+          "first_buy_date": "2026-12-02",
+          "n_trades": 1,
+          "buys_history": [
+            {
+              "date": "2026-12-02",
+              "cost": 95030.0
             }
           ],
           "_mv_source": "pershing_ugl"
