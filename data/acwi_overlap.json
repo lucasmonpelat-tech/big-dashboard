@@ -1,12 +1,11 @@
 {
-  "refreshedAt": "2026-12-03",
+  "refreshedAt": "2026-12-04",
   "fund_asof": {
     "ARGT": "2026-08-14",
     "CSPX": "2026-11-13",
     "DYNF": "2026-11-13",
     "EMXC": "2026-11-05",
     "EWJ": "2026-12-01",
-    "HEWJ": "2026-07-17",
     "ILF": "2026-08-20",
     "JHGSC": "2026-07-31",
     "MAGS": "2026-07-15",
@@ -19,8 +18,8 @@
   "method": "BIG_exposure[stock] = \u03a3 (fund_weight_in_BIG \u00d7 stock_weight_in_fund / 100)",
   "summary": {
     "total_acwi_top10": 24.02,
-    "total_big_top10_exposure": 16.3,
-    "diff_pp": -7.72
+    "total_big_top10_exposure": 16.03,
+    "diff_pp": -7.99
   },
   "overlap": [
     {
@@ -29,12 +28,18 @@
       "sector": "Information Technology",
       "location": "United States",
       "weight_acwi": 5.18,
-      "weight_big": 3.422,
-      "diff_pp": -1.758,
+      "weight_big": 3.373,
+      "diff_pp": -1.807,
       "contributors": [
         {
+          "fund": "MAGS",
+          "fund_weight_in_equity_sleeve": 5.07,
+          "stock_weight_in_fund": 15.1,
+          "contribution": 0.766
+        },
+        {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.31,
+          "fund_weight_in_equity_sleeve": 19.3,
           "stock_weight_in_fund": 7.97116,
           "contribution": 1.539
         },
@@ -43,12 +48,6 @@
           "fund_weight_in_equity_sleeve": 12.96,
           "stock_weight_in_fund": 8.24,
           "contribution": 1.068
-        },
-        {
-          "fund": "MAGS",
-          "fund_weight_in_equity_sleeve": 5.4,
-          "stock_weight_in_fund": 15.1,
-          "contribution": 0.816
         }
       ]
     },
@@ -58,26 +57,26 @@
       "sector": "Information Technology",
       "location": "United States",
       "weight_acwi": 3.71,
-      "weight_big": 2.7,
-      "diff_pp": -1.01,
+      "weight_big": 2.655,
+      "diff_pp": -1.055,
       "contributors": [
         {
+          "fund": "MAGS",
+          "fund_weight_in_equity_sleeve": 5.07,
+          "stock_weight_in_fund": 14.0,
+          "contribution": 0.71
+        },
+        {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.31,
+          "fund_weight_in_equity_sleeve": 19.3,
           "stock_weight_in_fund": 6.0418,
-          "contribution": 1.167
+          "contribution": 1.166
         },
         {
           "fund": "DYNF",
           "fund_weight_in_equity_sleeve": 12.96,
           "stock_weight_in_fund": 6.0,
-          "contribution": 0.777
-        },
-        {
-          "fund": "MAGS",
-          "fund_weight_in_equity_sleeve": 5.4,
-          "stock_weight_in_fund": 14.0,
-          "contribution": 0.756
+          "contribution": 0.778
         }
       ]
     },
@@ -87,12 +86,18 @@
       "sector": "Information Technology",
       "location": "United States",
       "weight_acwi": 3.66,
-      "weight_big": 2.544,
-      "diff_pp": -1.116,
+      "weight_big": 2.498,
+      "diff_pp": -1.162,
       "contributors": [
         {
+          "fund": "MAGS",
+          "fund_weight_in_equity_sleeve": 5.07,
+          "stock_weight_in_fund": 14.2,
+          "contribution": 0.721
+        },
+        {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.31,
+          "fund_weight_in_equity_sleeve": 19.3,
           "stock_weight_in_fund": 5.96379,
           "contribution": 1.151
         },
@@ -101,12 +106,6 @@
           "fund_weight_in_equity_sleeve": 12.96,
           "stock_weight_in_fund": 4.83,
           "contribution": 0.626
-        },
-        {
-          "fund": "MAGS",
-          "fund_weight_in_equity_sleeve": 5.4,
-          "stock_weight_in_fund": 14.2,
-          "contribution": 0.767
         }
       ]
     },
@@ -116,12 +115,18 @@
       "sector": "Consumer Discretionary",
       "location": "United States",
       "weight_acwi": 2.56,
-      "weight_big": 2.113,
-      "diff_pp": -0.447,
+      "weight_big": 2.067,
+      "diff_pp": -0.493,
       "contributors": [
         {
+          "fund": "MAGS",
+          "fund_weight_in_equity_sleeve": 5.07,
+          "stock_weight_in_fund": 14.2,
+          "contribution": 0.721
+        },
+        {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.31,
+          "fund_weight_in_equity_sleeve": 19.3,
           "stock_weight_in_fund": 4.01269,
           "contribution": 0.775
         },
@@ -129,13 +134,7 @@
           "fund": "DYNF",
           "fund_weight_in_equity_sleeve": 12.96,
           "stock_weight_in_fund": 4.41,
-          "contribution": 0.571
-        },
-        {
-          "fund": "MAGS",
-          "fund_weight_in_equity_sleeve": 5.4,
-          "stock_weight_in_fund": 14.2,
-          "contribution": 0.767
+          "contribution": 0.572
         }
       ]
     },
@@ -145,14 +144,14 @@
       "sector": "Information Technology",
       "location": "Taiwan",
       "weight_acwi": 1.74,
-      "weight_big": 0.582,
-      "diff_pp": -1.158,
+      "weight_big": 0.586,
+      "diff_pp": -1.154,
       "contributors": [
         {
           "fund": "THOR",
-          "fund_weight_in_equity_sleeve": 9.54,
+          "fund_weight_in_equity_sleeve": 9.61,
           "stock_weight_in_fund": 6.1,
-          "contribution": 0.582
+          "contribution": 0.586
         }
       ]
     },
@@ -162,12 +161,18 @@
       "sector": "Communication",
       "location": "United States",
       "weight_acwi": 1.72,
-      "weight_big": 1.544,
-      "diff_pp": -0.176,
+      "weight_big": 1.499,
+      "diff_pp": -0.221,
       "contributors": [
         {
+          "fund": "MAGS",
+          "fund_weight_in_equity_sleeve": 5.07,
+          "stock_weight_in_fund": 13.8,
+          "contribution": 0.7
+        },
+        {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.31,
+          "fund_weight_in_equity_sleeve": 19.3,
           "stock_weight_in_fund": 2.66067,
           "contribution": 0.514
         },
@@ -176,12 +181,6 @@
           "fund_weight_in_equity_sleeve": 12.96,
           "stock_weight_in_fund": 2.2,
           "contribution": 0.285
-        },
-        {
-          "fund": "MAGS",
-          "fund_weight_in_equity_sleeve": 5.4,
-          "stock_weight_in_fund": 13.8,
-          "contribution": 0.745
         }
       ]
     },
@@ -191,18 +190,18 @@
       "sector": "Information Technology",
       "location": "United States",
       "weight_acwi": 1.55,
-      "weight_big": 1.075,
-      "diff_pp": -0.475,
+      "weight_big": 1.077,
+      "diff_pp": -0.473,
       "contributors": [
         {
           "fund": "THOR",
-          "fund_weight_in_equity_sleeve": 9.54,
+          "fund_weight_in_equity_sleeve": 9.61,
           "stock_weight_in_fund": 2.7,
-          "contribution": 0.258
+          "contribution": 0.26
         },
         {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.31,
+          "fund_weight_in_equity_sleeve": 19.3,
           "stock_weight_in_fund": 2.5308,
           "contribution": 0.489
         },
@@ -220,12 +219,18 @@
       "sector": "Communication",
       "location": "United States",
       "weight_acwi": 1.4,
-      "weight_big": 1.567,
-      "diff_pp": 0.167,
+      "weight_big": 1.517,
+      "diff_pp": 0.117,
       "contributors": [
         {
+          "fund": "MAGS",
+          "fund_weight_in_equity_sleeve": 5.07,
+          "stock_weight_in_fund": 15.4,
+          "contribution": 0.782
+        },
+        {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.31,
+          "fund_weight_in_equity_sleeve": 19.3,
           "stock_weight_in_fund": 2.16915,
           "contribution": 0.419
         },
@@ -234,12 +239,6 @@
           "fund_weight_in_equity_sleeve": 12.96,
           "stock_weight_in_fund": 2.44,
           "contribution": 0.316
-        },
-        {
-          "fund": "MAGS",
-          "fund_weight_in_equity_sleeve": 5.4,
-          "stock_weight_in_fund": 15.4,
-          "contribution": 0.832
         }
       ]
     },
@@ -254,7 +253,7 @@
       "contributors": [
         {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.31,
+          "fund_weight_in_equity_sleeve": 19.3,
           "stock_weight_in_fund": 2.13194,
           "contribution": 0.412
         }
@@ -271,7 +270,7 @@
       "contributors": [
         {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.31,
+          "fund_weight_in_equity_sleeve": 19.3,
           "stock_weight_in_fund": 1.77098,
           "contribution": 0.342
         }
