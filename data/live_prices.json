@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2026-12-05T13:11:49.200334",
+  "refreshedAt": "2026-12-06T10:44:54.417244",
   "prices": {
     "ILF": {
       "price": 30.5,
@@ -10,7 +10,9 @@
       "low": 30.420000076293945,
       "volume": 786800.0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.416492",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "ARGT": {
       "price": 69.25,
@@ -21,7 +23,9 @@
       "low": 67.48999786376953,
       "volume": 85000.0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.416602",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "GLD": {
       "price": 346.9100036621094,
@@ -32,7 +36,9 @@
       "low": 340.010009765625,
       "volume": 13229900.0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.416668",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "IBIT": {
       "price": 27.549999237060547,
@@ -43,7 +49,9 @@
       "low": 26.825000762939453,
       "volume": 159434300.0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.416729",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "CSPX": {
       "price": 791.260009765625,
@@ -54,7 +62,9 @@
       "low": 788.9749145507812,
       "volume": 183188.0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.416785",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "THOR": {
       "price": 36.15999984741211,
@@ -65,7 +75,9 @@
       "low": 36.15999984741211,
       "volume": 0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.416841",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "4BRZ": {
       "price": 31.149999618530273,
@@ -76,7 +88,9 @@
       "low": 31.06999969482422,
       "volume": 21128300.0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.416895",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "MAGS": {
       "price": 65.4000015258789,
@@ -87,7 +101,9 @@
       "low": 64.95500183105469,
       "volume": 6561400.0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.416949",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "EWJ": {
       "price": 90.76000213623047,
@@ -98,7 +114,9 @@
       "low": 90.5,
       "volume": 3752800.0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.417002",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "HEWJ": {
       "price": 59.150001525878906,
@@ -109,7 +127,9 @@
       "low": 58.95000076293945,
       "volume": 71400.0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.417061",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "DYNF": {
       "price": 64.44999694824219,
@@ -120,7 +140,9 @@
       "low": 64.19000244140625,
       "volume": 1869300.0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.417128",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "CPER": {
       "price": 33.54999923706055,
@@ -131,7 +153,9 @@
       "low": 33.31999969482422,
       "volume": 205100.0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.417184",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "EMXC": {
       "price": 87.29000091552734,
@@ -142,15 +166,17 @@
       "low": 86.95999908447266,
       "volume": 2220300.0,
       "source": "Yahoo Finance",
-      "stale": false
+      "stale": true,
+      "stale_since": "2026-12-06T10:44:54.417236",
+      "stale_reason": "yfinance retorno NaN/None"
     },
     "HLEND": null,
     "BPCC": null,
     "GCRED": null
   },
   "_meta": {
-    "fresh": 13,
-    "stale": 0,
+    "fresh": 0,
+    "stale": 13,
     "guard_note": "Tickers con stale=true mantienen ultimo precio valido (yfinance retorno NaN)"
   }
 }
