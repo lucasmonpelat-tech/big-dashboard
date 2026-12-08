@@ -1,30 +1,30 @@
 {
   "_description": "Atribucion YTD del fondo BIG: peso x retorno por sleeve. Compara contra Lynk oficial. Residuo = inputs imperfectos (otros fees Lynk, alts data lag, cash approx).",
-  "refreshedAt": "2026-12-08T02:31:58.319845",
+  "refreshedAt": "2026-12-08T13:14:23.941945",
   "as_of_date": "2026-12-08",
   "ytd_anchor": "2025-12-31",
   "days_ytd": 342,
   "sleeves": [
     {
       "name": "Equity",
-      "value_usd": 8576859.43,
-      "weight_pct": 30.37,
-      "ytd_pct": 3.14,
-      "contribution_pp": 0.953
+      "value_usd": 8555335.91,
+      "weight_pct": 30.31,
+      "ytd_pct": 2.88,
+      "contribution_pp": 0.872
     },
     {
       "name": "Fixed Income",
-      "value_usd": 11233015.34,
-      "weight_pct": 39.78,
-      "ytd_pct": 0.54,
-      "contribution_pp": 0.214
+      "value_usd": 11242185.97,
+      "weight_pct": 39.83,
+      "ytd_pct": 0.62,
+      "contribution_pp": 0.247
     },
     {
       "name": "Alternatives",
-      "value_usd": 8411837.6,
-      "weight_pct": 29.79,
-      "ytd_pct": 1.08,
-      "contribution_pp": 0.323
+      "value_usd": 8410897.58,
+      "weight_pct": 29.8,
+      "ytd_pct": 1.07,
+      "contribution_pp": 0.319
     },
     {
       "name": "Cash",
@@ -34,13 +34,13 @@
       "contribution_pp": 0.0
     }
   ],
-  "gross_reconstructed_pct": 1.49,
+  "gross_reconstructed_pct": 1.438,
   "mgmt_fee_pp": -1.687,
   "mgmt_fee_rate_annual_pct": 1.8,
-  "net_reconstructed_pct": -0.197,
-  "lynk_ytd_pct": 0.14,
-  "lynk_refreshed_at": "2026-12-08T02:29:14.462188",
-  "residual_pp": -0.337,
+  "net_reconstructed_pct": -0.249,
+  "lynk_ytd_pct": -0.1,
+  "lynk_refreshed_at": "2026-12-08T13:11:37.691354",
+  "residual_pp": -0.149,
   "alts_detail": [
     {
       "ticker": "CALP",
@@ -48,7 +48,7 @@
       "value_usd": 2804331.58,
       "weight_pct": 33.34,
       "ytd_pct": 6.45,
-      "contribution_pp": 2.15,
+      "contribution_pp": 2.151,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-09-30"
     },
@@ -98,7 +98,7 @@
       "value_usd": 654777.52,
       "weight_pct": 7.78,
       "ytd_pct": -45.7,
-      "contribution_pp": -3.557,
+      "contribution_pp": -3.558,
       "source": "Pershing T-1 (2026-12-07)",
       "valuation_date": "2026-12-07"
     },
@@ -116,7 +116,7 @@
       "ticker": "GCRED",
       "name": "Golub Capital Private Credit",
       "value_usd": 505940.98,
-      "weight_pct": 6.01,
+      "weight_pct": 6.02,
       "ytd_pct": 1.15,
       "contribution_pp": 0.069,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
@@ -125,12 +125,12 @@
     {
       "ticker": "NBCOM",
       "name": "Neuberger Berman Commodities Fund",
-      "value_usd": 95000.0,
-      "weight_pct": 1.13,
+      "value_usd": 94059.98,
+      "weight_pct": 1.12,
       "ytd_pct": 0,
       "contribution_pp": 0.0,
-      "source": "Pershing T-1 (2026-12-03)",
-      "valuation_date": "2026-12-03"
+      "source": "Pershing T-1 (2026-12-04)",
+      "valuation_date": "2026-12-04"
     },
     {
       "ticker": "CPER",
@@ -143,7 +143,7 @@
       "valuation_date": "2026-12-07"
     }
   ],
-  "total_aum": 28237005.549999997,
+  "total_aum": 28223712.64,
   "alpha_attribution": {
     "_description": "Decomposicion del alpha YTD por asset class. Benchmark 40/60 (40% ACWI / 60% AGG, ETF AOM). Contribucion del bench con pesos fijos del mandato: 30% ACWI (Equity) + 40% AGG (FI) + 30% ACWI (Alts). El TOTAL es el ETF AOM; la diferencia entre la suma de las filas y el AOM va al Residual.",
     "bench_label": "40/60 (AOM)",
@@ -155,33 +155,33 @@
     },
     "bench_ytd_aor_etf": 2.67,
     "acwi_ytd": 6.689,
-    "agg_ytd": -2.958,
+    "agg_ytd": -3.173,
     "bench_eq_contrib_pp": 2.007,
-    "bench_fi_contrib_pp": -1.183,
+    "bench_fi_contrib_pp": -1.269,
     "bench_alts_contrib_pp": 2.007,
-    "big_ytd": 0.14,
-    "alpha_ytd_total_pp": -2.53,
+    "big_ytd": -0.1,
+    "alpha_ytd_total_pp": -2.77,
     "components": [
       {
         "name": "Equity",
-        "big_contrib_pp": 0.953,
+        "big_contrib_pp": 0.872,
         "bench_contrib_pp": 2.007,
-        "alpha_pp": -1.054,
-        "comment": "BIG 30.4% @ +3.14% vs 30% ACWI @ +6.69%"
+        "alpha_pp": -1.135,
+        "comment": "BIG 30.3% @ +2.88% vs 30% ACWI @ +6.69%"
       },
       {
         "name": "Fixed Income",
-        "big_contrib_pp": 0.214,
-        "bench_contrib_pp": -1.183,
-        "alpha_pp": 1.397,
-        "comment": "BIG 39.8% @ +0.54% vs 40% AGG @ -2.96%"
+        "big_contrib_pp": 0.247,
+        "bench_contrib_pp": -1.269,
+        "alpha_pp": 1.516,
+        "comment": "BIG 39.8% @ +0.62% vs 40% AGG @ -3.17%"
       },
       {
         "name": "Alternatives",
-        "big_contrib_pp": 0.323,
+        "big_contrib_pp": 0.319,
         "bench_contrib_pp": 2.007,
-        "alpha_pp": -1.684,
-        "comment": "BIG 29.8% @ +1.08% vs 30% ACWI @ +6.69%"
+        "alpha_pp": -1.688,
+        "comment": "BIG 29.8% @ +1.07% vs 30% ACWI @ +6.69%"
       },
       {
         "name": "Cash",
@@ -199,18 +199,18 @@
       },
       {
         "name": "Nuestro Cálculo (NET)",
-        "big_contrib_pp": -0.197,
+        "big_contrib_pp": -0.249,
         "bench_contrib_pp": null,
         "alpha_pp": null,
         "is_subtotal": true,
-        "comment": "Suma Equity+FI+Alts+Cash+Fee = reconstruccion bottom-up (vs Lynk oficial +0.14%)"
+        "comment": "Suma Equity+FI+Alts+Cash+Fee = reconstruccion bottom-up (vs Lynk oficial -0.10%)"
       },
       {
         "name": "Residual",
-        "big_contrib_pp": -0.337,
+        "big_contrib_pp": -0.149,
         "bench_contrib_pp": null,
-        "alpha_pp": 0.497,
-        "comment": "Nuestro calculo (-0.20%) - Lynk oficial (+0.14%), mas la diferencia entre el bench por pesos del mandato (+2.83%) y el AOM 40/60 (+2.67%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
+        "alpha_pp": 0.223,
+        "comment": "Nuestro calculo (-0.25%) - Lynk oficial (-0.10%), mas la diferencia entre el bench por pesos del mandato (+2.74%) y el AOM 40/60 (+2.67%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
       }
     ]
   }

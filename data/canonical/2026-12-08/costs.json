@@ -6,12 +6,12 @@
     "transactions": "data/raw/2026-12-08/netx360/Transactions_JXD101380.xlsx",
     "ugl": "data/raw/2026-12-08/netx360/Unrealized+Gain+Loss_JXD101380.xlsx"
   },
-  "generated_at": "2026-12-08T02:31:58Z",
+  "generated_at": "2026-12-08T13:14:24Z",
   "totals": {
     "commissions_txn_30d": 50.0,
     "fees_txn_30d": 287.4,
-    "commissions_taxlots_current": 812.7,
-    "fees_taxlots_current": 2088.0
+    "commissions_taxlots_current": 837.7,
+    "fees_taxlots_current": 2104.0
   },
   "by_transaction": [
     {
@@ -19,16 +19,16 @@
       "security_id": null,
       "description": "",
       "commission": 25.0,
-      "fees": 16.0,
-      "principal": -100225.0
+      "fees": 18.08,
+      "principal": 100514.0
     },
     {
       "process_date": "2026-12-07",
       "security_id": null,
       "description": "",
       "commission": 25.0,
-      "fees": 18.08,
-      "principal": 100514.0
+      "fees": 16.0,
+      "principal": -100225.0
     },
     {
       "process_date": "2026-12-03",
@@ -684,7 +684,7 @@
       "description": "SPDR GOLD TR GOLD SHS",
       "commission": 0.0,
       "fees": 2.0,
-      "current_cost": 97968.39,
+      "current_cost": 8626.15,
       "entry_date": "2025-07-02"
     },
     {
@@ -848,6 +848,15 @@
       "fees": 16.0,
       "current_cost": 29813.65,
       "entry_date": "2026-11-05"
+    },
+    {
+      "security_id": "IBIT",
+      "taxlot_id": "20261207I1CQQ0",
+      "description": "ISHARES BITCOIN TR ETF SHS BEN INT",
+      "commission": 25.0,
+      "fees": 16.0,
+      "current_cost": 100266.0,
+      "entry_date": "2026-12-07"
     },
     {
       "security_id": "ILF",
