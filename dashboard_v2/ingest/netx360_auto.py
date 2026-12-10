@@ -977,6 +977,120 @@ BASE_URL = "https://www2.netx360.com/plus"
 BIG_ACCOUNT_ID = CUENTA_FONDO
 
 
+def cuenta_en_contexto(page):
+    """Numero de la cuenta ACTIVA segun el titulo de contexto de NetX360
+    (<mat-label class="fw-PageTitle_Context">NOMBRE <span>CUENTA</span>).
+    None si la pantalla no tiene ese titulo. REGLA 1: el valor se usa solo para
+    comparar contra la cuenta del fondo; nunca se imprime ni se guarda."""
+    try:
+        v = page.evaluate("""() => {
+            const e = document.querySelector('.fw-PageTitle_Context span');
+            return e ? (e.textContent || '').trim() : null;
+        }""")
+        return v or None
+    except Exception:
+        return None
+
+
+def fondo_esta_activo(page) -> bool:
+    """True solo si la cuenta activa es la del fondo. Si la pantalla trae titulo
+    de contexto, manda el titulo (comparacion exacta); si no lo trae, alcanza
+    con que el numero del fondo este en pantalla."""
+    ctx = cuenta_en_contexto(page)
+    if ctx is not None:
+        return ctx == CUENTA_FONDO
+    try:
+        return CUENTA_FONDO in page.evaluate("() => document.body.innerText || ''")
+    except Exception:
+        return False
+
+
+def ir_a_cuenta_por_buscador(page, account_id: str) -> bool:
+    """Llega a la cuenta escribiendo su numero en el buscador de arriba.
+
+    REGLA 1 (2026-12-10): es el camino preferido porque NO abre la lista de
+    cuentas (188 cuentas de clientes). El numero se pega entero de una vez
+    (fill), no letra por letra: asi el buscador nunca sugiere otras cuentas.
+    Devuelve True solo si el titulo de contexto queda en la cuenta pedida.
+    """
+    exigir_cuenta_permitida(account_id, "ir_a_cuenta_por_buscador")
+    if cuenta_en_contexto(page) == account_id:
+        print("    La cuenta del fondo ya estaba activa: no hace falta buscar.")
+        return True
+    try:
+        abrio = False
+        for sel in ['global-searchwrapper-element input[placeholder="Search"]',
+                    '.fw-Search_Input input', '.fw-Search input']:
+            try:
+                el = page.locator(sel).first
+                if el.count() > 0:
+                    el.click(force=True, timeout=3000)
+                    abrio = True
+                    break
+            except Exception:
+                continue
+        if not abrio:
+            print("    [buscador] no encontre el campo Search de arriba.")
+            return False
+        time.sleep(1.5)
+
+        campo = None
+        for sel in ['context-search input[placeholder="Search"]',
+                    'input[placeholder="Search"]:not([readonly])']:
+            try:
+                el = page.locator(sel).first
+                if el.count() > 0 and el.is_visible(timeout=2000):
+                    campo = el
+                    break
+            except Exception:
+                continue
+        if campo is None:
+            print("    [buscador] el campo para escribir no aparecio.")
+            page.keyboard.press("Escape")
+            return False
+        campo.fill(account_id)
+        time.sleep(3)
+
+        # Click en el resultado cuyo texto es EXACTAMENTE la cuenta (fuera del
+        # titulo de contexto, que puede mostrar otra). Si no hay, Enter.
+        click = page.evaluate("""(cuenta) => {
+            const cand = Array.from(document.querySelectorAll('span, a, div, li, mat-option, td'))
+                .filter(e => (e.textContent || '').trim() === cuenta
+                             && !e.closest('.fw-PageTitle_Context')
+                             && e.offsetParent !== null);
+            if (!cand.length) return false;
+            const e = cand[cand.length - 1];           // el mas interno
+            const r = e.getBoundingClientRect();
+            const o = {bubbles: true, cancelable: true, view: window,
+                       clientX: r.left + r.width / 2, clientY: r.top + r.height / 2};
+            for (const t of ['mouseover', 'mousedown', 'mouseup', 'click'])
+                e.dispatchEvent(new MouseEvent(t, o));
+            return true;
+        }""", account_id)
+        if not click:
+            campo.press("Enter")
+        try:
+            page.wait_for_load_state("networkidle", timeout=15000)
+        except Exception:
+            pass
+        time.sleep(4)
+        if cuenta_en_contexto(page) == account_id:
+            print(f"    OK: cuenta {account_id} activa via buscador (sin abrir la lista)."
+                  f" [resultado {'clickeado' if click else 'con Enter'}]")
+            return True
+        print("    [buscador] no dejo activa la cuenta del fondo.")
+        try:
+            page.keyboard.press("Escape")
+        except Exception:
+            pass
+        return False
+    except CuentaNoPermitida:
+        raise
+    except Exception as e:  # noqa: BLE001
+        print(f"    [buscador] fallo: {type(e).__name__}")
+        return False
+
+
 def select_account(page, account_id: str = BIG_ACCOUNT_ID) -> bool:
     """
     Cambia la cuenta activa a account_id.
@@ -993,6 +1107,16 @@ def select_account(page, account_id: str = BIG_ACCOUNT_ID) -> bool:
     _CUENTA_FONDO_ACTIVA = False
     exigir_cuenta_permitida(account_id, "select_account")
     print(f"\n  Seleccionando cuenta {account_id}...")
+
+    # Camino preferido (regla 1): el buscador, que no abre la lista de cuentas.
+    if ir_a_cuenta_por_buscador(page, account_id):
+        _CUENTA_FONDO_ACTIVA = True
+        return True
+    # Si el buscador no anduvo se cae al camino viejo (la lista). Sigue sin
+    # guardarse ni imprimirse nada, pero se avisa para arreglar el buscador.
+    write_alert("buscador_cuenta_no_anduvo",
+                "El buscador de arriba no dejo activa la cuenta del fondo; se uso la lista de cuentas.",
+                action="Regla 1: el robot deberia llegar por el buscador. Revisar ir_a_cuenta_por_buscador con --headed.")
 
     # Approach A: click ACCOUNTS del nav + click Accounts del mega-menu
     # Approach B (fallback): navegar directo a la URL de All Accounts
@@ -1178,17 +1302,7 @@ def select_account(page, account_id: str = BIG_ACCOUNT_ID) -> bool:
 
     # Verificar que el chip "Account" arriba muestra el account_id (Angular SPA
     # no siempre cambia page.url, pero el chip es fuente de verdad).
-    account_active = False
-    try:
-        # Buscar el account_id en cualquier parte del DOM cerca del chip de Account
-        chip_text = page.evaluate(f"""() => {{
-            // Buscar textos con "{account_id}" cerca del label "Account"
-            const body = document.body.innerText || '';
-            return body.includes("{account_id}");
-        }}""")
-        account_active = bool(chip_text)
-    except Exception:
-        pass
+    account_active = fondo_esta_activo(page)
 
     if not account_active:
         print(f"    [ABORT] El chip Account NO muestra {account_id}. Click no aplico.")
@@ -1298,11 +1412,7 @@ def download_from_tab(page, tab_config, out_dir: Path) -> bool:
 
     # REGLA 1: antes de pedir cualquier export, la cuenta activa tiene que ser la
     # del fondo. Si la pantalla no la muestra, no se descarga nada.
-    try:
-        cuerpo = page.evaluate("() => document.body.innerText || ''")
-    except Exception:
-        cuerpo = ""
-    if not _CUENTA_FONDO_ACTIVA or CUENTA_FONDO not in cuerpo:
+    if not _CUENTA_FONDO_ACTIVA or not fondo_esta_activo(page):
         print(f"  [{name}] [REGLA 1] La pantalla no muestra la cuenta del fondo. NO se descarga.")
         write_alert(f"regla1_cuenta_no_activa_{name.lower()}",
                     f"Al ir a {name} la cuenta activa no era la del fondo. No se descargo nada.",
