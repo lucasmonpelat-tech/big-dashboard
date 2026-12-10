@@ -1,14 +1,14 @@
 {
-  "refreshedAt": "2026-12-10T03:32:37.263791",
+  "refreshedAt": "2026-12-10T12:53:34.443929",
   "inception": "2025-06-30",
   "benchmark_primary": "60/40 blend (60% ACWI + 40% AGG)",
   "benchmark_secondary": "HFRX Global HF proxy (QAI ETF)",
   "portfolio_metrics": {
-    "total_alts_usd": 8458966,
+    "total_alts_usd": 8459436,
     "sub_class_breakdown_pct": {
       "private_equity": 41.09,
       "crypto": 8.15,
-      "commodity": 10.74,
+      "commodity": 10.75,
       "private_credit": 22.37,
       "private_infra": 17.66
     },
@@ -28,25 +28,25 @@
         "alpha": -5.22
       },
       "6M": {
-        "sleeve": 0.64,
+        "sleeve": 0.65,
         "bmk6040": 4.64,
-        "alpha": -4.0
+        "alpha": -3.99
       },
       "YTD": {
-        "sleeve": 1.65,
+        "sleeve": 1.66,
         "bmk6040": 8.03,
-        "alpha": -6.38
+        "alpha": -6.37
       },
       "SI": {
-        "sleeve": 6.31,
+        "sleeve": 6.32,
         "bmk6040": 15.79,
-        "alpha": -9.48
+        "alpha": -9.47
       }
     },
     "annualized": {
-      "sleeve": 4.41,
+      "sleeve": 4.42,
       "bmk6040": 15.05,
-      "alpha": -10.64
+      "alpha": -10.63
     }
   },
   "stats_vs_hfrx": {
@@ -102,7 +102,7 @@
     "2026-09": 111.5234,
     "2026-10": 110.0802,
     "2026-11": 107.0947,
-    "2026-12": 106.3107
+    "2026-12": 106.3167
   },
   "bmk6040_index": {
     "2025-06": 100.0,
@@ -156,7 +156,7 @@
     "2026-09": 0.004374,
     "2026-10": -0.012941,
     "2026-11": -0.027121,
-    "2026-12": -0.00732
+    "2026-12": -0.007265
   },
   "holdings": [
     {
@@ -223,14 +223,14 @@
       "value_usd": 767778.35,
       "weight_pct": 9.08,
       "si_return_pct": 4.45,
-      "ytd_return_pct": 2.3,
+      "ytd_return_pct": 3.82,
       "contribution_pct": 0.4,
-      "ytd_contribution_pct": 0.21,
+      "ytd_contribution_pct": 0.35,
       "assumed_annual_pct": 9.5,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
-      "valuation_date": "2026-09-29",
-      "days_since_valuation": 72,
-      "ytd_as_of": "2026-09-29",
+      "valuation_date": "2026-12-10",
+      "days_since_valuation": 0,
+      "ytd_as_of": "2026-12-10",
       "ytd_metodo": "valor Pershing vs valor 31-Dic (statement)"
     },
     {
@@ -330,22 +330,22 @@
       "ticker": "NBCOM",
       "name": "Neuberger Berman Commodities Fund",
       "sub_class": "commodity",
-      "value_usd": 93061.22,
-      "weight_pct": 1.1,
+      "value_usd": 93531.23,
+      "weight_pct": 1.11,
       "si_return_pct": null,
       "ytd_return_pct": null,
       "contribution_pct": null,
       "ytd_contribution_pct": null,
       "assumed_annual_pct": null,
-      "source": "Pershing T-1 (2026-12-07)",
-      "valuation_date": "2026-12-07",
-      "days_since_valuation": 3,
+      "source": "Pershing T-1 (2026-12-08)",
+      "valuation_date": "2026-12-08",
+      "days_since_valuation": 2,
       "_alta": "Agregado 2026-12-03. Comprado el 30-Nov-2026 ($95k). Sin ancla 31-Dic (compra de 2026): YTD vacio hasta 2027.",
       "ytd_as_of": null,
       "ytd_metodo": "Pershing UGL (MV vs costo, NO es YTD de calendario)"
     }
   ],
-  "_daily_refresh_note": "Refresh diario 2026-12-10: 4 liquidos via Pershing T-1, 2 via Pershing T-1, 1 via Carlyle statement, 0 frozen statement. Total activo: $8,420,908.",
-  "_sync_alts_ugl_at": "2026-12-10T03:32:38.676456",
+  "_daily_refresh_note": "Refresh diario 2026-12-10: 4 liquidos via Pershing T-1, 2 via Pershing T-1, 1 via Carlyle statement, 0 frozen statement. Total activo: $8,421,378.",
+  "_sync_alts_ugl_at": "2026-12-10T12:53:36.335469",
   "_sync_alts_ugl_note": "Por holding: MV y SI (desde la compra) de Pershing UGL; YTD de calendario del canonical (anchor 31-Dic o statement del gestor). Sleeve SI/YTD: TWR de alts_sleeve_real.json."
 }
