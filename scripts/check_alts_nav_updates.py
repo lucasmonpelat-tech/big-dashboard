@@ -114,6 +114,7 @@ def foto(fecha, ids):
             "price_date": h.get("price_date"),
             "mv": h.get("market_value_usd"),
             "qty": h.get("quantity"),
+            "desc": h.get("description"),
         }
     return out
 
@@ -124,17 +125,59 @@ def variacion(a, b):
     return (b - a) / abs(a) * 100
 
 
-def comparar(ant, act):
+def _qty_es_valor(h):
+    """True si el fondo no publica precio y Pershing pone el VALOR en la cantidad."""
+    return (h.get("precio") is None and h.get("qty") is not None
+            and h.get("mv") is not None and abs(h["qty"] - h["mv"]) < 0.01)
+
+
+def flujos_sin_precio(f_ant, f_act):
+    """Descripciones (mayusculas) con plata REAL movida entre las dos fotos.
+
+    Para los fondos sin precio (HLEND, GCRED) la unica forma de separar una
+    compra de una re-marca es el libro de transacciones: la re-marca entra como
+    'POSITION ADJUSTMENT INCREASE/DECREASE' con monto neto 0; una suscripcion o
+    un rescate mueven plata.
+    """
+    f = CANONICAL / f_act / "transactions.json"
+    if not f.exists():
+        return set()
+    try:
+        d = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        return set()
+    out = set()
+    for t in d.get("transactions", []):
+        fecha = t.get("process_date") or t.get("trade_date") or ""
+        if not fecha or fecha <= f_ant:
+            continue
+        if abs(t.get("net_amount_base_ccy") or 0) > 0.005:
+            out.add(" ".join((t.get("description") or "").upper().split()))
+    return out
+
+
+def comparar(ant, act, flujos=None):
     """(remarcas, movimientos_de_cantidad) entre dos fotos."""
     remarcas, cantidades = [], []
+    flujos = flujos or set()
     for tk, hoy in act.items():
         antes = ant.get(tk)
         if not antes:
             continue
 
+        # FIX 2026-12-10: en HLEND y GCRED la cantidad ES el valor (qty == mv), asi
+        # que TODA re-marca mueve la cantidad. La regla de abajo la tomaba por una
+        # compra y la descartaba: desde que existe esta alarma (10-Sep) nunca aviso
+        # de estos dos. Paso con HLEND el 10-Dic ($767.778 -> $779.217, sin mail).
+        # Ahora, si no hay plata movida en el libro de transacciones, es re-marca.
+        desc = " ".join((hoy.get("desc") or "").upper().split())
+        valor_en_qty = _qty_es_valor(antes) and _qty_es_valor(hoy)
+        hubo_flujo = bool(desc) and any(desc[:30] == f[:30] for f in flujos)
+
         # Cambio de cantidad = compra o venta. NO es una re-marca; se reporta
         # aparte para que no se confundan.
-        if antes.get("qty") is not None and hoy.get("qty") is not None \
+        if (not valor_en_qty or hubo_flujo) \
+                and antes.get("qty") is not None and hoy.get("qty") is not None \
                 and abs((hoy["qty"] or 0) - (antes["qty"] or 0)) > 0.0001:
             cantidades.append({
                 "ticker": tk, "qty_antes": antes["qty"], "qty_ahora": hoy["qty"],
@@ -195,7 +238,8 @@ def main():
 
     todas = []
     for f_ant, f_act in pares:
-        rem, cant = comparar(foto(f_ant, ids), foto(f_act, ids))
+        rem, cant = comparar(foto(f_ant, ids), foto(f_act, ids),
+                             flujos_sin_precio(f_ant, f_act))
         for r in rem:
             r["detectado_en"] = f_act
             r["contra"] = f_ant

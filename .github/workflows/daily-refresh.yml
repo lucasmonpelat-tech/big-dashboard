@@ -80,9 +80,21 @@ jobs:
       - id: check
         run: |
           FORCE="${{ inputs.force }}"
+          HORA=$(date -u +%H)
           if [ "$FORCE" = "true" ]; then
             echo "correr=si" >> $GITHUB_OUTPUT
             echo "force=true -- se corre igual."
+          elif [ "${{ github.event_name }}" = "schedule" ] && [ "$((10#$HORA))" -lt 12 ]; then
+            # FIX 2026-12-10: GitHub atrasa ESTE schedule (12:30 UTC) hasta pasada la
+            # medianoche UTC (08-Dic 02:28, 10-Dic 03:29). A esa hora "hoy" ya es el dia
+            # siguiente, last_run tiene la fecha de ayer y el guard concluia "no corrio":
+            # corrida completa a la medianoche ART, con login a NetX360 y un canonical del
+            # dia armado con datos de la vispera. Es el mismo problema que el watchdog
+            # (fix 26-Nov), pero por el schedule propio. Antes de las 12:00 UTC un
+            # 'schedule' es siempre el disparo atrasado de ayer: se saltea. Los disparos
+            # externos (cron-job.org / tarea local, workflow_dispatch) no pasan por aca.
+            echo "correr=no" >> $GITHUB_OUTPUT
+            echo "[guard] schedule atrasado (arranco a las ${HORA}h UTC, antes de las 12:00): es el de ayer. No se corre."
           else
             R=$(python scripts/should_run_refresh.py)
             echo "correr=$R" >> $GITHUB_OUTPUT
