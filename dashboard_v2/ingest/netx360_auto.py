@@ -44,6 +44,83 @@ except ImportError:
     keyring = None
 from playwright.sync_api import sync_playwright
 
+# ==========================================================================
+#  REGLA NUMERO UNO -- SOLO LA CUENTA DEL FONDO. NUNCA CLIENTES.
+#  Este robot entra a NetX360 unicamente a bajar los activos de la cuenta de
+#  BIG. No abre, no descarga, no captura y no imprime nada de ninguna otra
+#  cuenta. La regla completa y la unica lista de cuentas permitidas viven en
+#  dashboard_v2/regla_cuenta.py. Antes de tocar este archivo, leela.
+# ==========================================================================
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from dashboard_v2.regla_cuenta import (  # noqa: E402
+    CUENTA_FONDO, CuentaNoPermitida, exigir_cuenta_permitida, verificar_xlsx,
+)
+
+# Se pone en True recien cuando select_account() verifico que la cuenta activa
+# es la del fondo. Mientras sea False no se captura NADA de la pantalla: entre
+# el login y ese momento NetX360 muestra la cuenta por defecto del usuario y la
+# lista de cuentas, que son de clientes.
+_CUENTA_FONDO_ACTIVA = False
+
+# Capturas que versiones anteriores guardaban en pantallas con cuentas ajenas.
+# No tienen que existir: se borran al arrancar.
+_CAPTURAS_PROHIBIDAS = [
+    "account_list_debug.png", "account_list_debug.html", "account_click_failed.png",
+    "mega_menu_debug.png", "duplicate_page.png", "duplicate_page_debug.html",
+    "post_otp_page.png", "post_otp_page_debug.html",
+]
+
+
+def captura_segura(page, destino: Path, html: bool = True, png: bool = True) -> bool:
+    """Unica forma permitida de guardar screenshot/HTML despues del login.
+
+    Solo captura si (a) ya se verifico que la cuenta activa es la del fondo,
+    (b) no estamos en la lista de cuentas y (c) la pantalla no tiene links a
+    otras cuentas. Si no, no guarda nada y lo dice. `destino` va sin extension.
+    """
+    motivo = None
+    try:
+        if not _CUENTA_FONDO_ACTIVA:
+            motivo = "todavia no esta activa la cuenta del fondo"
+        elif "allaccounts" in (page.url or "").lower():
+            motivo = "es la lista de cuentas"
+        else:
+            cuerpo = page.evaluate("() => document.body.innerText || ''")
+            links = page.evaluate(
+                "() => Array.from(document.querySelectorAll('span.text-link'))"
+                ".map(e => (e.textContent || '').trim())")
+            if CUENTA_FONDO not in cuerpo:
+                motivo = "la pantalla no muestra la cuenta del fondo"
+            elif any(re.fullmatch(r"[A-Z0-9]{3}\d{6}", t) and t != CUENTA_FONDO for t in links):
+                motivo = "la pantalla lista otras cuentas"
+    except Exception as e:  # noqa: BLE001
+        motivo = f"no se pudo verificar la pantalla ({type(e).__name__})"
+
+    if motivo:
+        print(f"  [REGLA 1] Captura '{Path(destino).name}' OMITIDA: {motivo}.")
+        return False
+    try:
+        Path(destino).parent.mkdir(parents=True, exist_ok=True)
+        if png:
+            page.screenshot(path=str(destino) + ".png", full_page=True)
+        if html:
+            Path(str(destino) + ".html").write_text(page.content(), encoding="utf-8", errors="replace")
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f"  (captura '{Path(destino).name}' fallo: {type(e).__name__})")
+        return False
+
+
+def purgar_capturas_prohibidas():
+    for nombre in _CAPTURAS_PROHIBIDAS:
+        f = SESSION_DIR / nombre
+        try:
+            if f.exists():
+                f.unlink()
+                print(f"  [REGLA 1] Borrada captura vieja: {nombre}")
+        except Exception:
+            pass
+
 
 def _get_secret(env_var: str, keyring_service: str, keyring_key: str) -> str | None:
     """Fallback: env var (para GitHub Actions/CI) → Windows Credential Manager (local).
@@ -798,12 +875,10 @@ def login_flow(page, verbose=True):
         # POST-OTP: puede aparecer pantalla "Active session" pidiendo Continue
         # para desconectar la otra sesion (Sol, tab viejo, etc.)
         time.sleep(2)
-        # Guardar HTML para debug si esta esta pantalla
-        try:
-            (SESSION_DIR / "post_otp_page_debug.html").write_text(page.content(), encoding="utf-8")
-            page.screenshot(path=str(SESSION_DIR / "post_otp_page.png"), full_page=True)
-        except Exception:
-            pass
+        # REGLA 1 (2026-12-10): aca se guardaba HTML+screenshot. Se saco: si el
+        # login ya paso, esta pantalla es la cuenta por defecto del usuario (un
+        # cliente). Solo se anota la URL.
+        print(f"  [post-OTP] URL: {page.url}")
 
         active_session_selectors = [
             'button:has-text("Continue")',
@@ -842,12 +917,10 @@ def login_flow(page, verbose=True):
     # POST-CONTINUE: puede aparecer una pantalla /login/duplicate con otro boton
     # Guardar HTML/screenshot para debug
     time.sleep(3)
-    try:
-        (SESSION_DIR / "duplicate_page_debug.html").write_text(page.content(), encoding="utf-8")
-        page.screenshot(path=str(SESSION_DIR / "duplicate_page.png"), full_page=True)
-        print(f"  [DEBUG] duplicate page HTML guardado")
-    except Exception:
-        pass
+    # REGLA 1 (2026-12-10): aca se guardaba HTML+screenshot en CADA corrida, y
+    # el workflow lo subia como artifact. Verificado: esa captura traia la
+    # cuenta por defecto del usuario, que es de un cliente. Se saco.
+    print(f"  [post-continue] URL: {page.url}")
 
     # Si estamos en /login/duplicate, buscar boton para continuar
     if "/login/duplicate" in page.url:
@@ -900,7 +973,8 @@ BASE_URL = "https://www2.netx360.com/plus"
 
 # Cuenta de BIG Fund (LSERIES DAC). Post-login la cuenta default es otra,
 # hay que navegar y elegir esta explicitamente.
-BIG_ACCOUNT_ID = "JXD101380"
+# REGLA 1: el numero sale de dashboard_v2/regla_cuenta.py, no se escribe aca.
+BIG_ACCOUNT_ID = CUENTA_FONDO
 
 
 def select_account(page, account_id: str = BIG_ACCOUNT_ID) -> bool:
@@ -910,7 +984,14 @@ def select_account(page, account_id: str = BIG_ACCOUNT_ID) -> bool:
       1. Click en "ACCOUNTS" del nav superior
       2. Click en "Accounts" del submenu
       3. Click en la cuenta (primera de la lista para BIG)
+
+    REGLA 1: solo acepta la cuenta del fondo (si no, CuentaNoPermitida). En
+    todo este tramo la pantalla muestra cuentas de clientes: no se captura ni
+    se imprime contenido de la pagina.
     """
+    global _CUENTA_FONDO_ACTIVA
+    _CUENTA_FONDO_ACTIVA = False
+    exigir_cuenta_permitida(account_id, "select_account")
     print(f"\n  Seleccionando cuenta {account_id}...")
 
     # Approach A: click ACCOUNTS del nav + click Accounts del mega-menu
@@ -963,13 +1044,7 @@ def select_account(page, account_id: str = BIG_ACCOUNT_ID) -> bool:
     ]
     if not submenu_ok:
         print("    [FALLBACK] Mega-menu no abrio — navegando URL directa a All Accounts")
-        # Screenshot del estado con el mega-menu (o no) abierto para debug
-        try:
-            debug_png = SESSION_DIR / "mega_menu_debug.png"
-            page.screenshot(path=str(debug_png), full_page=True)
-            print(f"    [DEBUG] Screenshot mega-menu: {debug_png}")
-        except Exception:
-            pass
+        # REGLA 1: sin screenshot. La pantalla de fondo es una cuenta de cliente.
         for url in ALL_ACCOUNTS_URLS:
             try:
                 page.goto(url, timeout=15000)
@@ -1070,50 +1145,27 @@ def select_account(page, account_id: str = BIG_ACCOUNT_ID) -> bool:
             print(f"    Fallback href fallo: {e}")
 
     if not link_clicked:
-        # Guardar screenshot + HTML para diagnostico
+        # REGLA 1 (2026-12-10): aca se guardaba screenshot + HTML de la LISTA DE
+        # CUENTAS y se imprimian en el log hasta 25 filas con numero de cuenta.
+        # Es informacion de clientes: se saco. El diagnostico que queda son solo
+        # CONTEOS, sin ningun texto de la pagina.
         try:
-            debug_png = SESSION_DIR / "account_list_debug.png"
-            debug_html = SESSION_DIR / "account_list_debug.html"
-            page.screenshot(path=str(debug_png), full_page=True)
-            debug_html.write_text(page.content(), encoding="utf-8", errors="ignore")
-            print(f"  [DEBUG] Screenshot: {debug_png}")
-            print(f"  [DEBUG] HTML: {debug_html}")
-        except Exception:
-            pass
-
-        # Diagnostico broad: buscar en TODO el DOM texto con JXD o LSERIES
-        print("  Diagnostic — elementos con 'JXD', 'LSERIES', o '101380':")
-        try:
-            accts = page.evaluate("""() => {
-                const items = [];
-                const seen = new Set();
-                document.querySelectorAll('a, button, tr, td, li, div, span').forEach(el => {
-                    const text = (el.innerText || el.textContent || '').trim();
-                    if (!text || text.length > 150) return;
-                    if (/JXD\\s*\\d{4,7}|LSERIES|101380/i.test(text)) {
-                        const key = el.tagName + '|' + text.slice(0, 50);
-                        if (seen.has(key)) return;
-                        seen.add(key);
-                        items.push({
-                            tag: el.tagName.toLowerCase(),
-                            text: text.slice(0, 80),
-                            cls: (el.className || '').toString().slice(0, 60),
-                        });
-                    }
-                });
-                return items.slice(0, 25);
-            }""")
-            for a in accts:
-                print(f"    {a}")
-            if not accts:
-                print("    (nada encontrado — la lista quizas no se abrio)")
-                # Dump URL actual
-                print(f"    URL actual: {page.url}")
+            diag = page.evaluate(f"""() => {{
+                const links = Array.from(document.querySelectorAll('span.text-link'));
+                const fondo = links.filter(e => (e.textContent || '').trim() === "{account_id}").length;
+                const filas = document.querySelectorAll('.ag-row, tr').length;
+                return {{ links: links.length, fondo: fondo, filas: filas }};
+            }}""")
+            print(f"  Diagnostico (solo conteos): links={diag.get('links')} "
+                  f"filas={diag.get('filas')} cuenta_del_fondo_visible={diag.get('fondo')}")
         except Exception as e:
-            print(f"    Diagnostic fallo: {e}")
+            print(f"  Diagnostico fallo: {type(e).__name__}")
+        print(f"    URL actual: {page.url}")
 
         write_alert("account_selector_account_not_found",
-                    f"No pude encontrar {account_id} en la lista de cuentas. Ver {SESSION_DIR}/account_list_debug.png")
+                    f"No pude encontrar {account_id} en la lista de cuentas. "
+                    "Sin captura a proposito (regla 1: la lista es de clientes); "
+                    "reproducir en local con --headed.")
         return False
 
     # Wait for account switch — la data tarda en cargar
@@ -1141,16 +1193,15 @@ def select_account(page, account_id: str = BIG_ACCOUNT_ID) -> bool:
     if not account_active:
         print(f"    [ABORT] El chip Account NO muestra {account_id}. Click no aplico.")
         print(f"    URL actual: {page.url}")
-        try:
-            page.screenshot(path=str(SESSION_DIR / "account_click_failed.png"), full_page=True)
-        except Exception:
-            pass
+        # REGLA 1: sin screenshot. Si el click no aplico, la pantalla sigue
+        # siendo la lista de cuentas o la cuenta de un cliente.
         write_alert("account_link_no_nav",
                     f"Cuenta {account_id} no quedo activa despues del click.")
         return False
 
     print(f"    URL final: {page.url}")
     print(f"  Cuenta {account_id} seleccionada correctamente (verificado en DOM)")
+    _CUENTA_FONDO_ACTIVA = True
     return True
 
 
@@ -1245,6 +1296,19 @@ def download_from_tab(page, tab_config, out_dir: Path) -> bool:
 
     time.sleep(wait)
 
+    # REGLA 1: antes de pedir cualquier export, la cuenta activa tiene que ser la
+    # del fondo. Si la pantalla no la muestra, no se descarga nada.
+    try:
+        cuerpo = page.evaluate("() => document.body.innerText || ''")
+    except Exception:
+        cuerpo = ""
+    if not _CUENTA_FONDO_ACTIVA or CUENTA_FONDO not in cuerpo:
+        print(f"  [{name}] [REGLA 1] La pantalla no muestra la cuenta del fondo. NO se descarga.")
+        write_alert(f"regla1_cuenta_no_activa_{name.lower()}",
+                    f"Al ir a {name} la cuenta activa no era la del fondo. No se descargo nada.",
+                    action="Regla 1 (dashboard_v2/regla_cuenta.py). Revisar select_account con --headed.")
+        return False
+
     # PASO 1: click en el icono download (abre el mat-menu, no descarga aun)
     # Fix 2026-08-12: fallo intermitente en produccion (funciono perfecto al
     # reintentar a mano manutos despues, mismo codigo) -- pinta de timing
@@ -1276,15 +1340,8 @@ def download_from_tab(page, tab_config, out_dir: Path) -> bool:
         print(f"  [{name}] No encontre icono download.")
         # Guardar HTML + screenshot para debug post-mortem cuando Pershing
         # cambia clases o layout — sin esto quedamos ciegos en el CI.
-        try:
-            debug_dir = ROOT / "data" / "netx360_session"
-            debug_dir.mkdir(parents=True, exist_ok=True)
-            page.screenshot(path=str(debug_dir / f"download_icon_missing_{name.lower()}.png"), full_page=True)
-            (debug_dir / f"download_icon_missing_{name.lower()}.html").write_text(
-                page.content(), encoding="utf-8", errors="replace")
+        if captura_segura(page, SESSION_DIR / f"download_icon_missing_{name.lower()}"):
             print(f"  [{name}] Debug guardado en data/netx360_session/download_icon_missing_{name.lower()}.*")
-        except Exception as _e:
-            print(f"  [{name}] No pude guardar debug: {_e}")
         write_alert(f"download_icon_not_found_{name.lower()}",
                     f"No pude encontrar icono download en {url}")
         return False
@@ -1357,8 +1414,28 @@ def download_from_tab(page, tab_config, out_dir: Path) -> bool:
     try:
         download = dl_info.value
         fn = download.suggested_filename
-        target = out_dir / fn
+        # REGLA 1: el archivo no se guarda con el nombre que propone Pershing
+        # hasta verificarlo (ese nombre trae el numero de cuenta).
+        target = out_dir / f"_sin_verificar_{name.lower()}.xlsx"
         download.save_as(str(target))
+        ok_cuenta, motivo = verificar_xlsx(target) if fn.lower().endswith(".xlsx") else (False, "no es un XLSX")
+        if ok_cuenta and not Path(fn).stem.upper().endswith("_" + CUENTA_FONDO):
+            ok_cuenta, motivo = False, "el nombre del archivo no es de la cuenta del fondo"
+        if not ok_cuenta:
+            try:
+                target.unlink()
+            except Exception:
+                pass
+            print(f"  [{name}] [REGLA 1] Export RECHAZADO y BORRADO: {motivo}.")
+            write_alert(f"regla1_export_rechazado_{name.lower()}",
+                        f"El export de {name} no era de la cuenta del fondo ({motivo}). "
+                        "Se borro sin leerlo y se corto la corrida.",
+                        action="Regla 1 (dashboard_v2/regla_cuenta.py). NO reintentar a ciegas: "
+                               "revisar con --headed que cuenta queda activa.")
+            raise CuentaNoPermitida(f"export de {name}: {motivo}")
+        final = out_dir / fn
+        target.replace(final)
+        target = final
         size = target.stat().st_size
         print(f"  [{name}] Descargado: {fn} ({size} bytes)")
         # 2026-10-05: desde el 01-Oct el XLSX de Positions viene SIN FILAS de
@@ -1372,17 +1449,18 @@ def download_from_tab(page, tab_config, out_dir: Path) -> bool:
             n_rows = ws.max_row or 0
             if n_rows < 12:   # ~9 filas de encabezado/metadata + header + datos
                 debug_dir = SESSION_DIR / "debug"
-                debug_dir.mkdir(parents=True, exist_ok=True)
                 stamp = date.today().isoformat()
-                page.screenshot(path=str(debug_dir / f"export_vacio_{name.lower()}_{stamp}.png"), full_page=True)
-                (debug_dir / f"export_vacio_{name.lower()}_{stamp}.html").write_text(page.content(), encoding="utf-8")
-                print(f"  [{name}] !! El XLSX tiene solo {n_rows} filas: guardado screenshot+HTML en {debug_dir}")
+                guardo = captura_segura(page, debug_dir / f"export_vacio_{name.lower()}_{stamp}")
+                print(f"  [{name}] !! El XLSX tiene solo {n_rows} filas"
+                      + (f": guardado screenshot+HTML en {debug_dir}" if guardo else ""))
                 write_alert(f"export_vacio_{name.lower()}",
                             f"El XLSX de {name} bajo con solo {n_rows} filas ({size} bytes). "
                             f"Screenshot y HTML de la grilla en el artifact 'netx360-debug' del workflow.")
         except Exception as e:  # noqa: BLE001
             print(f"  [{name}] (chequeo de filas fallo: {e})")
         return True
+    except CuentaNoPermitida:
+        raise   # regla 1: no se traga, corta toda la descarga
     except Exception as e:
         print(f"  [{name}] Download fallo: {e}")
         write_alert(f"download_failed_{name.lower()}", str(e))
@@ -1390,10 +1468,20 @@ def download_from_tab(page, tab_config, out_dir: Path) -> bool:
 
 
 def download_all(page, out_dir: Path) -> dict:
-    """Descarga los 4 XLSX. Retorna dict con status por tab."""
+    """Descarga los 4 XLSX. Retorna dict con status por tab.
+
+    REGLA 1: si un export no es de la cuenta del fondo, download_from_tab lo
+    borra y levanta CuentaNoPermitida; aca se corta y no se sigue con los demas.
+    """
     results = {}
     for tab in DOWNLOAD_TABS:
-        ok = download_from_tab(page, tab, out_dir)
+        try:
+            ok = download_from_tab(page, tab, out_dir)
+        except CuentaNoPermitida as e:
+            print(f"  [REGLA 1] Descarga abortada: {e}")
+            results[tab["name"]] = False
+            results["regla1_solo_cuenta_del_fondo"] = False   # cuenta como fallo en el resumen
+            break
         results[tab["name"]] = ok
     return results
 
@@ -1417,6 +1505,7 @@ def main():
     out_dir = RAW_DIR / today / "netx360"
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    purgar_capturas_prohibidas()   # regla 1
     print(f"[{datetime.now().isoformat(timespec='seconds')}] NetX360+ auto-download")
     print(f"  Output: {out_dir}")
     print(f"  Mode: {'BOOTSTRAP (2y)' if args.bootstrap else 'DAILY (30d)'}")

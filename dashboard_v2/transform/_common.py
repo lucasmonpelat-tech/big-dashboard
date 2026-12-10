@@ -15,6 +15,8 @@ from pathlib import Path
 
 import openpyxl
 
+from dashboard_v2.regla_cuenta import exigir_cuenta_permitida
+
 
 # Repo root — dinámico (Windows local + Linux CI). Este archivo está en
 # dashboard_v2/transform/_common.py → parents[2] = repo root.
@@ -61,6 +63,11 @@ def parse_header_and_rows(path: Path) -> tuple[dict, list[str], list[dict]]:
 
     header_row = find_header_row(ws)
     metadata = read_metadata(ws, header_row)
+
+    # REGLA 1 (dashboard_v2/regla_cuenta.py): ningun parser procesa un archivo
+    # que no sea de la cuenta del fondo. Segunda barrera, por si un XLSX llega a
+    # data/raw/ por otro camino que el robot (copiado a mano, por ejemplo).
+    exigir_cuenta_permitida(metadata.get("account"), f"el encabezado de {Path(path).name}")
 
     # Column names
     columns = []
