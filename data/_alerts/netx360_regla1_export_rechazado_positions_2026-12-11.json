@@ -1,0 +1,8 @@
+{
+  "type": "regla1_export_rechazado_positions",
+  "date": "2026-12-11",
+  "timestamp": "2026-12-11T13:13:44.008398",
+  "detail": "El export de Positions no era de la cuenta del fondo (el nombre del archivo no termina en la cuenta del fondo). Se borro sin leerlo y se corto la corrida.",
+  "accion": "Regla 1 (dashboard_v2/regla_cuenta.py). NO reintentar a ciegas: revisar con --headed que cuenta queda activa.",
+  "source": "netx360_auto"
+}

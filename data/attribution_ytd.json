@@ -1,16 +1,16 @@
 {
   "_description": "Atribucion YTD del fondo BIG: peso x retorno por sleeve. Compara contra Lynk oficial. Residuo = inputs imperfectos (otros fees Lynk, alts data lag, cash approx).",
-  "refreshedAt": "2026-12-10T12:53:36.761919",
-  "as_of_date": "2026-12-10",
+  "refreshedAt": "2026-12-11T13:13:50.977699",
+  "as_of_date": "2026-12-11",
   "ytd_anchor": "2025-12-31",
-  "days_ytd": 344,
+  "days_ytd": 345,
   "sleeves": [
     {
       "name": "Equity",
       "value_usd": 8581661.31,
       "weight_pct": 30.31,
-      "ytd_pct": 3.19,
-      "contribution_pp": 0.968
+      "ytd_pct": 2.44,
+      "contribution_pp": 0.741
     },
     {
       "name": "Fixed Income",
@@ -34,13 +34,13 @@
       "contribution_pp": 0.0
     }
   ],
-  "gross_reconstructed_pct": 1.778,
-  "mgmt_fee_pp": -1.696,
+  "gross_reconstructed_pct": 1.551,
+  "mgmt_fee_pp": -1.701,
   "mgmt_fee_rate_annual_pct": 1.8,
-  "net_reconstructed_pct": 0.082,
-  "lynk_ytd_pct": 0.26,
-  "lynk_refreshed_at": "2026-12-10T12:50:48.503113",
-  "residual_pp": -0.178,
+  "net_reconstructed_pct": -0.15,
+  "lynk_ytd_pct": -0.37,
+  "lynk_refreshed_at": "2026-12-11T13:11:37.291192",
+  "residual_pp": 0.22,
   "alts_detail": [
     {
       "ticker": "CALP",
@@ -153,35 +153,35 @@
       "Alternatives": 0.3,
       "Cash": 0.0
     },
-    "bench_ytd_aor_etf": 3.1,
-    "acwi_ytd": 7.393,
-    "agg_ytd": -2.942,
-    "bench_eq_contrib_pp": 2.218,
-    "bench_fi_contrib_pp": -1.177,
-    "bench_alts_contrib_pp": 2.218,
-    "big_ytd": 0.26,
-    "alpha_ytd_total_pp": -2.84,
+    "bench_ytd_aor_etf": 1.92,
+    "acwi_ytd": 4.178,
+    "agg_ytd": -2.786,
+    "bench_eq_contrib_pp": 1.253,
+    "bench_fi_contrib_pp": -1.114,
+    "bench_alts_contrib_pp": 1.253,
+    "big_ytd": -0.37,
+    "alpha_ytd_total_pp": -2.29,
     "components": [
       {
         "name": "Equity",
-        "big_contrib_pp": 0.968,
-        "bench_contrib_pp": 2.218,
-        "alpha_pp": -1.25,
-        "comment": "BIG 30.3% @ +3.19% vs 30% ACWI @ +7.39%"
+        "big_contrib_pp": 0.741,
+        "bench_contrib_pp": 1.253,
+        "alpha_pp": -0.512,
+        "comment": "BIG 30.3% @ +2.44% vs 30% ACWI @ +4.18%"
       },
       {
         "name": "Fixed Income",
         "big_contrib_pp": 0.314,
-        "bench_contrib_pp": -1.177,
-        "alpha_pp": 1.491,
-        "comment": "BIG 39.8% @ +0.79% vs 40% AGG @ -2.94%"
+        "bench_contrib_pp": -1.114,
+        "alpha_pp": 1.428,
+        "comment": "BIG 39.8% @ +0.79% vs 40% AGG @ -2.79%"
       },
       {
         "name": "Alternatives",
         "big_contrib_pp": 0.496,
-        "bench_contrib_pp": 2.218,
-        "alpha_pp": -1.722,
-        "comment": "BIG 29.9% @ +1.66% vs 30% ACWI @ +7.39%"
+        "bench_contrib_pp": 1.253,
+        "alpha_pp": -0.757,
+        "comment": "BIG 29.9% @ +1.66% vs 30% ACWI @ +4.18%"
       },
       {
         "name": "Cash",
@@ -192,25 +192,25 @@
       },
       {
         "name": "Mgmt Fee",
-        "big_contrib_pp": -1.696,
+        "big_contrib_pp": -1.701,
         "bench_contrib_pp": 0,
-        "alpha_pp": -1.696,
+        "alpha_pp": -1.701,
         "comment": "Lynk mgmt fee 1.8%/yr (bench AOM fee 0.15% no incluido)"
       },
       {
         "name": "Nuestro Cálculo (NET)",
-        "big_contrib_pp": 0.082,
+        "big_contrib_pp": -0.15,
         "bench_contrib_pp": null,
         "alpha_pp": null,
         "is_subtotal": true,
-        "comment": "Suma Equity+FI+Alts+Cash+Fee = reconstruccion bottom-up (vs Lynk oficial +0.26%)"
+        "comment": "Suma Equity+FI+Alts+Cash+Fee = reconstruccion bottom-up (vs Lynk oficial -0.37%)"
       },
       {
         "name": "Residual",
-        "big_contrib_pp": -0.178,
+        "big_contrib_pp": 0.22,
         "bench_contrib_pp": null,
-        "alpha_pp": 0.338,
-        "comment": "Nuestro calculo (+0.08%) - Lynk oficial (+0.26%), mas la diferencia entre el bench por pesos del mandato (+3.26%) y el AOM 40/60 (+3.10%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
+        "alpha_pp": -0.747,
+        "comment": "Nuestro calculo (-0.15%) - Lynk oficial (-0.37%), mas la diferencia entre el bench por pesos del mandato (+1.39%) y el AOM 40/60 (+1.92%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
       }
     ]
   }
