@@ -1,16 +1,16 @@
 {
   "_description": "Atribucion YTD del fondo BIG: peso x retorno por sleeve. Compara contra Lynk oficial. Residuo = inputs imperfectos (otros fees Lynk, alts data lag, cash approx).",
-  "refreshedAt": "2026-12-11T13:13:50.977699",
-  "as_of_date": "2026-12-11",
+  "refreshedAt": "2026-12-12T13:13:42.918075",
+  "as_of_date": "2026-12-12",
   "ytd_anchor": "2025-12-31",
-  "days_ytd": 345,
+  "days_ytd": 346,
   "sleeves": [
     {
       "name": "Equity",
       "value_usd": 8581661.31,
       "weight_pct": 30.31,
-      "ytd_pct": 2.44,
-      "contribution_pp": 0.741
+      "ytd_pct": 2.52,
+      "contribution_pp": 0.763
     },
     {
       "name": "Fixed Income",
@@ -34,13 +34,13 @@
       "contribution_pp": 0.0
     }
   ],
-  "gross_reconstructed_pct": 1.551,
-  "mgmt_fee_pp": -1.701,
+  "gross_reconstructed_pct": 1.573,
+  "mgmt_fee_pp": -1.706,
   "mgmt_fee_rate_annual_pct": 1.8,
-  "net_reconstructed_pct": -0.15,
+  "net_reconstructed_pct": -0.133,
   "lynk_ytd_pct": -0.37,
-  "lynk_refreshed_at": "2026-12-11T13:11:37.291192",
-  "residual_pp": 0.22,
+  "lynk_refreshed_at": "2026-12-12T13:11:27.270922",
+  "residual_pp": 0.237,
   "alts_detail": [
     {
       "ticker": "CALP",
@@ -153,35 +153,35 @@
       "Alternatives": 0.3,
       "Cash": 0.0
     },
-    "bench_ytd_aor_etf": 1.92,
-    "acwi_ytd": 4.178,
-    "agg_ytd": -2.786,
-    "bench_eq_contrib_pp": 1.253,
-    "bench_fi_contrib_pp": -1.114,
-    "bench_alts_contrib_pp": 1.253,
+    "bench_ytd_aor_etf": 2.11,
+    "acwi_ytd": 4.349,
+    "agg_ytd": -2.378,
+    "bench_eq_contrib_pp": 1.305,
+    "bench_fi_contrib_pp": -0.951,
+    "bench_alts_contrib_pp": 1.305,
     "big_ytd": -0.37,
-    "alpha_ytd_total_pp": -2.29,
+    "alpha_ytd_total_pp": -2.48,
     "components": [
       {
         "name": "Equity",
-        "big_contrib_pp": 0.741,
-        "bench_contrib_pp": 1.253,
-        "alpha_pp": -0.512,
-        "comment": "BIG 30.3% @ +2.44% vs 30% ACWI @ +4.18%"
+        "big_contrib_pp": 0.763,
+        "bench_contrib_pp": 1.305,
+        "alpha_pp": -0.542,
+        "comment": "BIG 30.3% @ +2.52% vs 30% ACWI @ +4.35%"
       },
       {
         "name": "Fixed Income",
         "big_contrib_pp": 0.314,
-        "bench_contrib_pp": -1.114,
-        "alpha_pp": 1.428,
-        "comment": "BIG 39.8% @ +0.79% vs 40% AGG @ -2.79%"
+        "bench_contrib_pp": -0.951,
+        "alpha_pp": 1.265,
+        "comment": "BIG 39.8% @ +0.79% vs 40% AGG @ -2.38%"
       },
       {
         "name": "Alternatives",
         "big_contrib_pp": 0.496,
-        "bench_contrib_pp": 1.253,
-        "alpha_pp": -0.757,
-        "comment": "BIG 29.9% @ +1.66% vs 30% ACWI @ +4.18%"
+        "bench_contrib_pp": 1.305,
+        "alpha_pp": -0.809,
+        "comment": "BIG 29.9% @ +1.66% vs 30% ACWI @ +4.35%"
       },
       {
         "name": "Cash",
@@ -192,14 +192,14 @@
       },
       {
         "name": "Mgmt Fee",
-        "big_contrib_pp": -1.701,
+        "big_contrib_pp": -1.706,
         "bench_contrib_pp": 0,
-        "alpha_pp": -1.701,
+        "alpha_pp": -1.706,
         "comment": "Lynk mgmt fee 1.8%/yr (bench AOM fee 0.15% no incluido)"
       },
       {
         "name": "Nuestro Cálculo (NET)",
-        "big_contrib_pp": -0.15,
+        "big_contrib_pp": -0.133,
         "bench_contrib_pp": null,
         "alpha_pp": null,
         "is_subtotal": true,
@@ -207,10 +207,10 @@
       },
       {
         "name": "Residual",
-        "big_contrib_pp": 0.22,
+        "big_contrib_pp": 0.237,
         "bench_contrib_pp": null,
-        "alpha_pp": -0.747,
-        "comment": "Nuestro calculo (-0.15%) - Lynk oficial (-0.37%), mas la diferencia entre el bench por pesos del mandato (+1.39%) y el AOM 40/60 (+1.92%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
+        "alpha_pp": -0.689,
+        "comment": "Nuestro calculo (-0.13%) - Lynk oficial (-0.37%), mas la diferencia entre el bench por pesos del mandato (+1.66%) y el AOM 40/60 (+2.11%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
       }
     ]
   }
