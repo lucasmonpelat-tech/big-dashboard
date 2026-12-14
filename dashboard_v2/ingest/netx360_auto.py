@@ -1528,7 +1528,8 @@ def download_from_tab(page, tab_config, out_dir: Path) -> bool:
         # hasta verificarlo (ese nombre trae el numero de cuenta).
         target = out_dir / f"_sin_verificar_{name.lower()}.xlsx"
         download.save_as(str(target))
-        ok_cuenta, motivo = verificar_xlsx(target) if fn.lower().endswith(".xlsx") else (False, "no es un XLSX")
+        ok_cuenta, motivo = (verificar_xlsx(target, nombre_original=fn)
+                             if fn.lower().endswith(".xlsx") else (False, "no es un XLSX"))
         if ok_cuenta and not Path(fn).stem.upper().endswith("_" + CUENTA_FONDO):
             ok_cuenta, motivo = False, "el nombre del archivo no es de la cuenta del fondo"
         if not ok_cuenta:

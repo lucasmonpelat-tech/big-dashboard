@@ -76,7 +76,7 @@ def hay_cuentas_ajenas(texto: str) -> bool:
     return False
 
 
-def verificar_xlsx(path) -> tuple[bool, str]:
+def verificar_xlsx(path, nombre_original: str | None = None) -> tuple[bool, str]:
     """¿Este export de NetX360 es de la cuenta del fondo y solo de ella?
 
     Chequea (a) el nombre del archivo, (b) la linea 'Account: ...' de la
@@ -86,7 +86,12 @@ def verificar_xlsx(path) -> tuple[bool, str]:
     import openpyxl
 
     path = Path(path)
-    if not any(path.stem.upper().endswith("_" + c) for c in CUENTAS_PERMITIDAS):
+    # nombre_original: el robot guarda el archivo con un nombre temporal hasta
+    # verificarlo, asi que el nombre que cuenta es el que propuso Pershing.
+    # (Bug 11 al 14-Dic-2026: se chequeaba el nombre temporal y se rechazaba
+    # TODO export bueno. Tres dias sin posiciones nuevas.)
+    stem = Path(nombre_original).stem if nombre_original else path.stem
+    if not any(stem.upper().endswith("_" + c) for c in CUENTAS_PERMITIDAS):
         return False, "el nombre del archivo no termina en la cuenta del fondo"
 
     # Se lee todo y se CIERRA el archivo antes de decidir: en Windows un XLSX
