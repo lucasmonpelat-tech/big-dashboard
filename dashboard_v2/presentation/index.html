@@ -2480,14 +2480,29 @@
         // + movimientos de cartera desde entonces. Solo se usa si parte del MISMO cierre que el
         // archivo oficial (base_asOf == asOf); cuando se carga un cierre nuevo, vuelve al oficial.
         let regEstAl = null, regEstNota = "";
+        // 2026-12-14: el ACWI ya no es el de Maximus (mensual): es el exacto de iShares, pais
+        // por pais, que el script de los lunes guarda en regional_estimado.json (acwi_al).
+        // Se usa SIEMPRE que exista, aunque BIG este mostrando el oficial del cierre.
+        let regAcwiTxt = "ACWI de Maximus al cierre.";
         try {
           const est = await loadLegacyJson("regional_estimado");
+          if (est && est.acwi_al && Array.isArray(est.rows)) {
+            const acwiDe = Object.fromEntries(est.rows.map(r => [r.category, r.acwi]));
+            if (reg.rows.every(r => acwiDe[r.category] !== undefined)) {
+              const filas = reg.rows.map(r => ({...r, acwi: acwiDe[r.category]}));
+              reg = {...reg, rows: filas,
+                     totals: {...reg.totals, acwi: Math.round(filas.reduce((a, r) => a + r.acwi, 0) * 100) / 100}};
+              regAcwiTxt = `ACWI exacto: holdings de iShares al ${est.acwi_al}, país por país.`;
+            }
+          }
           if (est && est.base_asOf === (bd.asOf || bd.as_of) && Array.isArray(est.rows) && est.rows.length === reg.rows.length) {
             reg = {...reg, rows: est.rows, totals: est.totals};
             regEstAl = est.estimado_al;
-            regEstNota = `<div style="margin-top:6px;font-size:10px;color:var(--gold);font-style:italic">BIG ESTIMADO al ${est.estimado_al} (se actualiza los lunes): ${est.cobertura_exacta_pct}% del sleeve (ETFs pasivos) calculado EXACTO con los holdings de iShares; el resto (fondos activos) con la mezcla deducida de Maximus ${est.base_asOf}. El oficial de Maximus se carga al cierre de mes. ACWI sin cambios.</div>`;
+            regEstNota = `<div style="margin-top:6px;font-size:10px;color:var(--gold);font-style:italic">BIG ESTIMADO al ${est.estimado_al} (se actualiza los lunes): ${est.cobertura_exacta_pct}% del sleeve (ETFs pasivos) calculado EXACTO con los holdings de iShares; el resto (fondos activos) con la mezcla deducida de Maximus ${est.base_asOf}. El oficial de Maximus se carga al cierre de mes. ${regAcwiTxt}</div>`;
           }
         } catch (e) { /* sin estimacion: se muestra el oficial */ }
+        if (!regEstNota && regAcwiTxt.startsWith("ACWI exacto"))
+          regEstNota = `<div style="margin-top:6px;font-size:10px;color:var(--gold);font-style:italic">${regAcwiTxt}</div>`;
         document.getElementById("er-regional-bars").innerHTML =
           reg.rows.map(r => renderBar(r.category, r.big, r.acwi, "BIG", "ACWI")).join("") +
           `<div style="margin-top:10px;padding-top:10px;border-top:1px solid #1f3864;font-size:11px;color:${MUTE}">
@@ -2542,8 +2557,8 @@
             "Mapeo del Regional de Maximus: US = N. America (incluye Canadá) · Europa = Europe dev. + UK · EM = LatAm + Asia EM. " +
             "<strong>EM de BIG está subestimado en Asia:</strong> Asia EM es un piso (top 10 de NB y Thornburg + EMXC, sin Janus ni el resto de cada fondo activo) y Medio Oriente queda en Otros. " +
             "" + (regEstAl
-              ? "BIG ESTIMADO al " + regEstAl + " (se actualiza los lunes): ETFs pasivos exactos con holdings de iShares; fondos activos con la mezcla deducida de Maximus " + (bd.asOf || bd.as_of) + ". ACWI sin cambios."
-              : "Datos al " + (bd.asOf || bd.as_of || "?") + " (mensual, Maximus).");
+              ? "BIG ESTIMADO al " + regEstAl + " (se actualiza los lunes): ETFs pasivos exactos con holdings de iShares; fondos activos con la mezcla deducida de Maximus " + (bd.asOf || bd.as_of) + ". " + regAcwiTxt
+              : "BIG al " + (bd.asOf || bd.as_of || "?") + " (mensual, Maximus). " + regAcwiTxt);
         } catch (e) { console.warn("cuadro modelo", e); }
 
         const valueRow = st.rows.find(r => r.category === "Value");

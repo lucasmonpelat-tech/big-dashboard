@@ -21,8 +21,12 @@ fecha. Esa mezcla se aplica al peso activo de hoy. No se inventa una geografia q
 Los pesos de cada fondo son los del canonical (MV Pershing) a la fecha del cierre y al
 ultimo canonical. Como ambos conjuntos de pesos suman 100%, el resultado suma 100%.
 
-El ACWI no se toca (es el del archivo base). Cuando se carga un cierre nuevo de Maximus
-(asOf distinto), el front deja de usar esta estimacion y vuelve al dato oficial.
+ACWI (2026-12-14, pedido de Lucas): EXACTO, posicion por posicion, del CSV de holdings del
+iShares MSCI ACWI ETF (columna Location), con el mismo mapeo de regiones. Antes era el del
+archivo base (Maximus, mensual) y quedaba viejo; ademas Maximus clasifica distinto "Otros".
+Si iShares no responde o el archivo viene raro, se conserva el ACWI anterior y se avisa.
+Cuando se carga un cierre nuevo de Maximus (asOf distinto), el front deja de usar la
+estimacion de BIG y vuelve al dato oficial; el ACWI exacto se sigue usando igual.
 
 Es una ESTIMACION: el front la rotula como tal. Salida: data/regional_estimado.json
 
@@ -35,7 +39,9 @@ import argparse, json
 from datetime import datetime, timezone
 from pathlib import Path
 
+import sys
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # para importar fetch_passive_geo
 DATA = ROOT / "data"
 BASE = DATA / "equity_breakdown_latest.json"
 OUT = DATA / "regional_estimado.json"
@@ -65,6 +71,61 @@ def region(code: str, tk: str) -> str:
     if code in ASIA_EM:
         return "Asia EM"
     return "Otros"
+
+
+# --- ACWI exacto (iShares) ----------------------------------------------------------------
+ACWI_URL = "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf"
+# Mismas regiones que region(), pero por el NOMBRE de pais que trae la columna Location.
+LOC_NORTE_AMERICA = {"United States", "Canada"}
+LOC_EUROPA_DEV = {"France", "Germany", "Netherlands", "Switzerland", "Spain", "Italy", "Sweden", "Denmark",
+                  "Norway", "Finland", "Belgium", "Ireland", "Austria", "Portugal"}
+LOC_LATAM = {"Brazil", "Mexico", "Chile", "Colombia", "Peru", "Argentina"}
+LOC_ASIA_EM = {"China", "Taiwan", "Korea (South)", "India", "Thailand", "Malaysia", "Indonesia", "Philippines"}
+
+
+def region_loc(loc: str) -> str:
+    if loc in LOC_NORTE_AMERICA:
+        return "N. America"
+    if loc in LOC_EUROPA_DEV:
+        return "Europe dev."
+    if loc == "United Kingdom":
+        return "UK"
+    if loc == "Japan":
+        return "Japan"
+    if loc in LOC_LATAM:
+        return "LatAm"
+    if loc in LOC_ASIA_EM:
+        return "Asia EM"
+    return "Otros"
+
+
+def acwi_exacto(regiones: list[str]):
+    """({region: %}, fecha de holdings, n acciones) del iShares ACWI, o None si no se pudo.
+
+    Controles antes de aceptarlo: mas de 1.500 acciones, N. America entre 55% y 78%, y que
+    no aparezca una region que el cuadro no tiene. Si algo falla devuelve None y el que
+    llama conserva el ACWI anterior: mejor un dato de la semana pasada que uno roto.
+    """
+    try:
+        import fetch_passive_geo as F          # mismo directorio (scripts/)
+        as_of, n, total, por_pais = F.bajar(ACWI_URL, "Weight (%)")
+    except Exception as e:  # noqa: BLE001
+        print(f"  AVISO ACWI: no pude bajar los holdings de iShares ({type(e).__name__}: {e})")
+        return None
+    out = {r: 0.0 for r in regiones}
+    for loc, w in por_pais.items():
+        r = region_loc(loc)
+        if r not in out:
+            print(f"  AVISO ACWI: region '{r}' no esta en el cuadro; no se usa")
+            return None
+        out[r] += w / total * 100
+    if n < 1500 or not (55 <= out.get("N. America", 0) <= 78):
+        print(f"  AVISO ACWI: archivo sospechoso ({n} acciones, N. America {out.get('N. America', 0):.1f}%); no se usa")
+        return None
+    out = {r: round(v, 2) for r, v in out.items()}
+    mayor = max(out, key=out.get)
+    out[mayor] = round(out[mayor] + (100 - sum(out.values())), 2)   # redondeo: que sume 100
+    return out, as_of, n
 
 
 # Fondos cuya region es la misma por DEFINICION del indice (no se mira el pais de cada posicion):
@@ -148,10 +209,25 @@ def main():
     hoy = {r: p1.get(r, 0.0) + peso_act1 * mezcla_act[r] for r in regiones}
     delta = {r: hoy[r] - base[r] for r in regiones}
 
+    # ACWI exacto de iShares. Si falla: el de la corrida anterior (si era exacto) o el del base.
+    acwi_nuevo = acwi_exacto(regiones)
+    previo = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    if acwi_nuevo:
+        acwi_reg, acwi_al, acwi_n = acwi_nuevo
+        acwi_fuente = f"iShares MSCI ACWI ETF, {acwi_n} acciones por pais (Location), exacto"
+    elif previo.get("acwi_al") and len(previo.get("rows", [])) == len(rows):
+        acwi_reg = {x["category"]: x["acwi"] for x in previo["rows"]}
+        acwi_al, acwi_fuente = previo["acwi_al"], previo.get("acwi_fuente", "") + " (corrida anterior: iShares no respondio)"
+        avisos.append(f"ACWI: no se pudo actualizar, queda el de iShares al {acwi_al}")
+    else:
+        acwi_reg = {r["category"]: r["acwi"] for r in rows}
+        acwi_al, acwi_fuente = None, "archivo base (Maximus): iShares no respondio"
+        avisos.append("ACWI: no se pudo bajar de iShares, queda el del cierre de Maximus")
+
     nuevas = []
     for r in rows:
         big = round(r["big"] + delta.get(r["category"], 0.0), 2)
-        nuevas.append({"category": r["category"], "big": big, "acwi": r["acwi"],
+        nuevas.append({"category": r["category"], "big": big, "acwi": acwi_reg[r["category"]],
                        "big_cierre": r["big"], "cambio_pp": round(big - r["big"], 2)})
     if min(x["big"] for x in nuevas) < -0.05:
         raise SystemExit("ERROR: una region quedo negativa (" + str([(x['category'], x['big']) for x in nuevas]) + "). No se escribe.")
@@ -169,16 +245,18 @@ def main():
         "metodo": ("Pasivos (CSPX, DYNF, MAGS, HEWJ, ILF, ARGT, EMXC): regional EXACTO, peso del canonical x pais de la ficha "
                    "(CSV de holdings de iShares, scripts/fetch_passive_geo.py). Activos (NB, MFS, Thornburg, Janus): mezcla deducida del "
                    "oficial de Maximus al cierre (Maximus menos lo que aportan los pasivos) aplicada a su peso de hoy. "
-                   "ACWI sin cambios. Es una ESTIMACION: lo unico no exacto es la geografia de los fondos activos."),
+                   "ACWI exacto de iShares (ver acwi_al). Es una ESTIMACION: lo unico no exacto es la geografia de los fondos activos."),
+        "acwi_al": acwi_al,
+        "acwi_fuente": acwi_fuente,
         "cobertura_exacta_pct": round(sum(v for tk, v in w1.items() if tk in PASIVOS), 2),
         "mezcla_activos_deducida": {r: round(v * 100, 2) for r, v in mezcla_act.items()},
         "avisos": avisos,
         "pesos_cierre_canonical": c_base.name,
         "rows": nuevas,
-        "totals": {"big": round(sum(x["big"] for x in nuevas), 2), "acwi": bd["regional"]["totals"]["acwi"]},
+        "totals": {"big": round(sum(x["big"] for x in nuevas), 2), "acwi": round(sum(x["acwi"] for x in nuevas), 2)},
         "movimientos": [m for m in mov if abs(m["cambio_pp"]) >= 0.05],
     }
-    print(f"Regional estimado al {c_hoy.name} (base Maximus {as_of}, pesos del {c_base.name})")
+    print(f"Regional estimado al {c_hoy.name} (base Maximus {as_of}, pesos del {c_base.name}) | ACWI: {acwi_fuente}, al {acwi_al}")
     for x in nuevas:
         print(f"  {x['category']:12} cierre {x['big_cierre']:6.2f} -> hoy {x['big']:6.2f}  ({x['cambio_pp']:+.2f} pp)   ACWI {x['acwi']}")
     print("  suma:", out["totals"]["big"], f"| exacto (pasivos): {out['cobertura_exacta_pct']}% del sleeve | mezcla activos:", out["mezcla_activos_deducida"])

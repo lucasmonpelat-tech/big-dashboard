@@ -197,20 +197,20 @@
       },
       {
         "category": "Asia EM",
-        "big": 3.09,
-        "acwi": 4.21
+        "big": 6.81,
+        "acwi": 8.45
       },
       {
         "category": "Otros",
-        "big": 6.34,
-        "acwi": 8.64
+        "big": 2.62,
+        "acwi": 4.4
       }
     ],
     "totals": {
       "big": 100.01,
       "acwi": 99.99
     },
-    "footnote": "Otros incluye ME (NBGMT), Australasia (JHGSC), Asia Dev (THOR), cash de los activos. Datos por fondo: MFS al 31-Ago; Thornburg 31-May; NB y Janus 31-Mar (no publicaron nuevos). | Asia EM: BIG es un PISO (top 10 de NB y Thornburg + EMXC; no incluye Janus ni el resto de cada fondo activo); ACWI exacto de iShares al Nov 12, 2026. Se resta de Otros.",
+    "footnote": "Otros incluye ME (NBGMT), Australasia (JHGSC), Asia Dev (THOR), cash de los activos. Datos por fondo: MFS al 31-Ago; Thornburg 31-May; NB y Janus 31-Mar (no publicaron nuevos). | Asia EM: BIG es un PISO (top 10 de NB y Thornburg + EMXC; no incluye Janus ni el resto de cada fondo activo); ACWI exacto de iShares al Nov 13, 2026. Se resta de Otros.",
     "primary_sources": {
       "CSPX": "iShares Core S&P 500 - 100% US (definicion)",
       "NBGMT": "NB factsheet 31-Mar-2026 - US 78.4 / UK 4.8 / Asia EM 7.4 / ME 4.4 / Other 5.0",
@@ -256,37 +256,45 @@
     "asia_em": {
       "definicion": "China, Taiwan, Corea, India, Tailandia, Malasia, Indonesia y Filipinas (bloque Asia de MSCI EM). Se resta de 'Otros'.",
       "acwi": {
-        "valor": 8.53,
+        "valor": 8.45,
         "fuente": "iShares ACWI holdings (Location), equity normalizado",
-        "holdings_al": "Nov 12, 2026"
+        "holdings_al": "Nov 13, 2026"
       },
       "big": {
-        "valor": 2.65,
+        "valor": 6.81,
         "tipo": "PISO (solo lo que cada fondo publica en su top 10 + EMXC)",
-        "pesos_canonical": "2026-10-31",
+        "pesos_canonical": "2026-11-30",
         "detalle": [
           {
             "fondo": "NBGMT",
-            "peso_sleeve_pct": 17.43,
+            "peso_sleeve_pct": 16.73,
             "asia_em_en_fondo_pct": 9.53,
-            "aporte_pp": 1.66,
+            "aporte_pp": 1.59,
             "fuente": "top 10: Wuxi_Biologics 5.01, Alibaba 4.52",
             "top10_as_of": "2026-09-30"
           },
           {
             "fondo": "THOR",
-            "peso_sleeve_pct": 9.73,
+            "peso_sleeve_pct": 9.59,
             "asia_em_en_fondo_pct": 10.2,
-            "aporte_pp": 0.99,
+            "aporte_pp": 0.98,
             "fuente": "top 10: Taiwan_Semiconductor_TSM 6.1, Samsung_Electronics 4.1",
             "top10_as_of": "2026-09-30"
+          },
+          {
+            "fondo": "EMXC",
+            "peso_sleeve_pct": 5.43,
+            "asia_em_en_fondo_pct": 77.96,
+            "aporte_pp": 4.24,
+            "fuente": "ficha EMXC (paises)",
+            "top10_as_of": "2026-11-05"
           }
         ],
         "no_incluye": "Janus Henderson y las posiciones fuera del top 10 de NB Megatrends y Thornburg (fondos activos que no publican el resto)."
       },
       "otros_original": {
-        "big": 4.76,
-        "acwi": 13.52
+        "big": 9.43,
+        "acwi": 12.85
       }
     }
   },
