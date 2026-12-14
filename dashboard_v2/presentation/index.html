@@ -373,7 +373,7 @@
       <div class="section">
         <h2>Risk &amp; Capture Metrics</h2>
         <div style="font-size:11px;color:var(--text-mute);margin-bottom:10px;font-style:italic">
-          Vol / TE anualizados con √252 sobre la ventana Since Inception.
+          <span id="perf-risk-ventana">Vol / TE anualizados con √252 sobre la ventana Since Inception.</span>
           IR = alpha_ann / TE_ann. Sharpe con Rf=0 (cash yield marginal).
         </div>
         <div class="kpi-grid" id="perf-risk-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))"></div>
@@ -1245,6 +1245,16 @@
       const s2 = comp2?.stats;
       const b1 = comp.benchmark_name.split(" ")[0];                   // "60/40"
       const b2 = comp2 ? comp2.benchmark_name.split(" ")[0] : null;   // "40/60"
+      // 2026-12-14: las stats de los sleeves se calculan solo sobre el tramo con
+      // datos diarios reales (antes de ago-2026 el sleeve es mensual interpolado).
+      // Se dice desde cuando, para que nadie las lea como "since inception".
+      const ventanaEl = document.getElementById("perf-risk-ventana");
+      if (ventanaEl) {
+        const fmtD = d => { const [y, m, dd] = d.split("-"); return `${dd}/${m}/${y}`; };
+        ventanaEl.innerHTML = (s.desde && s.historia_completa === false)
+          ? `Vol / TE anualizados con √252 sobre <strong style="color:var(--gold)">datos diarios reales desde el ${fmtD(s.desde)}</strong> (${s.n_days} días de mercado). Antes de esa fecha el sleeve es un dato mensual: no sirve para medir riesgo.`
+          : "Vol / TE anualizados con √252 sobre la ventana Since Inception.";
+      }
       const kpis = [
         {label: "Vol Portfolio", value: `${_fmtNum(s.volatility_portfolio_pct_ann)}%`, sub: "annualized", klass: "info"},
         {label: `Vol ${b1}`, value: `${_fmtNum(s.volatility_benchmark_pct_ann)}%`, sub: "annualized", klass: "info"},
@@ -1419,7 +1429,10 @@
           sub: `${daysSi} días`, klass: (annualized || 0) >= 0 ? "pos" : "neg" },
         { label: "Vol / TE (Sleeve)",
           value: `${comp.stats.volatility_portfolio_pct_ann}% / ${comp.stats.tracking_error_pct_ann}%`,
-          sub: `IR=${comp.stats.info_ratio}`,
+          // 2026-12-14: se calcula solo sobre datos diarios reales (antes de
+          // ago-2026 el sleeve es mensual interpolado). Se dice desde cuando.
+          sub: `IR=${comp.stats.info_ratio}` + ((comp.stats.desde && comp.stats.historia_completa === false)
+            ? ` · datos diarios desde ${comp.stats.desde.split("-").reverse().join("/")}` : ""),
           klass: "info" },
       ];
       document.getElementById("sleeveKpis").innerHTML = kpis.map(k => `

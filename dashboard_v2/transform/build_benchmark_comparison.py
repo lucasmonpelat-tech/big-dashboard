@@ -209,6 +209,57 @@ def _cov(x, y, ddof=1):
     return sum((a - mx) * (b - my) for a, b in zip(x, y)) / (len(x) - ddof)
 
 
+def _inicio_datos_diarios(vals: list[float], min_corrida: int = 6, tol: float = 3e-5) -> int:
+    """Indice desde el cual la serie es un dato diario REAL.
+
+    Los TWR de los sleeves se reconstruyeron con statements mensuales: hasta
+    jul-2026 hay un punto real por mes y los dias del medio son una recta. En una
+    recta el retorno diario es (casi) constante, asi que se busca la ULTIMA
+    corrida de >= min_corrida retornos consecutivos iguales y se arranca despues.
+    Una serie diaria de verdad (el NAV de Lynk) no tiene corridas asi -> 0.
+
+    tol = 0,3 bp: la recta no es perfecta (el indice esta redondeado a 4
+    decimales y la interpolacion lineal hace derivar el retorno ~0,2 bp por dia;
+    medido en jul/ago-2026). Un retorno real se mueve dos ordenes mas que eso.
+    """
+    r = [vals[i] / vals[i - 1] - 1 for i in range(1, len(vals)) if vals[i - 1] > 0]
+    ultimo, corrida = -1, 1
+    for i in range(1, len(r)):
+        if abs(r[i] - r[i - 1]) < tol:
+            corrida += 1
+            if corrida >= min_corrida:
+                ultimo = i
+        else:
+            corrida = 1
+    return ultimo + 2 if ultimo >= 0 else 0      # +1 por el offset de r, +1 para pasar la recta
+
+
+def _ventana_stats(dates: list[str], port: list[float], bench: list[float],
+                   solo_cierres_reales: bool) -> tuple[list[str], list[float], list[float]]:
+    """Recorta las series al tramo donde las stats de riesgo significan algo.
+
+    FIX 2026-12-14 (pedido de Lucas). Las stats se calculaban sobre toda la
+    historia y salian absurdas para los sleeves: Equity con vol 4,6% contra 12%
+    de ACWI, beta 0,12, Sharpe 1,35. Dos causas:
+      (a) el primer anio del sleeve es mensual interpolado (vol intra-mes = 0);
+      (b) las series tienen un punto por dia CALENDARIO y los de domingo/lunes
+          son sinteticos (el del benchmark, interpolado hacia el cierre que
+          todavia no ocurrio), pero se anualizaba con raiz de 252.
+    Para los sleeves se usan solo las etiquetas martes a sabado, que por la
+    convencion "cierre X etiquetado X+1" son los cierres de lunes a viernes: un
+    retorno por dia de mercado, alineado entre sleeve y benchmark.
+    """
+    i0 = _inicio_datos_diarios(port)
+    dates, port, bench = dates[i0:], port[i0:], bench[i0:]
+    if solo_cierres_reales:
+        from datetime import date as _d
+        keep = [i for i, d in enumerate(dates) if _d.fromisoformat(d).weekday() in (1, 2, 3, 4, 5)]
+        dates = [dates[i] for i in keep]
+        port = [port[i] for i in keep]
+        bench = [bench[i] for i in keep]
+    return dates, port, bench
+
+
 def _stats(port_rebased: list[float], bench_rebased: list[float]) -> dict:
     """Calcula stats anualizados. Asume 252 trading days/year."""
     if len(port_rebased) < 30:
@@ -274,6 +325,7 @@ def _build_comparison(
     port_source: str,
     bench_source: str,
     correcciones: list | None = None,
+    solo_cierres_reales: bool = False,
 ) -> dict:
     port_map = _series_to_date_map(port_series, port_value_key)
     bench_map = _series_to_date_map(bench_series, bench_value_key)
@@ -295,8 +347,12 @@ def _build_comparison(
     # Returns por período (usando maps ORIGINALES no rebased para precision)
     returns = _returns_by_period(port_map, bench_map, dates[-1] if dates else "")
 
-    # Stats
-    stats = _stats(port_rebased, bench_rebased)
+    # Stats: solo sobre el tramo con datos diarios reales (ver _ventana_stats).
+    st_dates, st_port, st_bench = _ventana_stats(dates, port_rebased, bench_rebased, solo_cierres_reales)
+    stats = _stats(st_port, st_bench)
+    stats["desde"] = st_dates[0] if st_dates else None
+    stats["hasta"] = st_dates[-1] if st_dates else None
+    stats["historia_completa"] = bool(st_dates) and bool(dates) and st_dates[0] == dates[0]
 
     return {
         "portfolio_name": port_name,
@@ -378,6 +434,7 @@ def build(as_of: str | None = None) -> dict:
             bench_name="ACWI",
             port_source="data/equity_sleeve_real.json -> twr_series",
             bench_source="data/equity_sleeve_real.json -> acwi_index_series",
+            solo_cierres_reales=True,
         ),
         "alts_vs_acwi": _build_comparison(
             port_series=alts["twr_series"],
@@ -388,6 +445,7 @@ def build(as_of: str | None = None) -> dict:
             bench_name="ACWI",
             port_source="data/alts_sleeve_real.json -> twr_series",
             bench_source="data/equity_sleeve_real.json -> acwi_index_series",
+            solo_cierres_reales=True,
         ) if alts else None,
         "fi_vs_agg": _build_comparison(
             port_series=fi["twr_series"],
@@ -398,6 +456,7 @@ def build(as_of: str | None = None) -> dict:
             bench_name="AGG (Bloomberg Global Aggregate)",
             port_source="data/fi_sleeve_real.json -> twr_series",
             bench_source="data/fi_sleeve_real.json -> agg_index_series",
+            solo_cierres_reales=True,
         ),
     }
 
