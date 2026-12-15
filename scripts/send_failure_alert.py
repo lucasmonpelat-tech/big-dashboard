@@ -25,6 +25,7 @@ Si faltan, imprime warning y no manda nada (no rompe el job).
 """
 import json
 import os
+import sys
 import smtplib
 from datetime import datetime, timezone
 from email.mime.multipart import MIMEMultipart
@@ -270,7 +271,21 @@ def send_mail(html_body: str, text_body: str, today_iso: str, n_alerts: int,
     print(f"OK: alerta mandada a {to_lucas}" + (f" (cc: {', '.join(cc)})" if cc else ""))
 
 
+def _cargar(alert_files: list[Path]) -> list[dict]:
+    out = []
+    for a in alert_files:
+        try:
+            out.append(json.loads(a.read_text(encoding="utf-8")))
+        except Exception:
+            out.append({})
+    return out
+
+
 def main():
+    # --solo-tecnicas: lo usa el watchdog. El mail de precios lo manda UNA vez la
+    # corrida diaria; si el watchdog tambien lo mandara, Fer y Segundo lo
+    # recibirian repetido.
+    solo_tecnicas = "--solo-tecnicas" in sys.argv[1:]
     today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     alert_files = find_today_alerts(today_iso)
 
@@ -279,31 +294,40 @@ def main():
         return
 
     print(f"[send_failure_alert] {len(alert_files)} alerta(s) encontradas: {[p.name for p in alert_files]}")
-    html, text = build_body(alert_files, today_iso)
-    payloads = []
-    for a in alert_files:
-        try:
-            payloads.append(json.loads(a.read_text(encoding='utf-8')))
-        except Exception:
-            payloads.append({})
-    asunto = asunto_para(payloads, today_iso, len(alert_files))
 
-    # MAIL_FER NO va en esta lista, aunque el secret siga existiendo.
-    #
-    # El mail va solo a Lucas desde que el lo pidio (2026-09-04, sobre las alertas
-    # de cron: "eso que no se lo manden a Fer, solo a mi"). Pero la guarda seguia
-    # EXIGIENDO que MAIL_FER estuviera seteado para mandar. O sea: el dia que
-    # alguien borrara ese secret -- que es lo natural despues de decidir no
-    # mandarle nada a Fer -- el mail dejaba de salir EN SILENCIO. La unica senal
-    # habria sido un WARN en el log de una corrida que igual termina en verde.
-    #
-    # Se pide solo lo que realmente se usa para enviar.
+    # MAIL_FER NO va en esta lista, aunque el secret siga existiendo: se pide solo
+    # lo que realmente se usa para enviar (ver historia 2026-09-04).
     faltan = [k for k in ("GMAIL_USER", "GMAIL_APP_PASSWORD", "MAIL_LUCAS")
               if not os.environ.get(k)]
-    if not faltan:
-        send_mail(html, text, today_iso, len(alert_files), asunto, cc=destinatarios_cc(payloads))
-    else:
+    if faltan:
         print("WARN: faltan secrets de SMTP (%s), mail no enviado." % ", ".join(faltan))
+        return
+
+    # FIX 2026-12-15 (pedido de Lucas): DOS mails separados.
+    #   1) "Actualizacion de precios" (re-marca de un alternativo): a Lucas con copia
+    #      a Fer y Segundo (secret MAIL_ALTS_CC).
+    #   2) Alertas tecnicas del cron: solo a Lucas.
+    # Antes era un solo mail y la copia salia unicamente si la re-marca era la UNICA
+    # alerta del dia. El 15-Dic Golub se re-marco junto con dos alertas tecnicas y el
+    # mail fue solo a Lucas, mezclado con ellas.
+    pares = list(zip(alert_files, _cargar(alert_files)))
+    precios = [(f, p) for f, p in pares if p.get("tipo") == "alts_nav_remarcado"]
+    tecnicas = [(f, p) for f, p in pares if p.get("tipo") != "alts_nav_remarcado"]
+
+    # Una re-marca ya avisada hoy (segunda corrida del dia) no se vuelve a mandar.
+    nuevas = [(f, p) for f, p in precios if not p.get("repetida")]
+    if precios and not nuevas:
+        print("[send_failure_alert] La re-marca de hoy ya se aviso en una corrida anterior: no se repite.")
+    if nuevas and not solo_tecnicas:
+        fs, ps = [f for f, _ in nuevas], [p for _, p in nuevas]
+        html, text = build_body(fs, today_iso)
+        send_mail(html, text, today_iso, len(fs), asunto_para(ps, today_iso, len(fs)),
+                  cc=destinatarios_cc(ps))
+
+    if tecnicas:
+        fs, ps = [f for f, _ in tecnicas], [p for _, p in tecnicas]
+        html, text = build_body(fs, today_iso)
+        send_mail(html, text, today_iso, len(fs), asunto_para(ps, today_iso, len(fs)), cc=[])
 
 
 if __name__ == "__main__":

@@ -263,18 +263,29 @@ def main():
     print("  %d re-marca(s)." % len(todas))
     if a.alerta:
         os.makedirs(os.path.dirname(a.alerta), exist_ok=True)
+        issues_nuevos = [
+            "%s: %s %s -> %s (%+.2f%%). MV $%s -> $%s. Detectado el %s."
+            % (r["ticker"], r["senal"], r["antes"], r["ahora"], r["var_pct"],
+               f"{r['mv_antes']:,.2f}" if r["mv_antes"] else "?",
+               f"{r['mv_ahora']:,.2f}" if r["mv_ahora"] else "?",
+               r["detectado_en"])
+            for r in todas
+        ]
+        # 2026-12-15: si la alerta de hoy ya existe con las mismas re-marcas (segunda
+        # corrida del dia), se marca como repetida para que el mail a Fer y Segundo
+        # no salga dos veces.
+        repetida = False
+        try:
+            previa = json.load(open(a.alerta, encoding="utf-8"))
+            repetida = previa.get("issues") == issues_nuevos
+        except Exception:
+            pass
         with open(a.alerta, "w", encoding="utf-8") as f:
             json.dump({
                 "date": date.today().isoformat(),
                 "tipo": "alts_nav_remarcado",
-                "issues": [
-                    "%s: %s %s -> %s (%+.2f%%). MV $%s -> $%s. Detectado el %s."
-                    % (r["ticker"], r["senal"], r["antes"], r["ahora"], r["var_pct"],
-                       f"{r['mv_antes']:,.2f}" if r["mv_antes"] else "?",
-                       f"{r['mv_ahora']:,.2f}" if r["mv_ahora"] else "?",
-                       r["detectado_en"])
-                    for r in todas
-                ],
+                "repetida": repetida,
+                "issues": issues_nuevos,
                 "accion": ("Pershing re-marco el NAV de un alternativo iliquido. "
                            "Revisar que el movimiento sea razonable y, si "
                            "corresponde, avisarle al equipo."),

@@ -110,7 +110,7 @@ jobs:
               json.dump(alerta, f, indent=2, ensure_ascii=False)
           print("alerta escrita")
           PY
-          python scripts/send_failure_alert.py || echo "mail fallo, la alerta igual quedo en data/_alerts/"
+          python scripts/send_failure_alert.py --solo-tecnicas || echo "mail fallo, la alerta igual quedo en data/_alerts/"
         env:
           MOTIVO: ${{ steps.check.outputs.motivo }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
