@@ -48,6 +48,13 @@ OUT = DATA / "regional_estimado.json"
 
 # Fondos con geografia exacta (ficha por pais). El resto se trata como activo.
 PASIVOS = {"CSPX", "DYNF", "MAGS", "HEWJ", "EWJ", "ILF", "ARGT", "4BRZ", "EMXC"}
+# Fondos ACTIVOS cuya geografia SI se conoce por factsheet (ficha con countries_de_factsheet).
+# Se tratan como los pasivos: peso x pais de la ficha, en vez de la mezcla promedio.
+# 2026-12-16 (pedido de Lucas, "el Janus sacalo"): Janus se vendio el 14-Dic. Con la mezcla
+# promedio, al salir se le restaba 35% de Europa y 3% de Japon, cuando el fondo tenia 11% y
+# 13%: el cuadro mostraba Japon 4,2% y lo real sin Janus era 3,6%.
+ACTIVOS_CON_FICHA = {"JHGSC"}
+GEO_CONOCIDA = PASIVOS | ACTIVOS_CON_FICHA
 # Para estos, el pais "OTHER" de la ficha es de la misma region que el fondo (ILF: Panama, etc.).
 OTHER_ES_LATAM = {"ILF", "ARGT", "4BRZ"}
 
@@ -181,17 +188,17 @@ def main():
     # ACTIVOS: no publican su cartera; su mezcla se DEDUCE del oficial: lo que Maximus dice al cierre
     # menos lo que aportan los pasivos (exactos) a esa fecha. Hoy se aplica esa mezcla al peso activo.
     regiones = list(base)
-    geo = {tk: geografia(tk) for tk in (set(w0) | set(w1)) if tk in PASIVOS}
+    geo = {tk: geografia(tk) for tk in (set(w0) | set(w1)) if tk in GEO_CONOCIDA}
     def aporte(w):
         out = {r: 0.0 for r in regiones}
         for tk, wt in w.items():
-            if tk in PASIVOS:
+            if tk in GEO_CONOCIDA:
                 for r, v in geo[tk].items():
                     out[r] = out.get(r, 0.0) + wt * v / 100
         return out
     p0, p1 = aporte(w0), aporte(w1)
-    peso_act0 = sum(v for tk, v in w0.items() if tk not in PASIVOS)
-    peso_act1 = sum(v for tk, v in w1.items() if tk not in PASIVOS)
+    peso_act0 = sum(v for tk, v in w0.items() if tk not in GEO_CONOCIDA)
+    peso_act1 = sum(v for tk, v in w1.items() if tk not in GEO_CONOCIDA)
     a0 = {r: base[r] - p0.get(r, 0.0) for r in regiones}
     avisos = []
     for r, v in a0.items():
@@ -205,7 +212,9 @@ def main():
     for tk in sorted(set(w0) | set(w1)):
         d = w1.get(tk, 0.0) - w0.get(tk, 0.0)
         mov.append({"fondo": tk, "peso_cierre_pct": round(w0.get(tk, 0.0), 2), "peso_hoy_pct": round(w1.get(tk, 0.0), 2),
-                    "cambio_pp": round(d, 2), "tratamiento": "pasivo (pais exacto de la ficha)" if tk in PASIVOS else "activo (mezcla deducida de Maximus)"})
+                    "cambio_pp": round(d, 2), "tratamiento": ("pasivo (pais exacto de la ficha)" if tk in PASIVOS else
+                                    "activo con factsheet (paises de la ficha)" if tk in ACTIVOS_CON_FICHA else
+                                    "activo (mezcla deducida de Maximus)")})
     hoy = {r: p1.get(r, 0.0) + peso_act1 * mezcla_act[r] for r in regiones}
     delta = {r: hoy[r] - base[r] for r in regiones}
 
@@ -243,7 +252,7 @@ def main():
         "base_asOf": as_of,
         "base_fuente": "equity_breakdown_latest.json (Maximus, cierre de mes). Esta estimacion deja de usarse cuando asOf cambia.",
         "metodo": ("Pasivos (CSPX, DYNF, MAGS, HEWJ, ILF, ARGT, EMXC): regional EXACTO, peso del canonical x pais de la ficha "
-                   "(CSV de holdings de iShares, scripts/fetch_passive_geo.py). Activos (NB, MFS, Thornburg, Janus): mezcla deducida del "
+                   "(CSV de holdings de iShares, scripts/fetch_passive_geo.py). Activos (NB, MFS, Thornburg): mezcla deducida del "
                    "oficial de Maximus al cierre (Maximus menos lo que aportan los pasivos) aplicada a su peso de hoy. "
                    "ACWI exacto de iShares (ver acwi_al). Es una ESTIMACION: lo unico no exacto es la geografia de los fondos activos."),
         "acwi_al": acwi_al,
