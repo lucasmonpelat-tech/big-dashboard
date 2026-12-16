@@ -155,6 +155,20 @@ def _returns_by_period(port_map: dict, bench_map: dict, as_of: str) -> dict:
     inception = dates_sorted[0]
     latest = dates_sorted[-1]
 
+    # FIX 2026-12-16: si el benchmark quedo un dia atras del portfolio (Yahoo no
+    # entrego el ultimo cierre de AOR/AOM a la hora del cron), el retorno del bench
+    # se pedia en una fecha que no tiene y TODA la columna de benchmark y alpha
+    # salia vacia. Ahora los dos se miden hasta la ultima fecha que tienen en
+    # comun: un dia mas viejo, pero comparable y con numeros.
+    if bench_map:
+        ultimo_bench = max(bench_map)
+        if ultimo_bench < latest:
+            comunes = [d for d in dates_sorted if d <= ultimo_bench]
+            if comunes:
+                print(f"  AVISO: benchmark llega hasta {ultimo_bench}, portfolio hasta {latest}; "
+                      f"retornos medidos hasta {comunes[-1]}")
+                latest = comunes[-1]
+
     as_of_dt = datetime.strptime(latest, "%Y-%m-%d").date()
 
     periods = {
@@ -177,7 +191,8 @@ def _returns_by_period(port_map: dict, bench_map: dict, as_of: str) -> dict:
         ref_port = _find_ref_date(port_map, ref_target)
         ref_bench = _find_ref_date(bench_map, ref_target)
         p_ret = _return_between(port_map, ref_port, latest) if ref_port else None
-        b_ret = _return_between(bench_map, ref_bench, latest) if ref_bench else None
+        # el bench puede no tener punto exacto en `latest` (feriado): ultimo <= latest
+        b_ret = _return_between(bench_map, ref_bench, _find_ref_date(bench_map, latest)) if ref_bench else None
         alpha_bp = (
             (p_ret - b_ret) * 100 if (p_ret is not None and b_ret is not None) else None
         )
@@ -186,6 +201,7 @@ def _returns_by_period(port_map: dict, bench_map: dict, as_of: str) -> dict:
             "benchmark_pct": round(b_ret, 2) if b_ret is not None else None,
             "alpha_bp": round(alpha_bp, 1) if alpha_bp is not None else None,
             "ref_date": ref_port,
+            "hasta": latest,
         }
     return out
 

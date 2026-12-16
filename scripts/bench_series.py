@@ -79,6 +79,34 @@ def upsert_bench_series(series: list[dict], closes: dict, today_iso: str) -> dic
     first_label = series[0]["date"]
     by_date = {p["date"]: p for p in series}
 
+    # --- Dividendo: re-escalar la historia (FIX 2026-12-16) -----------------------------
+    # yfinance devuelve cierres AJUSTADOS por dividendos. Cuando el ETF corta cupon
+    # (ACWI: 15-Dic-2026, USD 0,986 = 0,68%), Yahoo baja TODOS los cierres anteriores por
+    # ese factor. Esta funcion solo pisa el ultimo mes, asi que la serie quedaba con el
+    # ultimo mes en la escala nueva y el resto en la vieja: un escalon falso de -0,68% un
+    # mes atras y el YTD/3M/6M/SI del benchmark subestimados en esa magnitud (ACWI YTD
+    # 1,38% en vez de 2,07%).
+    # Deteccion: en los dias que ya teniamos como punto real, el cociente nuevo/guardado
+    # es el mismo para todos (el factor del dividendo). Si se aparta de 1, se multiplica
+    # TODA la serie guardada por ese factor antes de insertar; los indices no cambian
+    # (precio y base se mueven juntos) y la serie queda en la escala actual de Yahoo.
+    factor = None
+    cocientes = []
+    for close_iso in sorted(closes)[:-1]:            # el ultimo cierre puede ser nuevo
+        p = by_date.get(_label(close_iso))
+        if p and not p.get("interpolated") and _ok(p.get("price")):
+            cocientes.append(closes[close_iso] / float(p["price"]))
+    if len(cocientes) >= 5:
+        cocientes.sort()
+        mediana = cocientes[len(cocientes) // 2]
+        parejos = sum(1 for c in cocientes if abs(c - mediana) < 2e-4)
+        if abs(mediana - 1) > 5e-4 and abs(mediana - 1) < 0.08 and parejos >= 0.6 * len(cocientes):
+            factor = mediana
+            for p in series:
+                if _ok(p.get("price")):
+                    p["price"] = round(float(p["price"]) * factor, 4)
+            base_price = series[0]["price"]
+
     upserted = 0
     for close_iso in sorted(closes):
         lab = _label(close_iso)
