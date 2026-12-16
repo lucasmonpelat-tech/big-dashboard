@@ -1,25 +1,24 @@
 {
-  "refreshedAt": "2026-12-15",
+  "refreshedAt": "2026-12-16",
   "fund_asof": {
     "ARGT": "2026-08-14",
-    "CSPX": "2026-11-13",
-    "DYNF": "2026-11-13",
+    "CSPX": "2026-12-14",
+    "DYNF": "2026-12-14",
     "EMXC": "2026-11-05",
     "EWJ": "2026-12-01",
     "ILF": "2026-08-20",
-    "JHGSC": "2026-07-31",
     "MAGS": "2026-07-15",
     "MFSCV": "2026-07-31",
     "NBGMT": "2026-09-30",
     "THOR": "2026-09-30"
   },
-  "acwi_holdings_as_of": "2026-11-13",
-  "source": "ACWI holdings (iShares ACWI ETF, al 2026-11-13) + fund_holdings_top10.json (CSPX exacto; el resto, el top 10 de cada fondo con su fecha en fund_asof)",
+  "acwi_holdings_as_of": "2026-12-14",
+  "source": "ACWI holdings (iShares ACWI ETF, al 2026-12-14) + fund_holdings_top10.json (CSPX exacto; el resto, el top 10 de cada fondo con su fecha en fund_asof)",
   "method": "BIG_exposure[stock] = \u03a3 (fund_weight_in_BIG \u00d7 stock_weight_in_fund / 100)",
   "summary": {
-    "total_acwi_top10": 24.02,
-    "total_big_top10_exposure": 15.7,
-    "diff_pp": -8.32
+    "total_acwi_top10": 23.11,
+    "total_big_top10_exposure": 16.34,
+    "diff_pp": -6.77
   },
   "overlap": [
     {
@@ -27,56 +26,27 @@
       "name": "APPLE",
       "sector": "Information Technology",
       "location": "United States",
-      "weight_acwi": 5.18,
-      "weight_big": 3.3,
-      "diff_pp": -1.88,
+      "weight_acwi": 5.19,
+      "weight_big": 3.541,
+      "diff_pp": -1.649,
       "contributors": [
         {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.1,
-          "stock_weight_in_fund": 7.97116,
-          "contribution": 1.522
+          "fund_weight_in_equity_sleeve": 20.27,
+          "stock_weight_in_fund": 8.04773,
+          "contribution": 1.632
         },
         {
           "fund": "DYNF",
-          "fund_weight_in_equity_sleeve": 12.63,
-          "stock_weight_in_fund": 8.24,
-          "contribution": 1.04
+          "fund_weight_in_equity_sleeve": 13.47,
+          "stock_weight_in_fund": 8.33,
+          "contribution": 1.122
         },
         {
           "fund": "MAGS",
-          "fund_weight_in_equity_sleeve": 4.88,
+          "fund_weight_in_equity_sleeve": 5.22,
           "stock_weight_in_fund": 15.1,
-          "contribution": 0.737
-        }
-      ]
-    },
-    {
-      "ticker": "NVDA",
-      "name": "NVIDIA",
-      "sector": "Information Technology",
-      "location": "United States",
-      "weight_acwi": 3.71,
-      "weight_big": 2.595,
-      "diff_pp": -1.115,
-      "contributors": [
-        {
-          "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.1,
-          "stock_weight_in_fund": 6.0418,
-          "contribution": 1.154
-        },
-        {
-          "fund": "DYNF",
-          "fund_weight_in_equity_sleeve": 12.63,
-          "stock_weight_in_fund": 6.0,
-          "contribution": 0.758
-        },
-        {
-          "fund": "MAGS",
-          "fund_weight_in_equity_sleeve": 4.88,
-          "stock_weight_in_fund": 14.0,
-          "contribution": 0.683
+          "contribution": 0.788
         }
       ]
     },
@@ -85,27 +55,56 @@
       "name": "MICROSOFT",
       "sector": "Information Technology",
       "location": "United States",
-      "weight_acwi": 3.66,
-      "weight_big": 2.442,
-      "diff_pp": -1.218,
+      "weight_acwi": 3.23,
+      "weight_big": 2.375,
+      "diff_pp": -0.855,
       "contributors": [
         {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.1,
-          "stock_weight_in_fund": 5.96379,
-          "contribution": 1.139
+          "fund_weight_in_equity_sleeve": 20.27,
+          "stock_weight_in_fund": 5.27042,
+          "contribution": 1.069
         },
         {
           "fund": "DYNF",
-          "fund_weight_in_equity_sleeve": 12.63,
-          "stock_weight_in_fund": 4.83,
-          "contribution": 0.61
+          "fund_weight_in_equity_sleeve": 13.47,
+          "stock_weight_in_fund": 4.2,
+          "contribution": 0.566
         },
         {
           "fund": "MAGS",
-          "fund_weight_in_equity_sleeve": 4.88,
+          "fund_weight_in_equity_sleeve": 5.22,
           "stock_weight_in_fund": 14.2,
-          "contribution": 0.693
+          "contribution": 0.741
+        }
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "sector": "Information Technology",
+      "location": "United States",
+      "weight_acwi": 3.03,
+      "weight_big": 2.4,
+      "diff_pp": -0.63,
+      "contributors": [
+        {
+          "fund": "CSPX",
+          "fund_weight_in_equity_sleeve": 20.27,
+          "stock_weight_in_fund": 4.95889,
+          "contribution": 1.005
+        },
+        {
+          "fund": "DYNF",
+          "fund_weight_in_equity_sleeve": 13.47,
+          "stock_weight_in_fund": 4.93,
+          "contribution": 0.664
+        },
+        {
+          "fund": "MAGS",
+          "fund_weight_in_equity_sleeve": 5.22,
+          "stock_weight_in_fund": 14.0,
+          "contribution": 0.731
         }
       ]
     },
@@ -114,73 +113,27 @@
       "name": "AMAZON.COM INC",
       "sector": "Consumer Discretionary",
       "location": "United States",
-      "weight_acwi": 2.56,
-      "weight_big": 2.016,
-      "diff_pp": -0.544,
+      "weight_acwi": 2.63,
+      "weight_big": 2.188,
+      "diff_pp": -0.442,
       "contributors": [
         {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.1,
-          "stock_weight_in_fund": 4.01269,
-          "contribution": 0.766
+          "fund_weight_in_equity_sleeve": 20.27,
+          "stock_weight_in_fund": 4.12093,
+          "contribution": 0.835
         },
         {
           "fund": "DYNF",
-          "fund_weight_in_equity_sleeve": 12.63,
-          "stock_weight_in_fund": 4.41,
-          "contribution": 0.557
+          "fund_weight_in_equity_sleeve": 13.47,
+          "stock_weight_in_fund": 4.54,
+          "contribution": 0.611
         },
         {
           "fund": "MAGS",
-          "fund_weight_in_equity_sleeve": 4.88,
+          "fund_weight_in_equity_sleeve": 5.22,
           "stock_weight_in_fund": 14.2,
-          "contribution": 0.693
-        }
-      ]
-    },
-    {
-      "ticker": "2330",
-      "name": "TAIWAN SEMICONDUCTOR MANUFACTURING",
-      "sector": "Information Technology",
-      "location": "Taiwan",
-      "weight_acwi": 1.74,
-      "weight_big": 0.596,
-      "diff_pp": -1.144,
-      "contributors": [
-        {
-          "fund": "THOR",
-          "fund_weight_in_equity_sleeve": 9.77,
-          "stock_weight_in_fund": 6.1,
-          "contribution": 0.596
-        }
-      ]
-    },
-    {
-      "ticker": "GOOGL",
-      "name": "ALPHABET CLASS A",
-      "sector": "Communication",
-      "location": "United States",
-      "weight_acwi": 1.72,
-      "weight_big": 1.46,
-      "diff_pp": -0.26,
-      "contributors": [
-        {
-          "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.1,
-          "stock_weight_in_fund": 2.66067,
-          "contribution": 0.508
-        },
-        {
-          "fund": "DYNF",
-          "fund_weight_in_equity_sleeve": 12.63,
-          "stock_weight_in_fund": 2.2,
-          "contribution": 0.278
-        },
-        {
-          "fund": "MAGS",
-          "fund_weight_in_equity_sleeve": 4.88,
-          "stock_weight_in_fund": 13.8,
-          "contribution": 0.674
+          "contribution": 0.741
         }
       ]
     },
@@ -189,27 +142,73 @@
       "name": "BROADCOM INC",
       "sector": "Information Technology",
       "location": "United States",
-      "weight_acwi": 1.55,
-      "weight_big": 1.068,
-      "diff_pp": -0.482,
+      "weight_acwi": 1.69,
+      "weight_big": 1.213,
+      "diff_pp": -0.477,
       "contributors": [
         {
           "fund": "THOR",
-          "fund_weight_in_equity_sleeve": 9.77,
+          "fund_weight_in_equity_sleeve": 10.54,
           "stock_weight_in_fund": 2.7,
-          "contribution": 0.264
+          "contribution": 0.285
         },
         {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.1,
-          "stock_weight_in_fund": 2.5308,
-          "contribution": 0.483
+          "fund_weight_in_equity_sleeve": 20.27,
+          "stock_weight_in_fund": 2.74534,
+          "contribution": 0.557
         },
         {
           "fund": "DYNF",
-          "fund_weight_in_equity_sleeve": 12.63,
-          "stock_weight_in_fund": 2.54,
-          "contribution": 0.321
+          "fund_weight_in_equity_sleeve": 13.47,
+          "stock_weight_in_fund": 2.76,
+          "contribution": 0.372
+        }
+      ]
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "ALPHABET CLASS A",
+      "sector": "Communication",
+      "location": "United States",
+      "weight_acwi": 1.67,
+      "weight_big": 1.535,
+      "diff_pp": -0.135,
+      "contributors": [
+        {
+          "fund": "CSPX",
+          "fund_weight_in_equity_sleeve": 20.27,
+          "stock_weight_in_fund": 2.59307,
+          "contribution": 0.526
+        },
+        {
+          "fund": "DYNF",
+          "fund_weight_in_equity_sleeve": 13.47,
+          "stock_weight_in_fund": 2.15,
+          "contribution": 0.29
+        },
+        {
+          "fund": "MAGS",
+          "fund_weight_in_equity_sleeve": 5.22,
+          "stock_weight_in_fund": 13.8,
+          "contribution": 0.72
+        }
+      ]
+    },
+    {
+      "ticker": "2330",
+      "name": "TAIWAN SEMICONDUCTOR MANUFACTURING",
+      "sector": "Information Technology",
+      "location": "Taiwan",
+      "weight_acwi": 1.63,
+      "weight_big": 0.643,
+      "diff_pp": -0.987,
+      "contributors": [
+        {
+          "fund": "THOR",
+          "fund_weight_in_equity_sleeve": 10.54,
+          "stock_weight_in_fund": 6.1,
+          "contribution": 0.643
         }
       ]
     },
@@ -218,27 +217,27 @@
       "name": "META PLATFORMS CLASS A",
       "sector": "Communication",
       "location": "United States",
-      "weight_acwi": 1.4,
-      "weight_big": 1.474,
-      "diff_pp": 0.074,
+      "weight_acwi": 1.55,
+      "weight_big": 1.657,
+      "diff_pp": 0.107,
       "contributors": [
         {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.1,
-          "stock_weight_in_fund": 2.16915,
-          "contribution": 0.414
+          "fund_weight_in_equity_sleeve": 20.27,
+          "stock_weight_in_fund": 2.40932,
+          "contribution": 0.488
         },
         {
           "fund": "DYNF",
-          "fund_weight_in_equity_sleeve": 12.63,
-          "stock_weight_in_fund": 2.44,
-          "contribution": 0.308
+          "fund_weight_in_equity_sleeve": 13.47,
+          "stock_weight_in_fund": 2.71,
+          "contribution": 0.365
         },
         {
           "fund": "MAGS",
-          "fund_weight_in_equity_sleeve": 4.88,
+          "fund_weight_in_equity_sleeve": 5.22,
           "stock_weight_in_fund": 15.4,
-          "contribution": 0.752
+          "contribution": 0.804
         }
       ]
     },
@@ -247,15 +246,15 @@
       "name": "ALPHABET CLASS C",
       "sector": "Communication",
       "location": "United States",
-      "weight_acwi": 1.35,
-      "weight_big": 0.407,
-      "diff_pp": -0.943,
+      "weight_acwi": 1.32,
+      "weight_big": 0.42,
+      "diff_pp": -0.9,
       "contributors": [
         {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.1,
-          "stock_weight_in_fund": 2.13194,
-          "contribution": 0.407
+          "fund_weight_in_equity_sleeve": 20.27,
+          "stock_weight_in_fund": 2.07247,
+          "contribution": 0.42
         }
       ]
     },
@@ -264,15 +263,15 @@
       "name": "ELI LILLY",
       "sector": "Health Care",
       "location": "United States",
-      "weight_acwi": 1.15,
-      "weight_big": 0.338,
-      "diff_pp": -0.812,
+      "weight_acwi": 1.17,
+      "weight_big": 0.367,
+      "diff_pp": -0.803,
       "contributors": [
         {
           "fund": "CSPX",
-          "fund_weight_in_equity_sleeve": 19.1,
-          "stock_weight_in_fund": 1.77098,
-          "contribution": 0.338
+          "fund_weight_in_equity_sleeve": 20.27,
+          "stock_weight_in_fund": 1.80813,
+          "contribution": 0.367
         }
       ]
     }
