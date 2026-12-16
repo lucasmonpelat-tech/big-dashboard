@@ -86,6 +86,29 @@ def bitcoin():
             "ultimo": ultimo.strftime("%Y-%m-%d"), "inicio": w.index[0].strftime("%Y-%m-%d"), "n": len(w)}
 
 
+# Fondos que el deck de Maximus todavia trae pero que YA NO estan en la cartera. Se quitan de la
+# matriz (fila y columna) para que la pestana muestre solo lo que tenemos. Cuando Maximus deje de
+# incluirlos, la entrada sobra y no molesta.
+#   Janus Henderson: vendido el 14-Dic-2026 (pedido de Lucas, 16-Dic).
+VENDIDOS = {"Janus Henderson"}
+
+
+def quitar_vendidos(mx: dict) -> dict:
+    labels = mx.get("labels") or []
+    fuera = [i for i, l in enumerate(labels) if l in VENDIDOS]
+    if not fuera:
+        return mx
+    keep = [i for i in range(len(labels)) if i not in fuera]
+    labels2 = [labels[i] for i in keep]
+    matriz2 = [[mx["matriz"][i][j] for j in keep] for i in keep]
+    n = len(labels2)
+    idx = lambda clave: next((i for i, l in enumerate(labels2) if clave in l), None)
+    prom = sorted([[labels2[i], (sum(matriz2[i]) - 1) / (n - 1)] for i in range(n)], key=lambda t: t[1])
+    print("Maximus: fuera de la matriz por vendidos ->", [labels[i] for i in fuera])
+    return {**mx, "labels": labels2, "matriz": matriz2, "i_btc": idx("Bitcoin"), "i_oro": idx("Oro"),
+            "i_spx": idx("CSPX"), "prom": prom}
+
+
 def leer_deck(deck):
     z = zipfile.ZipFile(deck)
     names, M, nota = {}, {}, ""
@@ -129,6 +152,7 @@ def main():
         mx = {k: prev.get(k) for k in CAMPOS_MAXIMUS}
         if not mx.get("matriz"):
             raise SystemExit("ERROR: no hay matriz de Maximus guardada; correr una vez con --deck")
+    mx = quitar_vendidos(mx)
     data = {**bitcoin(), **mx, "generado": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ")}
     print("Bitcoin:", [(f["activo"], [round(v["r"], 2) for v in f["vals"]]) for f in data["tabla"]], "|", data["n"], "semanas al", data["ultimo"])
     print("Maximus:", data["deck"], "|", data["nota_max"], "| IBIT-CSPX", data["matriz"][data["i_btc"]][data["i_spx"]],

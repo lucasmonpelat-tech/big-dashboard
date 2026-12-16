@@ -141,7 +141,7 @@ const SER = [{k: "SPY", n: "S&P 500", c: "var(--s-spx)"}, {k: "GLD", n: "Oro", c
 // ---- encabezado y claves
 document.getElementById("lede").textContent =
   "Dos miradas: la correlación histórica de Bitcoin contra bolsa, oro y bonos (" + D.n + " semanas, desde " + fecha(D.inicio).slice(3) +
-  "), y la matriz entre los 20 fondos de BIG que publica Maximus. Datos al " + fecha(D.ultimo) + ".";
+  "), y la matriz entre los " + D.labels.length + " fondos de BIG que publica Maximus. Datos al " + fecha(D.ultimo) + ".";
 const fila = a => D.tabla.find(t => t.activo.startsWith(a));
 const hist = a => fila(a).vals[0], anio = a => fila(a).vals[3];
 document.getElementById("claves").innerHTML = [
@@ -221,7 +221,7 @@ document.getElementById("tabla").innerHTML =
     if (x + tip.offsetWidth > wrap.scrollLeft + r.width) x -= tip.offsetWidth + 28;
     tip.style.left = x + "px"; tip.style.top = y + "px"; });
   tb.addEventListener("pointerleave", () => tip.hidden = true);
-  document.getElementById("maxsub").textContent = "Entre los 20 fondos de BIG, tal como la publica Maximus en el deck de estrategia (" + D.deck +
+  document.getElementById("maxsub").textContent = "Entre los " + D.labels.length + " fondos de BIG, tal como la publica Maximus en el deck de estrategia (" + D.deck +
     "). Usa " + (D.nota_max || "rendimientos de los últimos años") + ". Todas son positivas: cuanto más oscura la celda, menos se mueven juntos.";
   document.getElementById("menos").innerHTML = D.prom.slice(0, 6).map(([l, v]) => `<li><span>${l}</span><b>${f2s(v)} promedio</b></li>`).join("");
   const par = (a, b) => `<li><span>${D.labels[a]} vs ${D.labels[b]}</span><b>${f2s(D.matriz[a][b])}</b></li>`;
