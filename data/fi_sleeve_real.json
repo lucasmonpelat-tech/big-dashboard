@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2026-12-16T13:14:05.030224",
+  "refreshedAt": "2026-12-17T13:14:10.182985",
   "source": "Reconstruido desde 12 statements oficiales de Pershing (jul-2025 a jun-2026) + transacciones reales NetX360/Pershing (Modified Dietz mensual). Jul-2026 en adelante: pipeline V2 diario.",
   "sleeve": "Fixed Income",
   "benchmark": "AGG (IUAG.L UCITS Acc)",
@@ -7633,6 +7633,75 @@
           "source": "daily_close"
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "mv_usd": 11300320.572876,
+      "holdings": [
+        {
+          "ticker": "MANIG",
+          "qty": 16621.485,
+          "price": 124.68,
+          "mv": 2072366.7498,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "MANEM",
+          "qty": 4060.017,
+          "price": 113.36,
+          "mv": 460243.52712,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "PIMCO-INC",
+          "qty": 235926.136,
+          "price": 19.97,
+          "mv": 4711444.93592,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "PIMCO-LD",
+          "qty": 88544.517,
+          "price": 14.08,
+          "mv": 1246706.79936,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "GAMCB",
+          "qty": 22165.72,
+          "price": 25.2708,
+          "mv": 560145.476976,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "NBCLO",
+          "qty": 16556.291,
+          "price": 18.1,
+          "mv": 299668.86710000003,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "SGCB",
+          "qty": 269.44,
+          "price": 2262.05,
+          "mv": 609486.7520000001,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "MSEMD",
+          "qty": 38668.46,
+          "price": 14.61,
+          "mv": 564946.2006,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "TGF",
+          "qty": 532000.0,
+          "price": 1.457352,
+          "mv": 775311.264,
+          "source": "daily_close"
+        }
+      ]
     }
   ],
   "twr_series": [
@@ -11790,6 +11859,13 @@
       "flow_in": 0.0,
       "twr": 0.004477998327799932,
       "index": 105.4666
+    },
+    {
+      "date": "2026-12-17",
+      "mv_usd": 11300320.572876,
+      "flow_in": 0.0,
+      "twr": 0.0036174362016194533,
+      "index": 105.3762
     }
   ],
   "agg_index_series": [
@@ -14402,7 +14478,7 @@
     {
       "date": "2026-11-26",
       "price": 90.88,
-      "index": 103.0414
+      "index": 103.0413
     },
     {
       "date": "2026-11-27",
@@ -14506,6 +14582,11 @@
       "date": "2026-12-16",
       "price": 91.0,
       "index": 103.1774
+    },
+    {
+      "date": "2026-12-17",
+      "price": 90.88,
+      "index": 103.0413
     }
   ],
   "fi_flows_by_month": {
@@ -14695,7 +14776,7 @@
       "n_trades": 2
     }
   },
-  "_daily_refresh_note": "Punto 2026-12-16 recalculado con precios cierre anterior (baha+Stooq+Yahoo, fallback pershing_frozen). qty de Pershing 2026-12-16.",
+  "_daily_refresh_note": "Punto 2026-12-17 recalculado con precios cierre anterior (baha+Stooq+Yahoo, fallback pershing_frozen). qty de Pershing 2026-12-17.",
   "_bench_fix_note": "2026-06-23: agg_index_series reconstruida con IUAG.L (UCITS Acc, total return). Antes era AGG NYSE price-only sin reinvertir dividendos, daba YTD -5.78% falso.",
   "_rebuild_note": "Reconstruccion completa 2026-07-31: reemplaza integramente el pipeline legacy (portfolio_reconstructor.py / sleeve_series desincronizado). Los 12 checkpoints mensuales estan verificados al centavo contra los statements oficiales de Pershing. Flujos calculados como -sum(Net Amount) de las transacciones reales del sleeve en cada periodo (auto-neutraliza fund exchanges internos). Excepcion: 3 transacciones de ene-2026 (venta WELLCRED + compras PIMCO-INC/PIMCO-EM) reclasificadas a feb-2026 tras verificar contra el statement oficial de febrero que asi procesaron realmente (Pershing las emitio como Cancel/Correct). Periodo oct-dic-2025 combinado en un solo calculo por el retiro grande de capital que distorsionaba el corte de fin de mes. | FIX 2026-08-07: se truncaron los puntos 01-ago a 07-ago (calculados con un anchor que iba driftando dia a dia por un bug en refresh_equity_daily.py/refresh_fi_daily.py, ya corregido -- ver _find_last_real_month_end). El proximo refresh diario recalcula bien desde el anchor real de 31-jul.",
   "twr_series_original": [
@@ -18853,6 +18934,13 @@
       "flow_in": 0.0,
       "twr": 0.004477998327799932,
       "index": 105.4666
+    },
+    {
+      "date": "2026-12-17",
+      "mv_usd": 11300320.572876,
+      "flow_in": 0.0,
+      "twr": 0.0036174362016194533,
+      "index": 105.3762
     }
   ],
   "_july_ramp_note": "FIX 2026-08-14: se prepende el mes de rampa de capital (1-jul a 31-jul-2025). Ver equity_sleeve_real.json para el detalle completo -- mismo fix, misma logica. FI Modified Dietz 1-jul->31-jul: mv_start=0, mv_end=$6,818,058.18 (statement oficial verificado), flows=MANIG/PIMCO-INC/WELLCRED (7-jul) + TGF (16-jul): twr=+0.3344%. Serie reescalada por (1+0.3344%).",
@@ -18861,2717 +18949,2722 @@
   "agg_index_series_original": [
     {
       "date": "2025-07-01",
-      "price": 90.0085,
+      "price": 88.1976,
       "index": 100.0
     },
     {
       "date": "2025-07-02",
-      "price": 89.9219,
-      "index": 99.9038
+      "price": 88.1128,
+      "index": 99.9039
     },
     {
       "date": "2025-07-03",
-      "price": 89.768,
-      "index": 99.7327
+      "price": 87.962,
+      "index": 99.7329
     },
     {
       "date": "2025-07-04",
-      "price": 89.8161,
-      "index": 99.7862
+      "price": 88.0091,
+      "index": 99.7863
     },
     {
       "date": "2025-07-05",
-      "price": 89.8161,
-      "index": 99.7862
+      "price": 88.0091,
+      "index": 99.7863
     },
     {
       "date": "2025-07-06",
-      "price": 89.8161,
-      "index": 99.7862
+      "price": 88.0091,
+      "index": 99.7863
     },
     {
       "date": "2025-07-07",
-      "price": 89.5563,
-      "index": 99.4975
+      "price": 87.7545,
+      "index": 99.4976
     },
     {
       "date": "2025-07-08",
-      "price": 89.3446,
-      "index": 99.2623
+      "price": 87.5471,
+      "index": 99.2625
     },
     {
       "date": "2025-07-09",
-      "price": 89.5274,
+      "price": 87.7262,
       "index": 99.4655
     },
     {
       "date": "2025-07-10",
-      "price": 89.6814,
-      "index": 99.6365
+      "price": 87.8771,
+      "index": 99.6366
     },
     {
       "date": "2025-07-11",
-      "price": 89.5948,
-      "index": 99.5403
+      "price": 87.7922,
+      "index": 99.5404
     },
     {
       "date": "2025-07-12",
-      "price": 89.5948,
-      "index": 99.5403
+      "price": 87.7922,
+      "index": 99.5404
     },
     {
       "date": "2025-07-13",
-      "price": 89.5948,
-      "index": 99.5403
+      "price": 87.7922,
+      "index": 99.5404
     },
     {
       "date": "2025-07-14",
-      "price": 89.5082,
-      "index": 99.4441
+      "price": 87.7074,
+      "index": 99.4442
     },
     {
       "date": "2025-07-15",
-      "price": 89.0367,
-      "index": 98.9202
+      "price": 87.2454,
+      "index": 98.9204
     },
     {
       "date": "2025-07-16",
-      "price": 89.1329,
-      "index": 99.0271
+      "price": 87.3396,
+      "index": 99.0272
     },
     {
       "date": "2025-07-17",
-      "price": 89.3301,
-      "index": 99.2463
+      "price": 87.5329,
+      "index": 99.2464
     },
     {
       "date": "2025-07-18",
-      "price": 89.4216,
+      "price": 87.6225,
       "index": 99.3479
     },
     {
       "date": "2025-07-19",
-      "price": 89.4216,
+      "price": 87.6225,
       "index": 99.3479
     },
     {
       "date": "2025-07-20",
-      "price": 89.4216,
+      "price": 87.6225,
       "index": 99.3479
     },
     {
       "date": "2025-07-21",
-      "price": 89.7295,
+      "price": 87.9242,
       "index": 99.69
     },
     {
       "date": "2025-07-22",
-      "price": 89.8738,
+      "price": 88.0656,
       "index": 99.8503
     },
     {
       "date": "2025-07-23",
-      "price": 89.7006,
+      "price": 87.8959,
       "index": 99.6579
     },
     {
       "date": "2025-07-24",
-      "price": 89.6477,
-      "index": 99.5991
+      "price": 87.8441,
+      "index": 99.5992
     },
     {
       "date": "2025-07-25",
-      "price": 89.6188,
-      "index": 99.567
+      "price": 87.8158,
+      "index": 99.5671
     },
     {
       "date": "2025-07-26",
-      "price": 89.6188,
-      "index": 99.567
+      "price": 87.8158,
+      "index": 99.5671
     },
     {
       "date": "2025-07-27",
-      "price": 89.6188,
-      "index": 99.567
+      "price": 87.8158,
+      "index": 99.5671
     },
     {
       "date": "2025-07-28",
-      "price": 89.6429,
-      "index": 99.5938
+      "price": 87.8394,
+      "index": 99.5939
     },
     {
       "date": "2025-07-29",
-      "price": 89.9604,
-      "index": 99.9465
+      "price": 88.1505,
+      "index": 99.9466
     },
     {
       "date": "2025-07-30",
-      "price": 89.9797,
-      "index": 99.9679
+      "price": 88.1694,
+      "index": 99.968
     },
     {
       "date": "2025-07-31",
-      "price": 90.0855,
-      "index": 100.0855
+      "price": 88.2731,
+      "index": 100.0856
     },
     {
       "date": "2025-08-01",
-      "price": 90.5378,
-      "index": 100.588
+      "price": 88.7163,
+      "index": 100.5881
     },
     {
       "date": "2025-08-02",
-      "price": 90.5378,
-      "index": 100.588
+      "price": 88.7163,
+      "index": 100.5881
     },
     {
       "date": "2025-08-03",
-      "price": 90.5378,
-      "index": 100.588
+      "price": 88.7163,
+      "index": 100.5881
     },
     {
       "date": "2025-08-04",
-      "price": 90.6147,
+      "price": 88.7916,
       "index": 100.6735
     },
     {
       "date": "2025-08-05",
-      "price": 90.6917,
-      "index": 100.759
+      "price": 88.8671,
+      "index": 100.7591
     },
     {
       "date": "2025-08-06",
-      "price": 90.5955,
-      "index": 100.6521
+      "price": 88.7728,
+      "index": 100.6522
     },
     {
       "date": "2025-08-07",
-      "price": 90.7976,
-      "index": 100.8766
+      "price": 88.9709,
+      "index": 100.8768
     },
     {
       "date": "2025-08-08",
-      "price": 90.5955,
-      "index": 100.6521
+      "price": 88.7728,
+      "index": 100.6522
     },
     {
       "date": "2025-08-09",
-      "price": 90.5955,
-      "index": 100.6521
+      "price": 88.7728,
+      "index": 100.6522
     },
     {
       "date": "2025-08-10",
-      "price": 90.5955,
-      "index": 100.6521
+      "price": 88.7728,
+      "index": 100.6522
     },
     {
       "date": "2025-08-11",
-      "price": 90.4704,
-      "index": 100.5131
+      "price": 88.6502,
+      "index": 100.5132
     },
     {
       "date": "2025-08-12",
-      "price": 90.3838,
-      "index": 100.4169
+      "price": 88.5654,
+      "index": 100.417
     },
     {
       "date": "2025-08-13",
-      "price": 90.8649,
+      "price": 89.0368,
       "index": 100.9515
     },
     {
       "date": "2025-08-14",
-      "price": 90.7687,
+      "price": 88.9425,
       "index": 100.8446
     },
     {
       "date": "2025-08-15",
-      "price": 90.5089,
-      "index": 100.5559
+      "price": 88.688,
+      "index": 100.556
     },
     {
       "date": "2025-08-16",
-      "price": 90.5089,
-      "index": 100.5559
+      "price": 88.688,
+      "index": 100.556
     },
     {
       "date": "2025-08-17",
-      "price": 90.5089,
-      "index": 100.5559
+      "price": 88.688,
+      "index": 100.556
     },
     {
       "date": "2025-08-18",
-      "price": 90.278,
-      "index": 100.2993
+      "price": 88.4617,
+      "index": 100.2994
     },
     {
       "date": "2025-08-19",
-      "price": 90.4127,
-      "index": 100.449
+      "price": 88.5937,
+      "index": 100.4491
     },
     {
       "date": "2025-08-20",
-      "price": 90.5859,
-      "index": 100.6414
+      "price": 88.7634,
+      "index": 100.6415
     },
     {
       "date": "2025-08-21",
-      "price": 90.2876,
-      "index": 100.31
+      "price": 88.4711,
+      "index": 100.3101
     },
     {
       "date": "2025-08-22",
-      "price": 90.8457,
-      "index": 100.9301
+      "price": 89.018,
+      "index": 100.9302
     },
     {
       "date": "2025-08-23",
-      "price": 90.8457,
-      "index": 100.9301
+      "price": 89.018,
+      "index": 100.9302
     },
     {
       "date": "2025-08-24",
-      "price": 90.8457,
-      "index": 100.9301
+      "price": 89.018,
+      "index": 100.9302
     },
     {
       "date": "2025-08-25",
-      "price": 90.8457,
-      "index": 100.9301
+      "price": 89.018,
+      "index": 100.9302
     },
     {
       "date": "2025-08-26",
-      "price": 90.6821,
-      "index": 100.7483
+      "price": 88.8577,
+      "index": 100.7484
     },
     {
       "date": "2025-08-27",
-      "price": 90.7687,
+      "price": 88.9425,
       "index": 100.8446
     },
     {
       "date": "2025-08-28",
-      "price": 91.0381,
+      "price": 89.2065,
       "index": 101.1439
     },
     {
       "date": "2025-08-29",
-      "price": 90.8553,
+      "price": 89.0274,
       "index": 100.9408
     },
     {
       "date": "2025-08-30",
-      "price": 90.8553,
+      "price": 89.0274,
       "index": 100.9408
     },
     {
       "date": "2025-08-31",
-      "price": 90.8553,
+      "price": 89.0274,
       "index": 100.9408
     },
     {
       "date": "2025-09-01",
-      "price": 90.8361,
-      "index": 100.9194
+      "price": 89.0086,
+      "index": 100.9195
     },
     {
       "date": "2025-09-02",
-      "price": 90.6147,
+      "price": 88.7916,
       "index": 100.6735
     },
     {
       "date": "2025-09-03",
-      "price": 90.99,
-      "index": 101.0904
+      "price": 89.1594,
+      "index": 101.0905
     },
     {
       "date": "2025-09-04",
-      "price": 91.1151,
-      "index": 101.2294
+      "price": 89.282,
+      "index": 101.2295
     },
     {
       "date": "2025-09-05",
-      "price": 91.8272,
-      "index": 102.0205
+      "price": 89.9797,
+      "index": 102.0206
     },
     {
       "date": "2025-09-06",
-      "price": 91.8272,
-      "index": 102.0205
+      "price": 89.9797,
+      "index": 102.0206
     },
     {
       "date": "2025-09-07",
-      "price": 91.8272,
-      "index": 102.0205
+      "price": 89.9797,
+      "index": 102.0206
     },
     {
       "date": "2025-09-08",
-      "price": 92.087,
+      "price": 90.2343,
       "index": 102.3092
     },
     {
       "date": "2025-09-09",
-      "price": 91.9523,
-      "index": 102.1595
+      "price": 90.1023,
+      "index": 102.1596
     },
     {
       "date": "2025-09-10",
-      "price": 91.9811,
+      "price": 90.1305,
       "index": 102.1916
     },
     {
       "date": "2025-09-11",
-      "price": 92.2602,
-      "index": 102.5016
+      "price": 90.404,
+      "index": 102.5017
     },
     {
       "date": "2025-09-12",
-      "price": 92.1351,
+      "price": 90.2814,
       "index": 102.3626
     },
     {
       "date": "2025-09-13",
-      "price": 92.1351,
+      "price": 90.2814,
       "index": 102.3626
     },
     {
       "date": "2025-09-14",
-      "price": 92.1351,
+      "price": 90.2814,
       "index": 102.3626
     },
     {
       "date": "2025-09-15",
-      "price": 92.3179,
-      "index": 102.5657
+      "price": 90.4606,
+      "index": 102.5658
     },
     {
       "date": "2025-09-16",
-      "price": 92.3853,
-      "index": 102.6406
+      "price": 90.5266,
+      "index": 102.6407
     },
     {
       "date": "2025-09-17",
-      "price": 92.443,
+      "price": 90.5831,
       "index": 102.7047
     },
     {
       "date": "2025-09-18",
-      "price": 91.9715,
+      "price": 90.1211,
       "index": 102.1809
     },
     {
       "date": "2025-09-19",
-      "price": 91.8753,
-      "index": 102.074
+      "price": 90.0269,
+      "index": 102.0741
     },
     {
       "date": "2025-09-20",
-      "price": 91.8753,
-      "index": 102.074
+      "price": 90.0269,
+      "index": 102.0741
     },
     {
       "date": "2025-09-21",
-      "price": 91.8753,
-      "index": 102.074
+      "price": 90.0269,
+      "index": 102.0741
     },
     {
       "date": "2025-09-22",
-      "price": 91.8079,
+      "price": 89.9608,
       "index": 101.9991
     },
     {
       "date": "2025-09-23",
-      "price": 91.8079,
+      "price": 89.9608,
       "index": 101.9991
     },
     {
       "date": "2025-09-24",
-      "price": 91.9908,
+      "price": 90.14,
       "index": 102.2023
     },
     {
       "date": "2025-09-25",
-      "price": 91.5577,
+      "price": 89.7157,
       "index": 101.7212
     },
     {
       "date": "2025-09-26",
-      "price": 91.7117,
-      "index": 101.8922
+      "price": 89.8666,
+      "index": 101.8923
     },
     {
       "date": "2025-09-27",
-      "price": 91.7117,
-      "index": 101.8922
+      "price": 89.8666,
+      "index": 101.8923
     },
     {
       "date": "2025-09-28",
-      "price": 91.7117,
-      "index": 101.8922
+      "price": 89.8666,
+      "index": 101.8923
     },
     {
       "date": "2025-09-29",
-      "price": 91.933,
-      "index": 102.1381
+      "price": 90.0834,
+      "index": 102.1382
     },
     {
       "date": "2025-09-30",
-      "price": 92.0004,
-      "index": 102.213
+      "price": 90.1495,
+      "index": 102.2131
     },
     {
       "date": "2025-10-01",
-      "price": 91.9811,
+      "price": 90.1305,
       "index": 102.1916
     },
     {
       "date": "2025-10-02",
-      "price": 92.2506,
-      "index": 102.4909
+      "price": 90.3946,
+      "index": 102.491
     },
     {
       "date": "2025-10-03",
-      "price": 92.2217,
-      "index": 102.4588
+      "price": 90.3663,
+      "index": 102.4589
     },
     {
       "date": "2025-10-04",
-      "price": 92.2217,
-      "index": 102.4588
+      "price": 90.3663,
+      "index": 102.4589
     },
     {
       "date": "2025-10-05",
-      "price": 92.2217,
-      "index": 102.4588
+      "price": 90.3663,
+      "index": 102.4589
     },
     {
       "date": "2025-10-06",
-      "price": 92.0629,
-      "index": 102.2824
+      "price": 90.2107,
+      "index": 102.2825
     },
     {
       "date": "2025-10-07",
-      "price": 92.0966,
+      "price": 90.2437,
       "index": 102.3199
     },
     {
       "date": "2025-10-08",
-      "price": 92.2602,
-      "index": 102.5016
+      "price": 90.404,
+      "index": 102.5017
     },
     {
       "date": "2025-10-09",
-      "price": 92.0581,
-      "index": 102.2771
+      "price": 90.206,
+      "index": 102.2772
     },
     {
       "date": "2025-10-10",
-      "price": 92.4382,
+      "price": 90.5784,
       "index": 102.6994
     },
     {
       "date": "2025-10-11",
-      "price": 92.4382,
+      "price": 90.5784,
       "index": 102.6994
     },
     {
       "date": "2025-10-12",
-      "price": 92.4382,
+      "price": 90.5784,
       "index": 102.6994
     },
     {
       "date": "2025-10-13",
-      "price": 92.4622,
-      "index": 102.7261
+      "price": 90.602,
+      "index": 102.7262
     },
     {
       "date": "2025-10-14",
-      "price": 92.5777,
+      "price": 90.7151,
       "index": 102.8544
     },
     {
       "date": "2025-10-15",
-      "price": 92.7894,
-      "index": 103.0896
+      "price": 90.9226,
+      "index": 103.0897
     },
     {
       "date": "2025-10-16",
-      "price": 92.7317,
-      "index": 103.0254
+      "price": 90.866,
+      "index": 103.0255
     },
     {
       "date": "2025-10-17",
-      "price": 92.8279,
-      "index": 103.1323
+      "price": 90.9603,
+      "index": 103.1324
     },
     {
       "date": "2025-10-18",
-      "price": 92.8279,
-      "index": 103.1323
+      "price": 90.9603,
+      "index": 103.1324
     },
     {
       "date": "2025-10-19",
-      "price": 92.8279,
-      "index": 103.1323
+      "price": 90.9603,
+      "index": 103.1324
     },
     {
       "date": "2025-10-20",
-      "price": 92.9819,
-      "index": 103.3034
+      "price": 91.1112,
+      "index": 103.3035
     },
     {
       "date": "2025-10-21",
-      "price": 93.2224,
+      "price": 91.3469,
       "index": 103.5707
     },
     {
       "date": "2025-10-22",
-      "price": 93.0204,
+      "price": 91.1489,
       "index": 103.3462
     },
     {
       "date": "2025-10-23",
-      "price": 92.9819,
-      "index": 103.3034
+      "price": 91.1112,
+      "index": 103.3035
     },
     {
       "date": "2025-10-24",
-      "price": 93.0123,
-      "index": 103.3372
+      "price": 91.141,
+      "index": 103.3373
     },
     {
       "date": "2025-10-25",
-      "price": 93.0123,
-      "index": 103.3372
+      "price": 91.141,
+      "index": 103.3373
     },
     {
       "date": "2025-10-26",
-      "price": 93.0123,
-      "index": 103.3372
+      "price": 91.141,
+      "index": 103.3373
     },
     {
       "date": "2025-10-27",
-      "price": 93.0444,
+      "price": 91.1724,
       "index": 103.3729
     },
     {
       "date": "2025-10-28",
-      "price": 93.1262,
+      "price": 91.2526,
       "index": 103.4638
     },
     {
       "date": "2025-10-29",
-      "price": 93.0588,
-      "index": 103.3889
+      "price": 91.1866,
+      "index": 103.389
     },
     {
       "date": "2025-10-30",
-      "price": 92.6739,
+      "price": 90.8094,
       "index": 102.9613
     },
     {
       "date": "2025-10-31",
-      "price": 92.4622,
-      "index": 102.7261
+      "price": 90.602,
+      "index": 102.7262
     },
     {
       "date": "2025-11-01",
-      "price": 92.4622,
-      "index": 102.7261
+      "price": 90.602,
+      "index": 102.7262
     },
     {
       "date": "2025-11-02",
-      "price": 92.4622,
-      "index": 102.7261
+      "price": 90.602,
+      "index": 102.7262
     },
     {
       "date": "2025-11-03",
-      "price": 92.2891,
+      "price": 90.4323,
       "index": 102.5337
     },
     {
       "date": "2025-11-04",
-      "price": 92.5056,
-      "index": 102.7742
+      "price": 90.6445,
+      "index": 102.7743
     },
     {
       "date": "2025-11-05",
-      "price": 92.1543,
-      "index": 102.384
+      "price": 90.3003,
+      "index": 102.3841
     },
     {
       "date": "2025-11-06",
-      "price": 92.5007,
+      "price": 90.6397,
       "index": 102.7689
     },
     {
       "date": "2025-11-07",
-      "price": 92.5392,
+      "price": 90.6774,
       "index": 102.8116
     },
     {
       "date": "2025-11-08",
-      "price": 92.5392,
+      "price": 90.6774,
       "index": 102.8116
     },
     {
       "date": "2025-11-09",
-      "price": 92.5392,
+      "price": 90.6774,
       "index": 102.8116
     },
     {
       "date": "2025-11-10",
-      "price": 92.4238,
-      "index": 102.6833
+      "price": 90.5643,
+      "index": 102.6834
     },
     {
       "date": "2025-11-11",
-      "price": 92.6403,
-      "index": 102.9239
+      "price": 90.7765,
+      "index": 102.924
     },
     {
       "date": "2025-11-12",
-      "price": 92.6739,
+      "price": 90.8094,
       "index": 102.9613
     },
     {
       "date": "2025-11-13",
-      "price": 92.4549,
-      "index": 102.7179
+      "price": 90.5948,
+      "index": 102.718
     },
     {
       "date": "2025-11-14",
-      "price": 92.3176,
-      "index": 102.5654
+      "price": 90.4603,
+      "index": 102.5655
     },
     {
       "date": "2025-11-15",
-      "price": 92.3176,
-      "index": 102.5654
+      "price": 90.4603,
+      "index": 102.5655
     },
     {
       "date": "2025-11-16",
-      "price": 92.3176,
-      "index": 102.5654
+      "price": 90.4603,
+      "index": 102.5655
     },
     {
       "date": "2025-11-17",
-      "price": 92.3274,
-      "index": 102.5763
+      "price": 90.4699,
+      "index": 102.5764
     },
     {
       "date": "2025-11-18",
-      "price": 92.2685,
-      "index": 102.5109
+      "price": 90.4122,
+      "index": 102.511
     },
     {
       "date": "2025-11-19",
-      "price": 92.4647,
-      "index": 102.7288
+      "price": 90.6044,
+      "index": 102.7289
     },
     {
       "date": "2025-11-20",
-      "price": 92.5333,
+      "price": 90.6716,
       "index": 102.8051
     },
     {
       "date": "2025-11-21",
-      "price": 92.5039,
+      "price": 90.6428,
       "index": 102.7724
     },
     {
       "date": "2025-11-22",
-      "price": 92.5039,
+      "price": 90.6428,
       "index": 102.7724
     },
     {
       "date": "2025-11-23",
-      "price": 92.5039,
+      "price": 90.6428,
       "index": 102.7724
     },
     {
       "date": "2025-11-24",
-      "price": 92.6216,
-      "index": 102.9031
+      "price": 90.7582,
+      "index": 102.9033
     },
     {
       "date": "2025-11-25",
-      "price": 93.0629,
-      "index": 103.3934
+      "price": 91.1906,
+      "index": 103.3935
     },
     {
       "date": "2025-11-26",
-      "price": 93.0727,
-      "index": 103.4043
+      "price": 91.2002,
+      "index": 103.4044
     },
     {
       "date": "2025-11-27",
-      "price": 93.2296,
-      "index": 103.5786
+      "price": 91.3539,
+      "index": 103.5787
     },
     {
       "date": "2025-11-28",
-      "price": 93.0629,
-      "index": 103.3934
+      "price": 91.1906,
+      "index": 103.3935
     },
     {
       "date": "2025-11-29",
-      "price": 93.0629,
-      "index": 103.3934
+      "price": 91.1906,
+      "index": 103.3935
     },
     {
       "date": "2025-11-30",
-      "price": 93.0629,
-      "index": 103.3934
+      "price": 91.1906,
+      "index": 103.3935
     },
     {
       "date": "2025-12-01",
-      "price": 92.7,
+      "price": 90.835,
       "index": 102.9903
     },
     {
       "date": "2025-12-02",
-      "price": 92.7098,
+      "price": 90.8446,
       "index": 103.0012
     },
     {
       "date": "2025-12-03",
-      "price": 92.8079,
-      "index": 103.1101
+      "price": 90.9407,
+      "index": 103.1102
     },
     {
       "date": "2025-12-04",
-      "price": 92.6902,
+      "price": 90.8254,
       "index": 102.9794
     },
     {
       "date": "2025-12-05",
-      "price": 92.5235,
+      "price": 90.662,
       "index": 102.7942
     },
     {
       "date": "2025-12-06",
-      "price": 92.5235,
+      "price": 90.662,
       "index": 102.7942
     },
     {
       "date": "2025-12-07",
-      "price": 92.5235,
+      "price": 90.662,
       "index": 102.7942
     },
     {
       "date": "2025-12-08",
-      "price": 92.3274,
-      "index": 102.5763
+      "price": 90.4699,
+      "index": 102.5764
     },
     {
       "date": "2025-12-09",
-      "price": 92.4549,
-      "index": 102.7179
+      "price": 90.5948,
+      "index": 102.718
     },
     {
       "date": "2025-12-10",
-      "price": 92.396,
-      "index": 102.6525
+      "price": 90.5371,
+      "index": 102.6526
     },
     {
       "date": "2025-12-11",
-      "price": 92.7687,
-      "index": 103.0665
+      "price": 90.9023,
+      "index": 103.0666
     },
     {
       "date": "2025-12-12",
-      "price": 92.3372,
-      "index": 102.5872
+      "price": 90.4795,
+      "index": 102.5873
     },
     {
       "date": "2025-12-13",
-      "price": 92.3372,
-      "index": 102.5872
+      "price": 90.4795,
+      "index": 102.5873
     },
     {
       "date": "2025-12-14",
-      "price": 92.3372,
-      "index": 102.5872
+      "price": 90.4795,
+      "index": 102.5873
     },
     {
       "date": "2025-12-15",
-      "price": 92.4941,
+      "price": 90.6332,
       "index": 102.7615
     },
     {
       "date": "2025-12-16",
-      "price": 92.6118,
-      "index": 102.8922
+      "price": 90.7486,
+      "index": 102.8924
     },
     {
       "date": "2025-12-17",
-      "price": 92.6265,
-      "index": 102.9086
+      "price": 90.763,
+      "index": 102.9087
     },
     {
       "date": "2025-12-18",
-      "price": 92.8177,
-      "index": 103.121
+      "price": 90.9503,
+      "index": 103.1211
     },
     {
       "date": "2025-12-19",
-      "price": 92.8471,
+      "price": 90.9791,
       "index": 103.1537
     },
     {
       "date": "2025-12-20",
-      "price": 92.8471,
+      "price": 90.9791,
       "index": 103.1537
     },
     {
       "date": "2025-12-21",
-      "price": 92.8471,
+      "price": 90.9791,
       "index": 103.1537
     },
     {
       "date": "2025-12-22",
-      "price": 92.6118,
-      "index": 102.8922
+      "price": 90.7486,
+      "index": 102.8924
     },
     {
       "date": "2025-12-23",
-      "price": 92.6853,
-      "index": 102.9739
+      "price": 90.8206,
+      "index": 102.974
     },
     {
       "date": "2025-12-24",
-      "price": 92.7295,
-      "index": 103.023
+      "price": 90.8639,
+      "index": 103.0231
     },
     {
       "date": "2025-12-25",
-      "price": 92.7295,
-      "index": 103.023
+      "price": 90.8639,
+      "index": 103.0231
     },
     {
       "date": "2025-12-26",
-      "price": 92.7295,
-      "index": 103.023
+      "price": 90.8639,
+      "index": 103.0231
     },
     {
       "date": "2025-12-27",
-      "price": 92.7295,
-      "index": 103.023
+      "price": 90.8639,
+      "index": 103.0231
     },
     {
       "date": "2025-12-28",
-      "price": 92.7295,
-      "index": 103.023
+      "price": 90.8639,
+      "index": 103.0231
     },
     {
       "date": "2025-12-29",
-      "price": 92.906,
+      "price": 91.0368,
       "index": 103.2191
     },
     {
       "date": "2025-12-30",
-      "price": 92.9746,
-      "index": 103.2953
+      "price": 91.1041,
+      "index": 103.2954
     },
     {
       "date": "2025-12-31",
-      "price": 93.0629,
-      "index": 103.3934
+      "price": 91.1906,
+      "index": 103.3935
     },
     {
       "date": "2026-01-01",
-      "price": 93.0629,
-      "index": 103.3934
+      "price": 91.1906,
+      "index": 103.3935
     },
     {
       "date": "2026-01-02",
-      "price": 92.7393,
-      "index": 103.0339
+      "price": 90.8735,
+      "index": 103.034
     },
     {
       "date": "2026-01-03",
-      "price": 92.7393,
-      "index": 103.0339
+      "price": 90.8735,
+      "index": 103.034
     },
     {
       "date": "2026-01-04",
-      "price": 92.7393,
-      "index": 103.0339
+      "price": 90.8735,
+      "index": 103.034
     },
     {
       "date": "2026-01-05",
-      "price": 92.8177,
-      "index": 103.121
+      "price": 90.9503,
+      "index": 103.1211
     },
     {
       "date": "2026-01-06",
-      "price": 92.6804,
-      "index": 102.9685
+      "price": 90.8158,
+      "index": 102.9686
     },
     {
       "date": "2026-01-07",
-      "price": 92.9942,
-      "index": 103.3171
+      "price": 91.1233,
+      "index": 103.3172
     },
     {
       "date": "2026-01-08",
-      "price": 92.8177,
-      "index": 103.121
+      "price": 90.9503,
+      "index": 103.1211
     },
     {
       "date": "2026-01-09",
-      "price": 93.1119,
+      "price": 91.2386,
       "index": 103.4479
     },
     {
       "date": "2026-01-10",
-      "price": 93.1119,
+      "price": 91.2386,
       "index": 103.4479
     },
     {
       "date": "2026-01-11",
-      "price": 93.1119,
+      "price": 91.2386,
       "index": 103.4479
     },
     {
       "date": "2026-01-12",
-      "price": 92.8765,
+      "price": 91.0079,
       "index": 103.1864
     },
     {
       "date": "2026-01-13",
-      "price": 92.9256,
+      "price": 91.056,
       "index": 103.2409
     },
     {
       "date": "2026-01-14",
-      "price": 93.1609,
-      "index": 103.5023
+      "price": 91.2866,
+      "index": 103.5024
     },
     {
       "date": "2026-01-15",
-      "price": 93.0923,
-      "index": 103.4261
+      "price": 91.2194,
+      "index": 103.4262
     },
     {
       "date": "2026-01-16",
-      "price": 93.0825,
-      "index": 103.4152
+      "price": 91.2098,
+      "index": 103.4153
     },
     {
       "date": "2026-01-17",
-      "price": 93.0825,
-      "index": 103.4152
+      "price": 91.2098,
+      "index": 103.4153
     },
     {
       "date": "2026-01-18",
-      "price": 93.0825,
-      "index": 103.4152
+      "price": 91.2098,
+      "index": 103.4153
     },
     {
       "date": "2026-01-19",
-      "price": 92.7295,
-      "index": 103.023
+      "price": 90.8639,
+      "index": 103.0231
     },
     {
       "date": "2026-01-20",
-      "price": 92.6314,
-      "index": 102.914
+      "price": 90.7678,
+      "index": 102.9141
     },
     {
       "date": "2026-01-21",
-      "price": 92.7197,
-      "index": 103.0121
+      "price": 90.8543,
+      "index": 103.0122
     },
     {
       "date": "2026-01-22",
-      "price": 92.7932,
+      "price": 90.9263,
       "index": 103.0938
     },
     {
       "date": "2026-01-23",
-      "price": 92.9452,
-      "index": 103.2626
+      "price": 91.0752,
+      "index": 103.2627
     },
     {
       "date": "2026-01-24",
-      "price": 92.9452,
-      "index": 103.2626
+      "price": 91.0752,
+      "index": 103.2627
     },
     {
       "date": "2026-01-25",
-      "price": 92.9452,
-      "index": 103.2626
+      "price": 91.0752,
+      "index": 103.2627
     },
     {
       "date": "2026-01-26",
-      "price": 92.9452,
-      "index": 103.2626
+      "price": 91.0752,
+      "index": 103.2627
     },
     {
       "date": "2026-01-27",
-      "price": 93.1511,
-      "index": 103.4914
+      "price": 91.277,
+      "index": 103.4915
     },
     {
       "date": "2026-01-28",
-      "price": 92.8962,
-      "index": 103.2082
+      "price": 91.0272,
+      "index": 103.2083
     },
     {
       "date": "2026-01-29",
-      "price": 93.0433,
-      "index": 103.3716
+      "price": 91.1714,
+      "index": 103.3717
     },
     {
       "date": "2026-01-30",
-      "price": 92.9942,
-      "index": 103.3171
+      "price": 91.1233,
+      "index": 103.3172
     },
     {
       "date": "2026-01-31",
-      "price": 92.9942,
-      "index": 103.3171
+      "price": 91.1233,
+      "index": 103.3172
     },
     {
       "date": "2026-02-01",
-      "price": 92.9942,
-      "index": 103.3171
+      "price": 91.1233,
+      "index": 103.3172
     },
     {
       "date": "2026-02-02",
-      "price": 92.8177,
-      "index": 103.121
+      "price": 90.9503,
+      "index": 103.1211
     },
     {
       "date": "2026-02-03",
-      "price": 92.8569,
+      "price": 90.9887,
       "index": 103.1646
     },
     {
       "date": "2026-02-04",
-      "price": 92.7785,
-      "index": 103.0774
+      "price": 90.9119,
+      "index": 103.0775
     },
     {
       "date": "2026-02-05",
-      "price": 93.0531,
-      "index": 103.3825
+      "price": 91.181,
+      "index": 103.3826
     },
     {
       "date": "2026-02-06",
-      "price": 93.0923,
-      "index": 103.4261
+      "price": 91.2194,
+      "index": 103.4262
     },
     {
       "date": "2026-02-07",
-      "price": 93.0923,
-      "index": 103.4261
+      "price": 91.2194,
+      "index": 103.4262
     },
     {
       "date": "2026-02-08",
-      "price": 93.0923,
-      "index": 103.4261
+      "price": 91.2194,
+      "index": 103.4262
     },
     {
       "date": "2026-02-09",
-      "price": 93.1609,
-      "index": 103.5023
+      "price": 91.2866,
+      "index": 103.5024
     },
     {
       "date": "2026-02-10",
-      "price": 93.5042,
-      "index": 103.8837
+      "price": 91.623,
+      "index": 103.8838
     },
     {
       "date": "2026-02-11",
-      "price": 93.3571,
-      "index": 103.7202
+      "price": 91.4789,
+      "index": 103.7204
     },
     {
       "date": "2026-02-12",
-      "price": 93.612,
+      "price": 91.7286,
       "index": 104.0035
     },
     {
       "date": "2026-02-13",
-      "price": 93.9454,
+      "price": 92.0553,
       "index": 104.3739
     },
     {
       "date": "2026-02-14",
-      "price": 93.9454,
+      "price": 92.0553,
       "index": 104.3739
     },
     {
       "date": "2026-02-15",
-      "price": 93.9454,
+      "price": 92.0553,
       "index": 104.3739
     },
     {
       "date": "2026-02-16",
-      "price": 94.2396,
+      "price": 92.3436,
       "index": 104.7008
     },
     {
       "date": "2026-02-17",
-      "price": 94.0288,
+      "price": 92.137,
       "index": 104.4666
     },
     {
       "date": "2026-02-18",
-      "price": 93.9651,
-      "index": 104.3957
+      "price": 92.0746,
+      "index": 104.3958
     },
     {
       "date": "2026-02-19",
-      "price": 93.9847,
-      "index": 104.4175
+      "price": 92.0938,
+      "index": 104.4176
     },
     {
       "date": "2026-02-20",
-      "price": 93.867,
-      "index": 104.2868
+      "price": 91.9785,
+      "index": 104.2869
     },
     {
       "date": "2026-02-21",
-      "price": 93.867,
-      "index": 104.2868
+      "price": 91.9785,
+      "index": 104.2869
     },
     {
       "date": "2026-02-22",
-      "price": 93.867,
-      "index": 104.2868
+      "price": 91.9785,
+      "index": 104.2869
     },
     {
       "date": "2026-02-23",
-      "price": 94.1023,
+      "price": 92.2091,
       "index": 104.5483
     },
     {
       "date": "2026-02-24",
-      "price": 94.2691,
-      "index": 104.7335
+      "price": 92.3725,
+      "index": 104.7336
     },
     {
       "date": "2026-02-25",
-      "price": 94.1073,
-      "index": 104.5537
+      "price": 92.214,
+      "index": 104.5539
     },
     {
       "date": "2026-02-26",
-      "price": 94.2102,
-      "index": 104.6681
+      "price": 92.3148,
+      "index": 104.6682
     },
     {
       "date": "2026-02-27",
-      "price": 94.5633,
-      "index": 105.0603
+      "price": 92.6608,
+      "index": 105.0605
     },
     {
       "date": "2026-02-28",
-      "price": 94.5633,
-      "index": 105.0603
+      "price": 92.6608,
+      "index": 105.0605
     },
     {
       "date": "2026-03-01",
-      "price": 94.5633,
-      "index": 105.0603
+      "price": 92.6608,
+      "index": 105.0605
     },
     {
       "date": "2026-03-02",
-      "price": 93.9307,
+      "price": 92.0409,
       "index": 104.3576
     },
     {
       "date": "2026-03-03",
-      "price": 93.9749,
-      "index": 104.4066
+      "price": 92.0842,
+      "index": 104.4067
     },
     {
       "date": "2026-03-04",
-      "price": 94.0435,
+      "price": 92.1514,
       "index": 104.4829
     },
     {
       "date": "2026-03-05",
-      "price": 93.5728,
-      "index": 103.9599
+      "price": 91.6902,
+      "index": 103.96
     },
     {
       "date": "2026-03-06",
-      "price": 93.6807,
+      "price": 91.7959,
       "index": 104.0798
     },
     {
       "date": "2026-03-07",
-      "price": 93.6807,
+      "price": 91.7959,
       "index": 104.0798
     },
     {
       "date": "2026-03-08",
-      "price": 93.6807,
+      "price": 91.7959,
       "index": 104.0798
     },
     {
       "date": "2026-03-09",
-      "price": 93.5434,
-      "index": 103.9272
+      "price": 91.6614,
+      "index": 103.9273
     },
     {
       "date": "2026-03-10",
-      "price": 93.8866,
+      "price": 91.9977,
       "index": 104.3086
     },
     {
       "date": "2026-03-11",
-      "price": 93.1609,
-      "index": 103.5023
+      "price": 91.2866,
+      "index": 103.5024
     },
     {
       "date": "2026-03-12",
-      "price": 92.8471,
+      "price": 90.9791,
       "index": 103.1537
     },
     {
       "date": "2026-03-13",
-      "price": 92.6118,
-      "index": 102.8922
+      "price": 90.7486,
+      "index": 102.8924
     },
     {
       "date": "2026-03-14",
-      "price": 92.6118,
-      "index": 102.8922
+      "price": 90.7486,
+      "index": 102.8924
     },
     {
       "date": "2026-03-15",
-      "price": 92.6118,
-      "index": 102.8922
+      "price": 90.7486,
+      "index": 102.8924
     },
     {
       "date": "2026-03-16",
-      "price": 92.8667,
+      "price": 90.9983,
       "index": 103.1755
     },
     {
       "date": "2026-03-17",
-      "price": 93.2982,
+      "price": 91.4211,
       "index": 103.6549
     },
     {
       "date": "2026-03-18",
-      "price": 92.9844,
-      "index": 103.3062
+      "price": 91.1137,
+      "index": 103.3063
     },
     {
       "date": "2026-03-19",
-      "price": 92.7883,
-      "index": 103.0883
+      "price": 90.9215,
+      "index": 103.0884
     },
     {
       "date": "2026-03-20",
-      "price": 92.2391,
+      "price": 90.3833,
       "index": 102.4782
     },
     {
       "date": "2026-03-21",
-      "price": 92.2391,
+      "price": 90.3833,
       "index": 102.4782
     },
     {
       "date": "2026-03-22",
-      "price": 92.2391,
+      "price": 90.3833,
       "index": 102.4782
     },
     {
       "date": "2026-03-23",
-      "price": 92.4255,
-      "index": 102.6852
+      "price": 90.566,
+      "index": 102.6853
     },
     {
       "date": "2026-03-24",
-      "price": 92.1999,
+      "price": 90.3449,
       "index": 102.4346
     },
     {
       "date": "2026-03-25",
-      "price": 92.5922,
-      "index": 102.8704
+      "price": 90.7293,
+      "index": 102.8705
     },
     {
       "date": "2026-03-26",
-      "price": 92.2685,
-      "index": 102.5109
+      "price": 90.4122,
+      "index": 102.511
     },
     {
       "date": "2026-03-27",
-      "price": 92.1313,
-      "index": 102.3584
+      "price": 90.2777,
+      "index": 102.3585
     },
     {
       "date": "2026-03-28",
-      "price": 92.1313,
-      "index": 102.3584
+      "price": 90.2777,
+      "index": 102.3585
     },
     {
       "date": "2026-03-29",
-      "price": 92.1313,
-      "index": 102.3584
+      "price": 90.2777,
+      "index": 102.3585
     },
     {
       "date": "2026-03-30",
-      "price": 92.5627,
+      "price": 90.7004,
       "index": 102.8377
     },
     {
       "date": "2026-03-31",
-      "price": 92.7,
+      "price": 90.835,
       "index": 102.9903
     },
     {
       "date": "2026-04-01",
-      "price": 92.9256,
+      "price": 91.056,
       "index": 103.2409
     },
     {
       "date": "2026-04-02",
-      "price": 92.9795,
-      "index": 103.3008
+      "price": 91.1089,
+      "index": 103.3009
     },
     {
       "date": "2026-04-03",
-      "price": 92.9795,
-      "index": 103.3008
+      "price": 91.1089,
+      "index": 103.3009
     },
     {
       "date": "2026-04-04",
-      "price": 92.9795,
-      "index": 103.3008
+      "price": 91.1089,
+      "index": 103.3009
     },
     {
       "date": "2026-04-05",
-      "price": 92.9795,
-      "index": 103.3008
+      "price": 91.1089,
+      "index": 103.3009
     },
     {
       "date": "2026-04-06",
-      "price": 92.9795,
-      "index": 103.3008
+      "price": 91.1089,
+      "index": 103.3009
     },
     {
       "date": "2026-04-07",
-      "price": 92.5529,
+      "price": 90.6908,
       "index": 102.8268
     },
     {
       "date": "2026-04-08",
-      "price": 93.2198,
-      "index": 103.5677
+      "price": 91.3443,
+      "index": 103.5678
     },
     {
       "date": "2026-04-09",
-      "price": 93.1315,
+      "price": 91.2578,
       "index": 103.4697
     },
     {
       "date": "2026-04-10",
-      "price": 93.21,
-      "index": 103.5568
+      "price": 91.3347,
+      "index": 103.5569
     },
     {
       "date": "2026-04-11",
-      "price": 93.21,
-      "index": 103.5568
+      "price": 91.3347,
+      "index": 103.5569
     },
     {
       "date": "2026-04-12",
-      "price": 93.21,
-      "index": 103.5568
+      "price": 91.3347,
+      "index": 103.5569
     },
     {
       "date": "2026-04-13",
-      "price": 92.9648,
+      "price": 91.0944,
       "index": 103.2844
     },
     {
       "date": "2026-04-14",
-      "price": 93.3473,
-      "index": 103.7093
+      "price": 91.4693,
+      "index": 103.7095
     },
     {
       "date": "2026-04-15",
-      "price": 93.3276,
-      "index": 103.6876
+      "price": 91.4499,
+      "index": 103.6875
     },
     {
       "date": "2026-04-16",
-      "price": 93.3473,
-      "index": 103.7093
+      "price": 91.4693,
+      "index": 103.7095
     },
     {
       "date": "2026-04-17",
-      "price": 93.6218,
+      "price": 91.7382,
       "index": 104.0144
     },
     {
       "date": "2026-04-18",
-      "price": 93.6218,
+      "price": 91.7382,
       "index": 104.0144
     },
     {
       "date": "2026-04-19",
-      "price": 93.6218,
+      "price": 91.7382,
       "index": 104.0144
     },
     {
       "date": "2026-04-20",
-      "price": 93.5532,
-      "index": 103.9381
+      "price": 91.671,
+      "index": 103.9382
     },
     {
       "date": "2026-04-21",
-      "price": 93.308,
-      "index": 103.6658
+      "price": 91.4307,
+      "index": 103.6657
     },
     {
       "date": "2026-04-22",
-      "price": 93.2884,
+      "price": 91.4115,
       "index": 103.644
     },
     {
       "date": "2026-04-23",
-      "price": 93.3571,
-      "index": 103.7202
+      "price": 91.4789,
+      "index": 103.7204
     },
     {
       "date": "2026-04-24",
-      "price": 93.2884,
+      "price": 91.4115,
       "index": 103.644
     },
     {
       "date": "2026-04-25",
-      "price": 93.2884,
+      "price": 91.4115,
       "index": 103.644
     },
     {
       "date": "2026-04-26",
-      "price": 93.2884,
+      "price": 91.4115,
       "index": 103.644
     },
     {
       "date": "2026-04-27",
-      "price": 93.1217,
+      "price": 91.2482,
       "index": 103.4588
     },
     {
       "date": "2026-04-28",
-      "price": 92.9942,
-      "index": 103.3171
+      "price": 91.1233,
+      "index": 103.3172
     },
     {
       "date": "2026-04-29",
-      "price": 92.9109,
-      "index": 103.2245
+      "price": 91.0416,
+      "index": 103.2246
     },
     {
       "date": "2026-04-30",
-      "price": 92.9942,
-      "index": 103.3171
+      "price": 91.1233,
+      "index": 103.3172
     },
     {
       "date": "2026-05-01",
-      "price": 93.0187,
+      "price": 91.1473,
       "index": 103.3444
     },
     {
       "date": "2026-05-02",
-      "price": 93.0187,
+      "price": 91.1473,
       "index": 103.3444
     },
     {
       "date": "2026-05-03",
-      "price": 93.0187,
+      "price": 91.1473,
       "index": 103.3444
     },
     {
       "date": "2026-05-04",
-      "price": 93.0187,
+      "price": 91.1473,
       "index": 103.3444
     },
     {
       "date": "2026-05-05",
-      "price": 92.8765,
+      "price": 91.0079,
       "index": 103.1864
     },
     {
       "date": "2026-05-06",
-      "price": 93.2394,
-      "index": 103.5895
+      "price": 91.3635,
+      "index": 103.5896
     },
     {
       "date": "2026-05-07",
-      "price": 93.1904,
-      "index": 103.535
+      "price": 91.3155,
+      "index": 103.5351
     },
     {
       "date": "2026-05-08",
-      "price": 93.2002,
-      "index": 103.5459
+      "price": 91.3251,
+      "index": 103.546
     },
     {
       "date": "2026-05-09",
-      "price": 93.2002,
-      "index": 103.5459
+      "price": 91.3251,
+      "index": 103.546
     },
     {
       "date": "2026-05-10",
-      "price": 93.2002,
-      "index": 103.5459
+      "price": 91.3251,
+      "index": 103.546
     },
     {
       "date": "2026-05-11",
-      "price": 93.1805,
+      "price": 91.3058,
       "index": 103.5241
     },
     {
       "date": "2026-05-12",
-      "price": 92.7981,
-      "index": 103.0992
+      "price": 90.9311,
+      "index": 103.0993
     },
     {
       "date": "2026-05-13",
-      "price": 92.5922,
-      "index": 102.8704
+      "price": 90.7293,
+      "index": 102.8705
     },
     {
       "date": "2026-05-14",
-      "price": 92.9452,
-      "index": 103.2626
+      "price": 91.0752,
+      "index": 103.2627
     },
     {
       "date": "2026-05-15",
-      "price": 92.2882,
-      "index": 102.5327
+      "price": 90.4315,
+      "index": 102.5328
     },
     {
       "date": "2026-05-16",
-      "price": 92.2882,
-      "index": 102.5327
+      "price": 90.4315,
+      "index": 102.5328
     },
     {
       "date": "2026-05-17",
-      "price": 92.2882,
-      "index": 102.5327
+      "price": 90.4315,
+      "index": 102.5328
     },
     {
       "date": "2026-05-18",
-      "price": 92.1018,
+      "price": 90.2488,
       "index": 102.3257
     },
     {
       "date": "2026-05-19",
-      "price": 91.7096,
-      "index": 101.8899
+      "price": 89.8645,
+      "index": 101.89
     },
     {
       "date": "2026-05-20",
-      "price": 92.1901,
-      "index": 102.4237
+      "price": 90.3353,
+      "index": 102.4238
     },
     {
       "date": "2026-05-21",
-      "price": 92.115,
+      "price": 90.2617,
       "index": 102.3403
     },
     {
       "date": "2026-05-22",
-      "price": 92.28,
-      "index": 102.5236
+      "price": 90.4234,
+      "index": 102.5237
     },
     {
       "date": "2026-05-23",
-      "price": 92.28,
-      "index": 102.5236
+      "price": 90.4234,
+      "index": 102.5237
     },
     {
       "date": "2026-05-24",
-      "price": 92.28,
-      "index": 102.5236
+      "price": 90.4234,
+      "index": 102.5237
     },
     {
       "date": "2026-05-25",
-      "price": 92.28,
-      "index": 102.5236
+      "price": 90.4234,
+      "index": 102.5237
     },
     {
       "date": "2026-05-26",
-      "price": 92.67,
-      "index": 102.9569
+      "price": 90.8056,
+      "index": 102.957
     },
     {
       "date": "2026-05-27",
-      "price": 92.83,
-      "index": 103.1347
+      "price": 90.9624,
+      "index": 103.1348
     },
     {
       "date": "2026-05-28",
-      "price": 92.99,
+      "price": 91.1191,
       "index": 103.3124
     },
     {
       "date": "2026-05-29",
-      "price": 93.31,
+      "price": 91.4327,
       "index": 103.668
     },
     {
       "date": "2026-05-30",
-      "price": 93.31,
+      "price": 91.4327,
       "index": 103.668
     },
     {
       "date": "2026-05-31",
-      "price": 93.31,
+      "price": 91.4327,
       "index": 103.668
     },
     {
       "date": "2026-06-01",
-      "price": 93.02,
+      "price": 91.1485,
       "index": 103.3458
     },
     {
       "date": "2026-06-02",
-      "price": 93.17,
-      "index": 103.5124
+      "price": 91.2955,
+      "index": 103.5125
     },
     {
       "date": "2026-06-03",
-      "price": 92.9,
-      "index": 103.2124
+      "price": 91.031,
+      "index": 103.2126
     },
     {
       "date": "2026-06-04",
-      "price": 93.1,
-      "index": 103.4346
+      "price": 91.2269,
+      "index": 103.4347
     },
     {
       "date": "2026-06-05",
-      "price": 92.69,
-      "index": 102.9791
+      "price": 90.8252,
+      "index": 102.9792
     },
     {
       "date": "2026-06-06",
-      "price": 92.69,
-      "index": 102.9791
+      "price": 90.8252,
+      "index": 102.9792
     },
     {
       "date": "2026-06-07",
-      "price": 92.69,
-      "index": 102.9791
+      "price": 90.8252,
+      "index": 102.9792
     },
     {
       "date": "2026-06-08",
-      "price": 92.6,
-      "index": 102.8791
+      "price": 90.737,
+      "index": 102.8792
     },
     {
       "date": "2026-06-09",
-      "price": 92.645,
-      "index": 102.9291
+      "price": 90.7811,
+      "index": 102.9292
     },
     {
       "date": "2026-06-10",
-      "price": 92.89,
-      "index": 103.2013
+      "price": 91.0212,
+      "index": 103.2014
     },
     {
       "date": "2026-06-11",
-      "price": 92.92,
-      "index": 103.2347
+      "price": 91.0506,
+      "index": 103.2348
     },
     {
       "date": "2026-06-12",
-      "price": 93.14,
+      "price": 91.2661,
       "index": 103.4791
     },
     {
       "date": "2026-06-13",
-      "price": 93.14,
+      "price": 91.2661,
       "index": 103.4791
     },
     {
       "date": "2026-06-14",
-      "price": 93.14,
+      "price": 91.2661,
       "index": 103.4791
     },
     {
       "date": "2026-06-15",
-      "price": 93.31,
-      "index": 103.668
+      "price": 91.2661,
+      "index": 103.4791
     },
     {
       "date": "2026-06-16",
-      "price": 93.31,
+      "price": 91.4327,
       "index": 103.668
     },
     {
       "date": "2026-06-17",
-      "price": 93.41,
+      "price": 91.5307,
       "index": 103.7791
     },
     {
       "date": "2026-06-18",
-      "price": 93.45,
-      "index": 103.8235
+      "price": 91.5699,
+      "index": 103.8236
     },
     {
       "date": "2026-06-19",
-      "price": 93.34,
+      "price": 91.4621,
       "index": 103.7013
     },
     {
       "date": "2026-06-20",
-      "price": 93.12,
+      "price": 91.2465,
       "index": 103.4569
     },
     {
       "date": "2026-06-21",
-      "price": 93.0883,
+      "price": 91.2155,
       "index": 103.4217,
       "interpolated": true
     },
     {
       "date": "2026-06-22",
-      "price": 93.0567,
-      "index": 103.3866,
+      "price": 91.1844,
+      "index": 103.3865,
       "interpolated": true
     },
     {
       "date": "2026-06-23",
-      "price": 93.025,
-      "index": 103.3514
+      "price": 91.1534,
+      "index": 103.3513
     },
     {
       "date": "2026-06-24",
-      "price": 93.14,
+      "price": 91.2661,
       "index": 103.4791
     },
     {
       "date": "2026-06-25",
-      "price": 93.7,
-      "index": 104.1013
+      "price": 91.8149,
+      "index": 104.1014
     },
     {
       "date": "2026-06-26",
-      "price": 93.83,
+      "price": 91.9422,
       "index": 104.2457
     },
     {
       "date": "2026-06-27",
-      "price": 93.75,
-      "index": 104.1568
+      "price": 91.8639,
+      "index": 104.1569
     },
     {
       "date": "2026-06-28",
-      "price": 93.7167,
-      "index": 104.1198,
+      "price": 91.8312,
+      "index": 104.1199,
       "interpolated": true
     },
     {
       "date": "2026-06-29",
-      "price": 93.6833,
-      "index": 104.0827,
+      "price": 91.7986,
+      "index": 104.0828,
       "interpolated": true
     },
     {
       "date": "2026-06-30",
-      "price": 93.65,
-      "index": 104.0457
+      "price": 91.7659,
+      "index": 104.0458
     },
     {
       "date": "2026-07-01",
-      "price": 93.51,
+      "price": 91.6287,
       "index": 103.8902
     },
     {
       "date": "2026-07-02",
-      "price": 93.26,
-      "index": 103.6124
+      "price": 91.3837,
+      "index": 103.6125
     },
     {
       "date": "2026-07-03",
-      "price": 93.35,
-      "index": 103.7124
+      "price": 91.4719,
+      "index": 103.7125
     },
     {
       "date": "2026-07-04",
-      "price": 93.4,
+      "price": 91.5209,
       "index": 103.768
     },
     {
       "date": "2026-07-05",
-      "price": 93.3467,
+      "price": 91.4686,
       "index": 103.7087,
       "interpolated": true
     },
     {
       "date": "2026-07-06",
-      "price": 93.2933,
+      "price": 91.4164,
       "index": 103.6495,
       "interpolated": true
     },
     {
       "date": "2026-07-07",
-      "price": 93.24,
+      "price": 91.3641,
       "index": 103.5902
     },
     {
       "date": "2026-07-08",
-      "price": 93.06,
+      "price": 91.1877,
       "index": 103.3902
     },
     {
       "date": "2026-07-09",
-      "price": 92.63,
-      "index": 102.9125
+      "price": 90.7664,
+      "index": 102.9126
     },
     {
       "date": "2026-07-10",
-      "price": 92.89,
+      "price": 91.0212,
       "index": 103.2014
     },
     {
       "date": "2026-07-11",
-      "price": 92.945,
-      "index": 103.2625
+      "price": 91.075,
+      "index": 103.2624
     },
     {
       "date": "2026-07-12",
-      "price": 92.8133,
+      "price": 90.946,
       "index": 103.1162,
       "interpolated": true
     },
     {
       "date": "2026-07-13",
-      "price": 92.6817,
+      "price": 90.817,
       "index": 102.9699,
       "interpolated": true
     },
     {
       "date": "2026-07-14",
-      "price": 92.55,
-      "index": 102.8236
+      "price": 90.688,
+      "index": 102.8237
     },
     {
       "date": "2026-07-15",
-      "price": 92.86,
-      "index": 103.168
+      "price": 90.9918,
+      "index": 103.1681
     },
     {
       "date": "2026-07-16",
-      "price": 92.85,
-      "index": 103.1569
+      "price": 90.982,
+      "index": 103.157
     },
     {
       "date": "2026-07-17",
-      "price": 92.69,
+      "price": 90.8252,
       "index": 102.9792
     },
     {
       "date": "2026-07-18",
-      "price": 92.985,
+      "price": 91.1142,
       "index": 103.3069
     },
     {
       "date": "2026-07-19",
-      "price": 92.87,
-      "index": 103.1791,
+      "price": 91.0015,
+      "index": 103.1792,
       "interpolated": true
     },
     {
       "date": "2026-07-20",
-      "price": 92.755,
+      "price": 90.8889,
       "index": 103.0514,
       "interpolated": true
     },
     {
       "date": "2026-07-21",
-      "price": 92.64,
-      "index": 102.9236
+      "price": 90.7762,
+      "index": 102.9237
     },
     {
       "date": "2026-07-22",
-      "price": 92.49,
+      "price": 90.6292,
       "index": 102.757
     },
     {
       "date": "2026-07-23",
-      "price": 92.42,
+      "price": 90.5606,
       "index": 102.6792
     },
     {
       "date": "2026-07-24",
-      "price": 91.96,
-      "index": 102.1681
+      "price": 90.1099,
+      "index": 102.1682
     },
     {
       "date": "2026-07-25",
-      "price": 92.47,
-      "index": 102.7347
+      "price": 90.6096,
+      "index": 102.7348
     },
     {
       "date": "2026-07-26",
-      "price": 92.4567,
-      "index": 102.7199,
+      "price": 90.5965,
+      "index": 102.72,
       "interpolated": true
     },
     {
       "date": "2026-07-27",
-      "price": 92.4433,
+      "price": 90.5835,
       "index": 102.7051,
       "interpolated": true
     },
     {
       "date": "2026-07-28",
-      "price": 92.43,
+      "price": 90.5704,
       "index": 102.6903
     },
     {
       "date": "2026-07-29",
-      "price": 92.63,
-      "index": 102.9125
+      "price": 90.7664,
+      "index": 102.9126
     },
     {
       "date": "2026-07-30",
-      "price": 92.34,
+      "price": 90.4822,
       "index": 102.5903
     },
     {
       "date": "2026-07-31",
-      "price": 92.32,
+      "price": 90.4626,
       "index": 102.5681
     },
     {
       "date": "2026-08-01",
-      "price": 92.09,
-      "index": 102.3126
+      "price": 90.2372,
+      "index": 102.3125
     },
     {
       "date": "2026-08-02",
-      "price": 92.1267,
+      "price": 90.2731,
       "index": 102.3533,
       "interpolated": true
     },
     {
       "date": "2026-08-03",
-      "price": 92.1633,
-      "index": 102.3941,
+      "price": 90.3091,
+      "index": 102.394,
       "interpolated": true
     },
     {
       "date": "2026-08-04",
-      "price": 92.2,
+      "price": 90.345,
       "index": 102.4348
     },
     {
       "date": "2026-08-05",
-      "price": 92.68,
+      "price": 90.8154,
       "index": 102.9681
     },
     {
       "date": "2026-08-06",
-      "price": 92.65,
-      "index": 102.9347
+      "price": 90.786,
+      "index": 102.9348
     },
     {
       "date": "2026-08-07",
-      "price": 92.44,
+      "price": 90.5802,
       "index": 102.7014
     },
     {
       "date": "2026-08-08",
-      "price": 92.77,
-      "index": 103.068
+      "price": 90.9036,
+      "index": 103.0681
     },
     {
       "date": "2026-08-09",
-      "price": 92.7,
-      "index": 102.9902,
+      "price": 90.835,
+      "index": 102.9903,
       "interpolated": true
     },
     {
       "date": "2026-08-10",
-      "price": 92.63,
-      "index": 102.9125,
+      "price": 90.7664,
+      "index": 102.9126,
       "interpolated": true
     },
     {
       "date": "2026-08-11",
-      "price": 92.56,
-      "index": 102.8347
+      "price": 90.6978,
+      "index": 102.8348
     },
     {
       "date": "2026-08-12",
-      "price": 92.31,
+      "price": 90.4528,
       "index": 102.557
     },
     {
       "date": "2026-08-13",
-      "price": 92.45,
+      "price": 90.59,
       "index": 102.7125
     },
     {
       "date": "2026-08-14",
-      "price": 92.74,
-      "index": 103.0347
+      "price": 90.8742,
+      "index": 103.0348
     },
     {
       "date": "2026-08-15",
-      "price": 92.68,
+      "price": 90.8154,
       "index": 102.9681
     },
     {
       "date": "2026-08-16",
-      "price": 92.6,
+      "price": 90.737,
       "index": 102.8792,
       "interpolated": true
     },
     {
       "date": "2026-08-17",
-      "price": 92.52,
+      "price": 90.6586,
       "index": 102.7903,
       "interpolated": true
     },
     {
       "date": "2026-08-18",
-      "price": 92.44,
+      "price": 90.5802,
       "index": 102.7014
     },
     {
       "date": "2026-08-19",
       "index": 102.8014,
-      "price": 92.53
+      "price": 90.6684
     },
     {
       "date": "2026-08-20",
       "index": 102.9681,
-      "price": 92.68
+      "price": 90.8154
     },
     {
       "date": "2026-08-21",
-      "index": 102.9069,
-      "price": 92.625
+      "index": 102.907,
+      "price": 90.7615
     },
     {
       "date": "2026-08-22",
       "index": 102.6792,
-      "price": 92.42
+      "price": 90.5606
     },
     {
       "date": "2026-08-23",
       "index": 102.7125,
       "interpolated": true,
-      "price": 92.45
+      "price": 90.59
     },
     {
       "date": "2026-08-24",
       "index": 102.7459,
-      "price": 92.48,
+      "price": 90.6194,
       "interpolated": true
     },
     {
       "date": "2026-08-25",
       "index": 102.7792,
-      "price": 92.51
+      "price": 90.6488
     },
     {
       "date": "2026-08-26",
-      "index": 103.1791,
-      "price": 92.87
+      "index": 103.1792,
+      "price": 91.0016
     },
     {
       "date": "2026-08-27",
-      "index": 103.1125,
-      "price": 92.81
+      "index": 103.1126,
+      "price": 90.9428
     },
     {
       "date": "2026-08-28",
-      "index": 103.3014,
-      "price": 92.98
+      "index": 103.3013,
+      "price": 91.1093
     },
     {
       "date": "2026-08-29",
       "index": 103.0014,
-      "price": 92.71
+      "price": 90.8448
     },
     {
       "date": "2026-08-30",
       "index": 102.932,
       "interpolated": true,
-      "price": 92.6475
+      "price": 90.7836
     },
     {
       "date": "2026-08-31",
-      "price": 92.585,
+      "price": 90.7223,
       "index": 102.8625,
       "interpolated": true
     },
     {
       "date": "2026-09-01",
       "index": 102.7931,
-      "price": 92.5225,
+      "price": 90.6611,
       "interpolated": true
     },
     {
       "date": "2026-09-02",
-      "index": 102.7236,
-      "price": 92.46
+      "index": 102.7237,
+      "price": 90.5998
     },
     {
       "date": "2026-09-03",
-      "index": 102.4237,
-      "price": 92.19
+      "index": 102.4236,
+      "price": 90.3352
     },
     {
       "date": "2026-09-04",
-      "index": 102.7236,
-      "price": 92.46
+      "index": 102.7237,
+      "price": 90.5998
     },
     {
       "date": "2026-09-05",
-      "index": 102.6236,
-      "price": 92.37
+      "index": 102.6237,
+      "price": 90.5116
     },
     {
       "date": "2026-09-06",
-      "index": 102.6125,
+      "index": 102.6126,
       "interpolated": true,
-      "price": 92.36
+      "price": 90.5018
     },
     {
       "date": "2026-09-07",
       "index": 102.6014,
-      "price": 92.35,
+      "price": 90.492,
       "interpolated": true
     },
     {
       "date": "2026-09-08",
       "index": 102.5903,
-      "price": 92.34
+      "price": 90.4822
     },
     {
       "date": "2026-09-09",
       "index": 102.5348,
-      "price": 92.29
+      "price": 90.4332
     },
     {
       "date": "2026-09-10",
-      "index": 102.2237,
-      "price": 92.01
+      "index": 102.2238,
+      "price": 90.1589
     },
     {
       "date": "2026-09-11",
       "index": 101.7682,
-      "price": 91.6
+      "price": 89.7571
     },
     {
       "date": "2026-09-12",
       "index": 101.8293,
-      "price": 91.655
+      "price": 89.811
     },
     {
       "date": "2026-09-13",
       "index": 101.7608,
       "interpolated": true,
-      "price": 91.5933
+      "price": 89.7506
     },
     {
       "date": "2026-09-14",
       "index": 101.6922,
-      "price": 91.5317,
+      "price": 89.6901,
       "interpolated": true
     },
     {
       "date": "2026-09-15",
       "index": 101.6237,
-      "price": 91.47
+      "price": 89.6297
     },
     {
       "date": "2026-09-16",
       "index": 101.4571,
-      "price": 91.32
+      "price": 89.4827
     },
     {
       "date": "2026-09-17",
-      "index": 101.6348,
-      "price": 91.48
+      "index": 101.6349,
+      "price": 89.6395
     },
     {
       "date": "2026-09-18",
       "index": 101.8237,
-      "price": 91.65
+      "price": 89.8061
     },
     {
       "date": "2026-09-19",
       "index": 101.446,
-      "price": 91.31
+      "price": 89.4729
     },
     {
       "date": "2026-09-20",
       "index": 101.5386,
       "interpolated": true,
-      "price": 91.3933
+      "price": 89.5546
     },
     {
       "date": "2026-09-21",
       "index": 101.6311,
-      "price": 91.4767,
+      "price": 89.6362,
       "interpolated": true
     },
     {
       "date": "2026-09-22",
       "index": 101.7237,
-      "price": 91.56
+      "price": 89.7179
     },
     {
       "date": "2026-09-23",
       "index": 101.6682,
-      "price": 91.51
+      "price": 89.6689
     },
     {
       "date": "2026-09-24",
       "index": 101.1405,
-      "price": 91.035
+      "price": 89.2035
     },
     {
       "date": "2026-09-25",
       "index": 100.5905,
-      "price": 90.54
+      "price": 88.7184
     },
     {
       "date": "2026-09-26",
       "index": 100.5683,
-      "price": 90.52
+      "price": 88.6988
     },
     {
       "date": "2026-09-27",
       "index": 100.3868,
       "interpolated": true,
-      "price": 90.3567
+      "price": 88.5388
     },
     {
       "date": "2026-09-28",
       "index": 100.2054,
-      "price": 90.1933,
+      "price": 88.3787,
       "interpolated": true
     },
     {
       "date": "2026-09-29",
       "index": 100.0239,
-      "price": 90.03
+      "price": 88.2187
     },
     {
       "date": "2026-09-30",
-      "price": 90.0,
+      "price": 88.1893,
       "index": 99.9906
     },
     {
       "date": "2026-10-01",
       "index": 100.135,
-      "price": 90.13
+      "price": 88.3167
     },
     {
       "date": "2026-10-02",
       "index": 99.9906,
-      "price": 90.0
+      "price": 88.1893
     },
     {
       "date": "2026-10-03",
       "index": 100.0461,
-      "price": 90.05
+      "price": 88.2383
     },
     {
       "date": "2026-10-04",
       "index": 99.9757,
       "interpolated": true,
-      "price": 89.9867
+      "price": 88.1762
     },
     {
       "date": "2026-10-05",
       "index": 99.9054,
-      "price": 89.9233,
+      "price": 88.1142,
       "interpolated": true
     },
     {
       "date": "2026-10-06",
       "index": 99.835,
-      "price": 89.86
+      "price": 88.0521
     },
     {
       "date": "2026-10-07",
       "index": 100.1239,
-      "price": 90.12
+      "price": 88.3069
     },
     {
       "date": "2026-10-08",
       "index": 100.035,
-      "price": 90.04
+      "price": 88.2285
     },
     {
       "date": "2026-10-09",
-      "index": 100.0683,
-      "price": 90.07
+      "index": 100.0684,
+      "price": 88.2579
     },
     {
       "date": "2026-10-10",
       "index": 100.2239,
-      "price": 90.21
+      "price": 88.3951
     },
     {
       "date": "2026-10-11",
       "index": 100.285,
       "interpolated": true,
-      "price": 90.265
+      "price": 88.449
     },
     {
       "date": "2026-10-12",
-      "index": 100.3461,
+      "index": 100.3462,
       "interpolated": true,
-      "price": 90.32
+      "price": 88.5029
     },
     {
       "date": "2026-10-13",
-      "index": 100.4072,
-      "price": 90.375
+      "index": 100.4073,
+      "price": 88.5568
     },
     {
       "date": "2026-10-14",
-      "price": 90.58,
+      "price": 88.7576,
       "index": 100.6349
     },
     {
       "date": "2026-10-15",
-      "price": 90.2,
+      "price": 88.3853,
       "index": 100.2128
     },
     {
       "date": "2026-10-16",
-      "price": 91.11,
+      "price": 89.277,
       "index": 101.2238
     },
     {
       "date": "2026-10-17",
-      "price": 91.16,
-      "index": 101.2793
+      "price": 89.326,
+      "index": 101.2794
     },
     {
       "date": "2026-10-18",
-      "index": 101.2793,
+      "index": 101.2794,
       "interpolated": true,
-      "price": 91.16
+      "price": 89.326
     },
     {
       "date": "2026-10-19",
-      "price": 91.16,
-      "index": 101.2793
+      "price": 89.326,
+      "index": 101.2794
     },
     {
       "date": "2026-10-20",
-      "price": 90.87,
-      "index": 100.9571
+      "price": 89.0418,
+      "index": 100.9572
     },
     {
       "date": "2026-10-21",
       "price": 89.228,
-      "index": 99.1328
+      "index": 101.1683
     },
     {
       "date": "2026-10-22",
       "price": 89.3945,
-      "index": 99.3179
+      "index": 101.3571
     },
     {
       "date": "2026-10-23",
       "price": 89.6591,
-      "index": 99.6118
+      "index": 101.6571
     },
     {
       "date": "2026-10-24",
       "price": 89.8845,
-      "index": 99.8622
+      "index": 101.9126
     },
     {
       "date": "2026-10-25",
-      "index": 100.8874,
+      "index": 101.9126,
       "interpolated": true,
-      "price": 90.8073
+      "price": 89.8845
     },
     {
       "date": "2026-10-26",
-      "price": 91.73,
+      "price": 89.8845,
       "index": 101.9126
     },
     {
       "date": "2026-10-27",
       "price": 90.1295,
-      "index": 100.1344
+      "index": 102.1904
     },
     {
       "date": "2026-10-28",
       "price": 90.0217,
-      "index": 100.0146
+      "index": 102.0682
     },
     {
       "date": "2026-10-29",
       "price": 89.6885,
-      "index": 99.6445
+      "index": 101.6904
     },
     {
       "date": "2026-10-30",
       "price": 90.0168,
-      "index": 100.0092
+      "index": 102.0626
     },
     {
       "date": "2026-10-31",
       "price": 90.1981,
-      "index": 100.2106
+      "index": 102.2682
     },
     {
       "date": "2026-11-01",
-      "index": 101.2394,
+      "index": 102.2682,
       "interpolated": true,
-      "price": 91.124
+      "price": 90.1981
     },
     {
       "date": "2026-11-02",
-      "price": 92.05,
-      "index": 102.2681
+      "price": 90.1981,
+      "index": 102.2682
     },
     {
       "date": "2026-11-03",
       "price": 90.443,
-      "index": 100.4828
+      "index": 102.5459
     },
     {
       "date": "2026-11-04",
       "price": 90.247,
-      "index": 100.265
+      "index": 102.3236
     },
     {
       "date": "2026-11-05",
       "price": 90.4626,
-      "index": 100.5045
+      "index": 102.5681
     },
     {
       "date": "2026-11-06",
       "price": 90.6978,
-      "index": 100.7658
+      "index": 102.8348
     },
     {
       "date": "2026-11-07",
       "price": 90.6194,
-      "index": 100.6787
+      "index": 102.7459
     },
     {
       "date": "2026-11-08",
-      "index": 101.7123,
+      "index": 102.7459,
       "interpolated": true,
-      "price": 91.5497
+      "price": 90.6194
     },
     {
       "date": "2026-11-09",
-      "price": 92.48,
+      "price": 90.6194,
       "index": 102.7459
     },
     {
       "date": "2026-11-10",
       "price": 90.7664,
-      "index": 100.842
+      "index": 102.9126
     },
     {
       "date": "2026-11-11",
       "price": 90.0413,
-      "index": 100.0364
+      "index": 102.0904
     },
     {
       "date": "2026-11-12",
       "price": 89.9874,
-      "index": 99.9765
+      "index": 102.0293
     },
     {
       "date": "2026-11-13",
       "price": 89.5513,
-      "index": 99.4921
+      "index": 101.5348
     },
     {
       "date": "2026-11-14",
       "price": 89.6003,
-      "index": 99.5465
+      "index": 101.5904
     },
     {
       "date": "2026-11-15",
-      "index": 100.5684,
+      "index": 101.5904,
       "interpolated": true,
-      "price": 90.5202
+      "price": 89.6003
     },
     {
       "date": "2026-11-16",
-      "price": 91.44,
+      "price": 89.6003,
       "index": 101.5904
     },
     {
       "date": "2026-11-17",
       "price": 89.2966,
-      "index": 99.209
+      "index": 101.2461
     },
     {
       "date": "2026-11-18",
       "price": 89.4239,
-      "index": 99.3506
+      "index": 101.3904
     },
     {
       "date": "2026-11-19",
       "price": 89.7277,
-      "index": 99.688
+      "index": 101.7349
     },
     {
       "date": "2026-11-20",
       "price": 89.63,
-      "index": 99.5795
+      "index": 101.6241
     },
     {
       "date": "2026-11-21",
       "price": 90.15,
-      "index": 100.1572
+      "index": 102.2137
     },
     {
       "date": "2026-11-22",
-      "index": 100.1572,
+      "index": 102.2137,
       "interpolated": true,
       "price": 90.15
     },
     {
       "date": "2026-11-23",
       "price": 90.15,
-      "index": 100.1572
+      "index": 102.2137
     },
     {
       "date": "2026-11-24",
       "price": 90.385,
-      "index": 100.4183
+      "index": 102.4801
     },
     {
       "date": "2026-11-25",
       "price": 90.64,
-      "index": 100.7016
+      "index": 102.7692
     },
     {
       "date": "2026-11-26",
       "price": 90.88,
-      "index": 100.9682
+      "index": 103.0413
     },
     {
       "date": "2026-11-27",
       "price": 90.79,
-      "index": 100.8683
+      "index": 102.9393
     },
     {
       "date": "2026-11-28",
       "price": 90.4,
-      "index": 100.435
+      "index": 102.4971
     },
     {
       "date": "2026-11-29",
-      "index": 100.435,
+      "index": 102.4971,
       "interpolated": true,
       "price": 90.4
     },
     {
       "date": "2026-11-30",
       "price": 90.4,
-      "index": 100.435
+      "index": 102.4971
     },
     {
       "date": "2026-12-01",
       "price": 90.28,
-      "index": 100.3016
+      "index": 102.3611
     },
     {
       "date": "2026-12-02",
       "price": 89.875,
-      "index": 99.8517
+      "index": 101.9019
     },
     {
       "date": "2026-12-03",
       "price": 89.68,
-      "index": 99.635
+      "index": 101.6808
     },
     {
       "date": "2026-12-04",
       "price": 89.775,
-      "index": 99.7406
+      "index": 101.7885
     },
     {
       "date": "2026-12-05",
       "price": 90.31,
-      "index": 100.335
+      "index": 102.3951
     },
     {
       "date": "2026-12-06",
-      "index": 100.335,
+      "index": 102.3951,
       "interpolated": true,
       "price": 90.31
     },
     {
       "date": "2026-12-07",
       "price": 90.31,
-      "index": 100.335
+      "index": 102.3951
     },
     {
       "date": "2026-12-08",
       "price": 90.11,
-      "index": 100.1128
+      "index": 102.1683
     },
     {
       "date": "2026-12-09",
       "price": 90.2,
-      "index": 100.2128
+      "index": 102.2704
     },
     {
       "date": "2026-12-10",
       "price": 90.325,
-      "index": 100.3516
+      "index": 102.4121
     },
     {
       "date": "2026-12-11",
       "price": 90.47,
-      "index": 100.5127
+      "index": 102.5765
     },
     {
       "date": "2026-12-12",
       "price": 90.85,
-      "index": 100.9349
+      "index": 103.0073
     },
     {
       "date": "2026-12-13",
-      "index": 100.9349,
+      "index": 103.0073,
       "interpolated": true,
       "price": 90.85
     },
     {
       "date": "2026-12-14",
       "price": 90.85,
-      "index": 100.9349
+      "index": 103.0073
     },
     {
       "date": "2026-12-15",
       "price": 90.76,
-      "index": 100.8349
+      "index": 102.9053
     },
     {
       "date": "2026-12-16",
       "price": 91.0,
-      "index": 101.1016
+      "index": 103.1774
+    },
+    {
+      "date": "2026-12-17",
+      "price": 90.88,
+      "index": 103.0413
     }
   ],
   "_agg_index_series_note": "2026-10-14: un punto real por dia de mercado (yfinance IUAG.L, cierre X etiquetado X+1), ver scripts/bench_series.py. Re-derivado desde 2026-06-15.",
