@@ -1018,35 +1018,76 @@ def ir_a_cuenta_por_buscador(page, account_id: str) -> bool:
         print("    La cuenta del fondo ya estaba activa: no hace falta buscar.")
         return True
     try:
-        abrio = False
-        for sel in ['global-searchwrapper-element input[placeholder="Search"]',
-                    '.fw-Search_Input input', '.fw-Search input']:
-            try:
-                el = page.locator(sel).first
-                if el.count() > 0:
-                    el.click(force=True, timeout=3000)
-                    abrio = True
-                    break
-            except Exception:
-                continue
-        if not abrio:
-            print("    [buscador] no encontre el campo Search de arriba.")
+        # --- 2026-12-17: el campo para escribir no aparecia (5 corridas seguidas) ------------
+        # No se sabe como es el panel que abre el Search (no hay captura de esa pantalla, y por
+        # la regla 1 no se guarda ninguna). Entonces: se prueban dos formas de abrirlo, se busca
+        # el campo por lo que ES (un input de texto visible y editable, idealmente el que tiene
+        # el foco) y no por un selector fijo, y se deja en el log un diagnostico SOLO de
+        # estructura (tags, clases, placeholders): nunca texto de la pagina.
+        JS_CAMPO = """() => {
+            const vis = e => e.offsetParent !== null && !e.disabled && !e.readOnly
+                             && (!e.type || ['text', 'search', ''].includes(e.type));
+            document.querySelectorAll('[data-robot-buscador]').forEach(e => e.removeAttribute('data-robot-buscador'));
+            const padres = e => { const o = []; let x = e.parentElement;
+                while (x && o.length < 4) { if (x.tagName.includes('-')) o.push(x.tagName.toLowerCase()); x = x.parentElement; }
+                return o.join('<'); };
+            const ins = Array.from(document.querySelectorAll('input')).filter(vis);
+            const diag = ins.slice(0, 8).map(e => ({ph: e.placeholder || '', foco: e === document.activeElement,
+                overlay: !!e.closest('.cdk-overlay-container'), en: padres(e)}));
+            const act = document.activeElement;
+            let el = (act && act.tagName === 'INPUT' && vis(act)) ? act : null;
+            el = el || ins.find(e => e.closest('.cdk-overlay-container') && /search|buscar/i.test(e.placeholder || ''));
+            el = el || ins.find(e => e.closest('context-search, global-search, global-searchwrapper-element'));
+            el = el || ins.find(e => /search|buscar/i.test(e.placeholder || ''));
+            if (el) el.setAttribute('data-robot-buscador', '1');
+            return {ok: !!el, n: ins.length, diag: diag};
+        }"""
+
+        def _abrir(selectores, nombre):
+            for sel in selectores:
+                try:
+                    el = page.locator(sel).first
+                    if el.count() > 0:
+                        el.click(force=True, timeout=3000)
+                        return True
+                except Exception:
+                    continue
+            print(f"    [buscador] no encontre como abrir: {nombre}")
             return False
-        time.sleep(1.5)
+
+        def _esperar_campo(nombre):
+            info = {}
+            for _ in range(8):                      # hasta ~8 s: el panel de Angular tarda
+                time.sleep(1)
+                try:
+                    info = page.evaluate(JS_CAMPO)
+                except Exception:
+                    info = {}
+                if info.get("ok"):
+                    print(f"    [buscador] campo encontrado via '{nombre}' ({info.get('n')} inputs editables)")
+                    return page.locator('[data-robot-buscador="1"]').first
+            print(f"    [buscador] via '{nombre}' no aparecio un campo editable. Inputs visibles (solo estructura): {info.get('diag')}")
+            return None
 
         campo = None
-        for sel in ['context-search input[placeholder="Search"]',
-                    'input[placeholder="Search"]:not([readonly])']:
+        if _abrir(['global-searchwrapper-element input[placeholder="Search"]', '.fw-Search_Input input',
+                   '.fw-Search input', 'global-searchwrapper-element'], "Search de arriba"):
+            campo = _esperar_campo("Search de arriba")
+        if campo is None:
             try:
-                el = page.locator(sel).first
-                if el.count() > 0 and el.is_visible(timeout=2000):
-                    campo = el
-                    break
+                page.keyboard.press("Escape")
             except Exception:
-                continue
+                pass
+            # Segunda puerta: el titulo de contexto (nombre + cuenta) abre el selector de
+            # cuentas, que trae su propio buscador (<context-search>).
+            if _abrir(['.fw-PageTitle_Context a', 'mat-label.fw-PageTitle_Context'], "titulo de contexto"):
+                campo = _esperar_campo("titulo de contexto")
         if campo is None:
             print("    [buscador] el campo para escribir no aparecio.")
-            page.keyboard.press("Escape")
+            try:
+                page.keyboard.press("Escape")
+            except Exception:
+                pass
             return False
         campo.fill(account_id)
         time.sleep(3)
@@ -1067,6 +1108,19 @@ def ir_a_cuenta_por_buscador(page, account_id: str) -> bool:
                 e.dispatchEvent(new MouseEvent(t, o));
             return true;
         }""", account_id)
+        try:
+            est = page.evaluate("""(cuenta) => {
+                const padres = e => { const o = []; let x = e;
+                    while (x && o.length < 5) { o.push(x.tagName.toLowerCase() + (x.className && typeof x.className === 'string' ? '.' + x.className.split(' ').slice(0, 2).join('.') : '')); x = x.parentElement; }
+                    return o.join(' < '); };
+                const c = Array.from(document.querySelectorAll('span, a, div, li, mat-option, td, button'))
+                    .filter(e => (e.textContent || '').trim() === cuenta && !e.closest('.fw-PageTitle_Context') && e.offsetParent !== null);
+                return {coincidencias: c.length, donde: c.slice(-2).map(padres),
+                        opciones: document.querySelectorAll('mat-option, .mat-option, [role=option]').length};
+            }""", account_id)
+            print(f"    [buscador] resultado (solo estructura): {est}")
+        except Exception:
+            pass
         if not click:
             campo.press("Enter")
         try:
