@@ -648,6 +648,42 @@ def _load_year_start_anchors() -> dict:
     return out
 
 
+# Posiciones sin mapear vistas en esta corrida (las llena el "positions sweep"). Ver
+# _avisar_sin_mapear().
+_SIN_MAPEAR: list[dict] = []
+
+
+def _avisar_sin_mapear(fecha: str) -> None:
+    """Deja data/_alerts/fondo_sin_mapear_<fecha>.json si entro algo que nadie clasifico.
+    El mail diario de alertas se lo manda a Lucas y Claude lo levanta al abrir la sesion:
+    hay que PREGUNTARLE a Lucas en que sleeve va y darlo de alta (PERSHING_TO_MY en
+    scripts/compute_holdings_returns.py + checklist de alta). No decidirlo solo."""
+    alerta = DATA_DIR / "_alerts" / f"fondo_sin_mapear_{fecha}.json"
+    vistos, unicos = set(), []
+    for x in _SIN_MAPEAR:
+        k = x.get("isin") or x.get("id_pershing") or x.get("nombre")
+        if k not in vistos:
+            vistos.add(k)
+            unicos.append(x)
+    if not unicos:
+        return
+    nombres = {"equity": "Equity", "fixed_income": "Renta Fija", "alternatives": "Alternativos"}
+    alerta.parent.mkdir(parents=True, exist_ok=True)
+    alerta.write_text(json.dumps({
+        "date": fecha,
+        "tipo": "fondo_sin_mapear",
+        "issues": [
+            f"ACTIVO NUEVO SIN CLASIFICAR: {x['nombre']} (USD {x['mv_usd']:,.0f}). "
+            f"El sistema lo puso PROVISORIAMENTE en {nombres.get(x['sleeve_provisional'], x['sleeve_provisional'])} "
+            f"adivinando por el nombre. Lucas tiene que decir en que sleeve va."
+            for x in unicos
+        ],
+        "accion": "Preguntarle a Lucas el sleeve y darlo de alta (PERSHING_TO_MY + checklist). No decidirlo solo.",
+        "detalle": unicos,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"  [ALERTA] {len(unicos)} activo(s) sin mapear -> {alerta.name}")
+
+
 def _classify_sleeve(pos: dict, equity_race: dict, fi_race: dict) -> str:
     """Retorna el sleeve del holding: 'equity', 'fixed_income', 'alternatives' o 'cash'.
     Orden de prioridad:
@@ -670,7 +706,9 @@ def _classify_sleeve(pos: dict, equity_race: dict, fi_race: dict) -> str:
     if any(k in desc for k in ("CARLYLE","HAMILTON LANE","GOLUB","HPS","BARINGS",
                                 "FRANKLIN LEXINGTON","BLACKROCK PRIVATE","LEXINGTON",
                                 "K-PEC","BXPE","CAPM","FLEX","BITCOIN","GOLD SHS",
-                                "COPPER","COMMODITY","COMMODITIES")):   # NB Commodities (2026-12-03)
+                                "COPPER","COMMODITY","COMMODITIES",   # NB Commodities (2026-12-03)
+                                "ABSOLUTE RETURN","MARKET NEUTRAL","LONG/SHORT","LONG SHORT",
+                                "HEDGE FUND")):   # Jupiter GEAR (2026-12-18): por "EQUITY" caia en Equity
                #   # CPER (2026-10-05): sin esto caia en Equity
         return "alternatives"
     stype = pos.get("security_type") or ""
@@ -737,6 +775,7 @@ def _load_race_by_isin(path: Path) -> dict:
 
 
 def build(as_of: str) -> dict:
+    _SIN_MAPEAR.clear()
     # Load canonical v2
     with open(CANONICAL_DIR / as_of / "positions.json", encoding='utf-8') as f:
         positions = json.load(f)
@@ -822,6 +861,15 @@ def build(as_of: str) -> dict:
             if desc_key and desc_key in legacy_descs_seen:
                 continue
             h_synth = _make_synthetic_legacy(pos, pnl_agg)
+            # REGLA (Lucas, 2026-12-18): "cada vez que entra algo nuevo y no sabes donde va, me
+            # escribis y yo te digo donde tiene que ir". Una posicion que llega hasta aca NO esta
+            # mapeada: su sleeve sale de adivinar por el nombre (4 veces cayo mal: CPER, MS EM
+            # Debt, NB Commodities, Jupiter GEAR). Se muestra igual, pero se avisa.
+            _SIN_MAPEAR.append({
+                "nombre": (pos.get("description") or "").strip(),
+                "isin": pos.get("isin"), "id_pershing": pos.get("security_id"),
+                "mv_usd": pos.get("market_value_usd"), "sleeve_provisional": sleeve_key,
+            })
             hr_out = build_holding(h_synth, positions, pnl_agg,
                                    bench_prices, v0_by_isin, bench_label,
                                    race_by_isin, px0_by_isin)
@@ -892,6 +940,7 @@ def build(as_of: str) -> dict:
             "holdings": holdings_out,
         }
 
+    _avisar_sin_mapear(as_of)
     return out
 
 

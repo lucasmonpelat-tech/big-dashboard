@@ -61,7 +61,8 @@ CANONICAL = ROOT / "data" / "canonical"
 LIQUIDOS = {"IBIT": "ETF de Bitcoin, cotiza a diario",
             "GLD": "ETF de oro, cotiza a diario",
             "CPER": "ETF de cobre, cotiza a diario (alta 2026-10-02)",
-            "NBCOM": "UCITS de commodities con NAV diario (alta 2026-12-03)"}
+            "NBCOM": "UCITS de commodities con NAV diario (alta 2026-12-03)",
+            "JGEAR": "UCITS absolute return con NAV diario (alta 2026-12-18)"}
 
 # Cuanto tiene que moverse para avisar. 0.01% filtra el ruido de redondeo sin
 # tapar una re-marca real: la de FLEX fue 1.08% y la de BPCC 0.70%.

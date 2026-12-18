@@ -65,6 +65,11 @@ PERSHING_TO_MY = {
     # por decision de Lucas (commodity, como CPER y GLD). ISIN + CUSIP juntos: sin mapear caia en Equity.
     'IE000MVZ49F4': ('NBCOM',   'Alternatives'),
     'G64401204':    ('NBCOM',   'Alternatives'),
+    # 2026-12-18: Jupiter Merian Global Equity Absolute Return Fund I USD Acc (compra 16-Dic, USD 10k de
+    # prueba). Es un hedge fund market-neutral: ALTERNATIVES por decision de Lucas ("el absolute return
+    # tiene que estar en alternativos"). Sin mapear cayo en Equity, porque el nombre dice "EQUITY".
+    'IE00BLP5S684': ('JGEAR',   'Alternatives'),
+    'G6016P767':    ('JGEAR',   'Alternatives'),
     'ILF':         ('ILF',      'Equity'),
     # Fixed Income
     'G7113P361':   ('PIMCO-INC', 'Fixed Income'),

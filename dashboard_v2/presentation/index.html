@@ -1782,6 +1782,7 @@
       GLD:   "Oro",
       CPER:  "Commodities",   // 2026-12-09: cobre y NB Commodities salian "Sin clasificar" (2,1%)
       NBCOM: "Commodities",
+      JGEAR: "Hedge Funds",   // 2026-12-18: Jupiter Merian Global Equity Absolute Return
     };
 
     const ALTS_CATEGORY_COLORS = {
@@ -1791,6 +1792,7 @@
       "Bitcoin":         "#e67e22",
       "Oro":             "#c9a961",
       "Commodities":     "#2f9e9e",
+      "Hedge Funds":     "#b5677d",
       "Sin clasificar":  "#9aa5b1",
     };
 
@@ -1801,6 +1803,7 @@
       if (/BITCOIN|ETHEREUM|CRYPTO/.test(n)) return "Bitcoin";
       if (/GOLD SHS|SPDR GOLD|GOLD TR|ORO/.test(n)) return "Oro";
       if (/COMMODIT|COPPER|COBRE/.test(n)) return "Commodities";
+      if (/ABSOLUTE RETURN|MARKET NEUTRAL|LONG.?SHORT|HEDGE FUND/.test(n)) return "Hedge Funds";
       if (/INFRASTRUCTURE|INFRAESTRUCTURA/.test(n)) return "Infraestructura";
       if (/PRIVATE CREDIT|CORPORATE LENDING|DIRECT LENDING|BDC/.test(n)) return "Private Credit";
       if (/PRIVATE EQUITY|SECONDARIES|PRIVATE MARKETS|BUYOUT/.test(n)) return "Private Equity";

@@ -1,6 +1,6 @@
 {
   "_description": "Atribucion YTD del fondo BIG: peso x retorno por sleeve. Compara contra Lynk oficial. Residuo = inputs imperfectos (otros fees Lynk, alts data lag, cash approx).",
-  "refreshedAt": "2026-12-18T13:13:56.807325",
+  "refreshedAt": "2026-12-18T13:45:06.016013",
   "as_of_date": "2026-12-18",
   "ytd_anchor": "2025-12-31",
   "days_ytd": 352,
@@ -8,21 +8,21 @@
     {
       "name": "Equity",
       "value_usd": 8433382.59,
-      "weight_pct": 29.97,
+      "weight_pct": 29.96,
       "ytd_pct": 1.72,
       "contribution_pp": 0.516
     },
     {
       "name": "Fixed Income",
       "value_usd": 11274999.12,
-      "weight_pct": 40.06,
+      "weight_pct": 40.05,
       "ytd_pct": 0.91,
       "contribution_pp": 0.366
     },
     {
       "name": "Alternatives",
-      "value_usd": 8389147.54,
-      "weight_pct": 29.81,
+      "value_usd": 8399147.54,
+      "weight_pct": 29.83,
       "ytd_pct": 0.57,
       "contribution_pp": 0.169
     },
@@ -46,9 +46,9 @@
       "ticker": "CALP",
       "name": "Carlyle AlpInvest Private Markets",
       "value_usd": 2804331.58,
-      "weight_pct": 33.43,
+      "weight_pct": 33.39,
       "ytd_pct": 6.45,
-      "contribution_pp": 2.156,
+      "contribution_pp": 2.154,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-09-30"
     },
@@ -56,9 +56,9 @@
       "ticker": "HLGPI",
       "name": "Hamilton Lane Global Private Infrastructure",
       "value_usd": 1493722.26,
-      "weight_pct": 17.81,
+      "weight_pct": 17.78,
       "ytd_pct": 14.81,
-      "contribution_pp": 2.637,
+      "contribution_pp": 2.634,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-10-30"
     },
@@ -66,9 +66,9 @@
       "ticker": "HLEND",
       "name": "HPS Corporate Lending Fund",
       "value_usd": 779217.48,
-      "weight_pct": 9.29,
+      "weight_pct": 9.28,
       "ytd_pct": 3.82,
-      "contribution_pp": 0.355,
+      "contribution_pp": 0.354,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-12-10"
     },
@@ -76,9 +76,9 @@
       "ticker": "GLD",
       "name": "SPDR Gold Shares",
       "value_usd": 702123.3,
-      "weight_pct": 8.37,
+      "weight_pct": 8.36,
       "ytd_pct": -14.41,
-      "contribution_pp": -1.206,
+      "contribution_pp": -1.205,
       "source": "Pershing T-1 (2026-12-17)",
       "valuation_date": "2026-12-17"
     },
@@ -86,9 +86,9 @@
       "ticker": "FLEX",
       "name": "Flex-Lexington Partners Secondaries",
       "value_usd": 671395.25,
-      "weight_pct": 8.0,
+      "weight_pct": 7.99,
       "ytd_pct": 11.13,
-      "contribution_pp": 0.891,
+      "contribution_pp": 0.89,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-10-31"
     },
@@ -96,9 +96,9 @@
       "ticker": "IBIT",
       "name": "iShares Bitcoin Trust",
       "value_usd": 632676.35,
-      "weight_pct": 7.54,
+      "weight_pct": 7.53,
       "ytd_pct": -47.53,
-      "contribution_pp": -3.585,
+      "contribution_pp": -3.58,
       "source": "Pershing T-1 (2026-12-17)",
       "valuation_date": "2026-12-17"
     },
@@ -106,7 +106,7 @@
       "ticker": "BPCC",
       "name": "Barings Private Credit Corporation",
       "value_usd": 618233.54,
-      "weight_pct": 7.37,
+      "weight_pct": 7.36,
       "ytd_pct": 6.33,
       "contribution_pp": 0.466,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
@@ -116,7 +116,7 @@
       "ticker": "GCRED",
       "name": "Golub Capital Private Credit",
       "value_usd": 514692.68,
-      "weight_pct": 6.14,
+      "weight_pct": 6.13,
       "ytd_pct": 2.9,
       "contribution_pp": 0.178,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
@@ -126,7 +126,7 @@
       "ticker": "NBCOM",
       "name": "Neuberger Berman Commodities Fund",
       "value_usd": 90241.18,
-      "weight_pct": 1.08,
+      "weight_pct": 1.07,
       "ytd_pct": 0,
       "contribution_pp": 0.0,
       "source": "Pershing T-1 (2026-12-16)",
@@ -141,9 +141,19 @@
       "contribution_pp": -0.065,
       "source": "Pershing T-1 (2026-12-17)",
       "valuation_date": "2026-12-17"
+    },
+    {
+      "ticker": "JGEAR",
+      "name": "Jupiter Merian Global Equity Absolute Return",
+      "value_usd": 10000.0,
+      "weight_pct": 0.12,
+      "ytd_pct": 0,
+      "contribution_pp": 0.0,
+      "source": "Pershing T-1 (2026-12-17)",
+      "valuation_date": "2026-12-17"
     }
   ],
-  "total_aum": 28142038.29,
+  "total_aum": 28152038.29,
   "alpha_attribution": {
     "_description": "Decomposicion del alpha YTD por asset class. Benchmark 40/60 (40% ACWI / 60% AGG, ETF AOM). Contribucion del bench con pesos fijos del mandato: 30% ACWI (Equity) + 40% AGG (FI) + 30% ACWI (Alts). El TOTAL es el ETF AOM; la diferencia entre la suma de las filas y el AOM va al Residual.",
     "bench_label": "40/60 (AOM)",
@@ -174,7 +184,7 @@
         "big_contrib_pp": 0.366,
         "bench_contrib_pp": -0.382,
         "alpha_pp": 0.748,
-        "comment": "BIG 40.1% @ +0.91% vs 40% AGG @ -0.95%"
+        "comment": "BIG 40.0% @ +0.91% vs 40% AGG @ -0.95%"
       },
       {
         "name": "Alternatives",
