@@ -1121,6 +1121,27 @@ def ir_a_cuenta_por_buscador(page, account_id: str) -> bool:
             print(f"    [buscador] resultado (solo estructura): {est}")
         except Exception:
             pass
+        # 2026-12-18: el diagnostico mostro que el resultado esta en una fila
+        # 'div.resultsrow' con la cuenta en 'span.Account', y que ademas hay un panel
+        # ("spotlight") con la cuenta en un <h1>. El click generico de arriba elegia el
+        # <h1>, que no navega. Se clickea la FILA del resultado con click nativo, y se
+        # reintenta sobre la fila entera si el span no alcanza.
+        for sel in ('.resultsrow span.Account', '.resultsrow .resultstext', '.resultsrow'):
+            if cuenta_en_contexto(page) == account_id:
+                break
+            try:
+                fila = page.locator(sel, has_text=account_id).first
+                if fila.count() > 0:
+                    fila.click(timeout=4000)
+                    click = True
+                    print(f"    [buscador] click nativo en el resultado ({sel})")
+                    try:
+                        page.wait_for_load_state("networkidle", timeout=10000)
+                    except Exception:
+                        pass
+                    time.sleep(3)
+            except Exception as e:  # noqa: BLE001
+                print(f"    [buscador] click en {sel} fallo: {type(e).__name__}")
         if not click:
             campo.press("Enter")
         try:
