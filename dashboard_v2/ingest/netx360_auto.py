@@ -1487,7 +1487,20 @@ def download_from_tab(page, tab_config, out_dir: Path) -> bool:
 
     # REGLA 1: antes de pedir cualquier export, la cuenta activa tiene que ser la
     # del fondo. Si la pantalla no la muestra, no se descarga nada.
-    if not _CUENTA_FONDO_ACTIVA or not fondo_esta_activo(page):
+    # 2026-12-21: el 19-Dic este chequeo bloqueo RGL aunque la cuenta activa SI era la del
+    # fondo (las otras tres pestanas habian bajado bien segundos antes): el titulo de
+    # contexto todavia no habia terminado de dibujarse. Se espera hasta ~12 s antes de
+    # concluir que la cuenta no es la del fondo. Si al final no lo es, sigue sin descargar.
+    activo = False
+    if _CUENTA_FONDO_ACTIVA:
+        for intento in range(6):
+            if fondo_esta_activo(page):
+                activo = True
+                break
+            time.sleep(2)
+        if activo and intento:
+            print(f"  [{name}] cuenta del fondo confirmada tras {intento * 2}s de espera")
+    if not activo:
         print(f"  [{name}] [REGLA 1] La pantalla no muestra la cuenta del fondo. NO se descarga.")
         write_alert(f"regla1_cuenta_no_activa_{name.lower()}",
                     f"Al ir a {name} la cuenta activa no era la del fondo. No se descargo nada.",
