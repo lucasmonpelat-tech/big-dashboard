@@ -1,74 +1,74 @@
 {
-  "generado": "2026-12-16T16:28:31+00:00",
-  "estimado_al": "2026-12-16",
+  "generado": "2026-12-21T23:29:57+00:00",
+  "estimado_al": "2026-12-21",
   "base_asOf": "2026-11-30",
   "base_fuente": "equity_breakdown_latest.json (Maximus, cierre de mes). Esta estimacion deja de usarse cuando asOf cambia.",
   "metodo": "Pasivos (CSPX, DYNF, MAGS, HEWJ, ILF, ARGT, EMXC): regional EXACTO, peso del canonical x pais de la ficha (CSV de holdings de iShares, scripts/fetch_passive_geo.py). Activos (NB, MFS, Thornburg): mezcla deducida del oficial de Maximus al cierre (Maximus menos lo que aportan los pasivos) aplicada a su peso de hoy. ACWI exacto de iShares (ver acwi_al). Es una ESTIMACION: lo unico no exacto es la geografia de los fondos activos.",
-  "acwi_al": "2026-12-14",
-  "acwi_fuente": "iShares MSCI ACWI ETF, 2126 acciones por pais (Location), exacto",
-  "cobertura_exacta_pct": 54.11,
+  "acwi_al": "2026-12-18",
+  "acwi_fuente": "iShares MSCI ACWI ETF, 2127 acciones por pais (Location), exacto",
+  "cobertura_exacta_pct": 57.95,
   "mezcla_activos_deducida": {
     "N. America": 49.64,
     "Europe dev.": 26.77,
     "LatAm": 0.0,
-    "UK": 13.36,
+    "UK": 13.37,
     "Japan": 1.18,
-    "Asia EM": 6.11,
-    "Otros": 2.94
+    "Asia EM": 6.04,
+    "Otros": 3.0
   },
   "avisos": [
-    "LatAm: el oficial de Maximus (6.06) es MENOR que lo que aportan solo los pasivos (6.84); mezcla activa recortada a 0"
+    "LatAm: el oficial de Maximus (6.06) es MENOR que lo que aportan solo los pasivos (6.83); mezcla activa recortada a 0"
   ],
   "pesos_cierre_canonical": "2026-11-30",
   "rows": [
     {
       "category": "N. America",
-      "big": 61.74,
-      "acwi": 67.91,
+      "big": 62.42,
+      "acwi": 68.85,
       "big_cierre": 62.42,
-      "cambio_pp": -0.68
+      "cambio_pp": 0.0
     },
     {
       "category": "Europe dev.",
-      "big": 12.28,
-      "acwi": 10.91,
+      "big": 11.25,
+      "acwi": 10.55,
       "big_cierre": 11.86,
-      "cambio_pp": 0.42
+      "cambio_pp": -0.61
     },
     {
       "category": "LatAm",
-      "big": 7.1,
-      "acwi": 0.63,
+      "big": 6.75,
+      "acwi": 0.64,
       "big_cierre": 6.06,
-      "cambio_pp": 1.04
+      "cambio_pp": 0.69
     },
     {
       "category": "UK",
-      "big": 6.13,
-      "acwi": 3.25,
+      "big": 5.62,
+      "acwi": 3.08,
       "big_cierre": 6.03,
-      "cambio_pp": 0.1
+      "cambio_pp": -0.41
     },
     {
       "category": "Japan",
-      "big": 3.52,
-      "acwi": 5.12,
+      "big": 4.36,
+      "acwi": 5.03,
       "big_cierre": 4.21,
-      "cambio_pp": -0.69
+      "cambio_pp": 0.15
     },
     {
       "category": "Asia EM",
-      "big": 7.08,
-      "acwi": 8.59,
+      "big": 7.46,
+      "acwi": 8.42,
       "big_cierre": 6.81,
-      "cambio_pp": 0.27
+      "cambio_pp": 0.65
     },
     {
       "category": "Otros",
-      "big": 2.15,
-      "acwi": 3.59,
+      "big": 2.14,
+      "acwi": 3.43,
       "big_cierre": 2.62,
-      "cambio_pp": -0.47
+      "cambio_pp": -0.48
     }
   ],
   "totals": {
@@ -79,36 +79,36 @@
     {
       "fondo": "ARGT",
       "peso_cierre_pct": 3.88,
-      "peso_hoy_pct": 4.19,
-      "cambio_pp": 0.32,
+      "peso_hoy_pct": 3.94,
+      "cambio_pp": 0.07,
       "tratamiento": "pasivo (pais exacto de la ficha)"
     },
     {
       "fondo": "CSPX",
       "peso_cierre_pct": 18.37,
-      "peso_hoy_pct": 20.27,
-      "cambio_pp": 1.9,
+      "peso_hoy_pct": 19.34,
+      "cambio_pp": 0.97,
       "tratamiento": "pasivo (pais exacto de la ficha)"
     },
     {
       "fondo": "DYNF",
       "peso_cierre_pct": 13.11,
-      "peso_hoy_pct": 13.47,
-      "cambio_pp": 0.36,
+      "peso_hoy_pct": 17.1,
+      "cambio_pp": 3.99,
       "tratamiento": "pasivo (pais exacto de la ficha)"
     },
     {
       "fondo": "EMXC",
       "peso_cierre_pct": 5.43,
-      "peso_hoy_pct": 5.54,
-      "cambio_pp": 0.1,
+      "peso_hoy_pct": 6.32,
+      "cambio_pp": 0.89,
       "tratamiento": "pasivo (pais exacto de la ficha)"
     },
     {
       "fondo": "EWJ",
       "peso_cierre_pct": 0.0,
-      "peso_hoy_pct": 2.98,
-      "cambio_pp": 2.98,
+      "peso_hoy_pct": 3.86,
+      "cambio_pp": 3.86,
       "tratamiento": "pasivo (pais exacto de la ficha)"
     },
     {
@@ -121,8 +121,8 @@
     {
       "fondo": "ILF",
       "peso_cierre_pct": 2.5,
-      "peso_hoy_pct": 2.44,
-      "cambio_pp": -0.06,
+      "peso_hoy_pct": 2.28,
+      "cambio_pp": -0.22,
       "tratamiento": "pasivo (pais exacto de la ficha)"
     },
     {
@@ -135,29 +135,22 @@
     {
       "fondo": "MAGS",
       "peso_cierre_pct": 5.45,
-      "peso_hoy_pct": 5.22,
-      "cambio_pp": -0.24,
+      "peso_hoy_pct": 5.1,
+      "cambio_pp": -0.35,
       "tratamiento": "pasivo (pais exacto de la ficha)"
     },
     {
       "fondo": "MFSCV",
       "peso_cierre_pct": 15.67,
-      "peso_hoy_pct": 16.44,
-      "cambio_pp": 0.77,
+      "peso_hoy_pct": 14.89,
+      "cambio_pp": -0.78,
       "tratamiento": "activo (mezcla deducida de Maximus)"
     },
     {
       "fondo": "NBGMT",
       "peso_cierre_pct": 16.73,
-      "peso_hoy_pct": 18.91,
-      "cambio_pp": 2.17,
-      "tratamiento": "activo (mezcla deducida de Maximus)"
-    },
-    {
-      "fondo": "THOR",
-      "peso_cierre_pct": 9.59,
-      "peso_hoy_pct": 10.54,
-      "cambio_pp": 0.95,
+      "peso_hoy_pct": 17.56,
+      "cambio_pp": 0.83,
       "tratamiento": "activo (mezcla deducida de Maximus)"
     }
   ]
