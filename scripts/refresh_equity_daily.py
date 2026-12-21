@@ -317,7 +317,90 @@ def _load_net_flows_since(anchor_date, sleeve="Equity"):
     if sin_mapear:
         print(f"  WARN: {len(sin_mapear)} operacion(es) sin sleeve asignado, "
               f"NO cuentan en el flujo: {sin_mapear[:4]}")
-    return flows
+
+    # --- DIVIDENDOS Y DISTRIBUCIONES (2026-12-21, pedido de Lucas: "los dividendos tienen que
+    # estar contemplados para el retorno") ----------------------------------------------------
+    # El retorno del sleeve es (MV_fin - MV_inicio - flujo) / base, y el flujo salia SOLO de
+    # las operaciones. Cuando un ETF paga dividendo su precio baja por ese monto y la plata
+    # entra a la cuenta como efectivo, FUERA del sleeve: el retorno perdia el dividendo entero.
+    # En Dic-2026 fueron USD 29.098 cobrados y USD 3.290 retenidos (HEWJ, EMXC, ILF, DYNF, EWJ)
+    # = 0,30% del sleeve Equity que no figuraba.
+    # Se cuenta lo NETO que recibio el fondo: dividendo/distribucion menos la retencion a no
+    # residentes (NRA tax, 15% por el tratado Irlanda-EEUU). Contablemente es plata que SALE del
+    # sleeve hacia el cash, o sea un flujo negativo; al restarlo, el retorno sube por ese monto.
+    # El activo puede ya no estar en cartera (HEWJ pago el 07-Dic, vendido el 02-Dic): el ingreso
+    # es igual del sleeve que lo tuvo.
+    ingresos, ing_sin_mapear = _ingresos_del_sleeve(txns, anchor_date, sleeve, M, by_ticker)
+    if ingresos:
+        neto = -sum(f["cost"] for f in ingresos)
+        print(f"  Dividendos/distribuciones NETOS de retencion desde {anchor_date}: ${neto:+,.2f} "
+              f"({len(ingresos)} asientos: {sorted({f['ticker'] for f in ingresos})}) -> suman al retorno")
+    if ing_sin_mapear:
+        print(f"  WARN: {len(ing_sin_mapear)} dividendo(s)/retencion(es) sin sleeve asignado, "
+              f"NO cuentan: {ing_sin_mapear[:4]}")
+    return flows + ingresos
+
+
+# Tipos de asiento de Pershing que son INGRESO del activo (no operaciones).
+_TIPOS_INGRESO = ("CASH DIVIDEND", "DIVIDEND RECEIVED", "CAPITAL GAIN", "NON-RESIDENT ALIEN TAX",
+                  "FOREIGN TAX", "RETURN OF CAPITAL", "SUBSTITUTE PAYMENT", "BOND INTEREST")
+_DESC_CACHE = {}
+
+
+def _sec_por_descripcion():
+    """{descripcion sin espacios: security_id} de todas las posiciones vistas en los canonical.
+    Para los asientos que no traen simbolo (fondos mutuos): se identifican por el nombre."""
+    if _DESC_CACHE:
+        return _DESC_CACHE
+    for f in sorted((ROOT / "data" / "canonical").glob("*/positions.json"))[-60:]:
+        try:
+            doc = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        for h in doc.get("holdings", []):
+            d = "".join((h.get("description") or "").upper().split())
+            if d and h.get("security_id"):
+                _DESC_CACHE[d] = h["security_id"]
+    return _DESC_CACHE
+
+
+def _ingresos_del_sleeve(txns, anchor_date, sleeve, M, by_ticker):
+    """Dividendos, distribuciones y retenciones del sleeve posteriores al anchor, como flujos
+    {ticker, date, cost} con cost = -neto (ver el comentario en _load_net_flows_since)."""
+    out, sin, vistos = [], [], set()
+    for t in txns:
+        if t.get("is_trade"):
+            continue
+        tt = " ".join(str(t.get("transaction_type") or "").upper().split())
+        if not any(k in tt for k in _TIPOS_INGRESO):
+            continue
+        net = t.get("net_amount_base_ccy")
+        fecha = t.get("process_date") or t.get("settlement_date")
+        if not net or not fecha or fecha <= anchor_date:
+            continue
+        desc = "".join(str(t.get("description") or "").upper().split())
+        # el mismo asiento puede venir repetido con espacios distintos en el nombre
+        clave = (fecha, tt, round(net, 2), t.get("reference"), desc)
+        if clave in vistos:
+            continue
+        vistos.add(clave)
+        sym = t.get("symbol") or t.get("security_id") or t.get("cusip")
+        tk, sl = (None, None)
+        if sym in M:
+            tk, sl = M[sym]
+        elif sym in by_ticker:
+            tk, sl = sym, by_ticker[sym]
+        else:
+            sec = _sec_por_descripcion().get(desc)
+            if sec in M:
+                tk, sl = M[sec]
+        if sl is None:
+            sin.append(f"{str(t.get('description'))[:28]} {tt[:22]} {net:+.2f}")
+            continue
+        if sl != sleeve:
+            continue
+        out.append({"ticker": tk, "date": fecha, "cost": -net, "ingreso": True})
+    return out, sin
 
 
 def _load_buys_since(holdings_file, anchor_date):
@@ -450,17 +533,44 @@ def main():
     if days_gap > 5:
         print(f"  WARNING: anchor tiene {days_gap} dias de antiguedad -- revisar por que el refresh diario no corrio antes")
     flows_since_anchor = _load_net_flows_since(anchor["date"], sleeve="Equity")
-    n_compras = sum(1 for f in flows_since_anchor if f["cost"] > 0)
-    n_ventas = len(flows_since_anchor) - n_compras
+    _ops = [f for f in flows_since_anchor if not f.get("ingreso")]
+    n_compras = sum(1 for f in _ops if f["cost"] > 0)
+    n_ventas = len(_ops) - n_compras
     mv_anchor = anchor["mv_usd"]
+
+    def _partes(fl):
+        """(flujo de OPERACIONES, ingresos netos cobrados). flow_in guarda solo operaciones: es
+        lo que el validador cruza contra el movimiento de las posiciones."""
+        ops = sum(f["cost"] for f in fl if not f.get("ingreso"))
+        ing = -sum(f["cost"] for f in fl if f.get("ingreso"))
+        return round(ops, 2), round(ing, 2)
+
+    import sys as _sys
+    if "--recompute-month" in _sys.argv:
+        # Rehacer los puntos ya guardados del mes con los flujos de HOY (mismo anchor, mismo
+        # mv_usd de cada dia). Igual que en FI y Alts. Se uso el 21-Dic-2026 para que los
+        # dividendos de diciembre queden en la fecha en que se cobraron y no como un salto.
+        n_re = 0
+        for p in twr:
+            if p["date"] <= anchor["date"] or p["date"] >= today_iso or not _is_valid_price(p.get("mv_usd")):
+                continue
+            fl = [f for f in flows_since_anchor if f["date"] <= p["date"]]
+            r, _tot = _modified_dietz_return(mv_anchor, p["mv_usd"], fl, anchor["date"], p["date"])
+            p["flow_in"], p["ingresos_netos"] = _partes(fl)
+            p["twr"], p["index"] = r, round(anchor["index"] * (1 + r), 4)
+            n_re += 1
+        print(f"  --recompute-month: {n_re} puntos del mes recalculados desde el anchor {anchor['date']}")
+
     twr_today, flow_in = _modified_dietz_return(mv_anchor, mv_today, flows_since_anchor, anchor["date"], today_iso)
+    flow_ops, ingresos_netos = _partes(flows_since_anchor)
     if abs(flow_in) > 1:
-        print(f"  flow_in NETO desde {anchor['date']}: ${flow_in:+,.0f} "
+        print(f"  flow_in NETO desde {anchor['date']}: ${flow_ops:+,.0f} "
               f"({n_compras} compras / {n_ventas} ventas, por settlement date, "
               f"Modified Dietz ponderado por fecha)")
     index_today = anchor["index"] * (1 + twr_today)
 
-    new_twr_point = {"date": today_iso, "mv_usd": mv_today, "flow_in": round(flow_in, 2),
+    new_twr_point = {"date": today_iso, "mv_usd": mv_today, "flow_in": flow_ops,
+                     "ingresos_netos": ingresos_netos,
                      "twr": twr_today, "index": round(index_today, 4)}
     new_sleeve_point = {"date": today_iso, "mv_usd": mv_today, "holdings": holdings_today}
 
