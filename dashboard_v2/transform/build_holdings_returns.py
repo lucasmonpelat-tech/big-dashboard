@@ -648,6 +648,101 @@ def _load_year_start_anchors() -> dict:
     return out
 
 
+# ============================================================
+# DIVIDENDOS COBRADOS (solo ETFs: los fondos son de acumulacion)
+# ============================================================
+LIBRO_DIVIDENDOS = DATA_DIR / "dividendos_cobrados.json"
+_TIPOS_INGRESO = ("CASH DIVIDEND", "DIVIDEND RECEIVED", "CAPITAL GAIN", "NON-RESIDENT ALIEN TAX",
+                  "FOREIGN TAX", "RETURN OF CAPITAL", "SUBSTITUTE PAYMENT")
+
+
+def _actualizar_libro_dividendos() -> list[dict]:
+    """Mantiene data/dividendos_cobrados.json: un renglon por cada dividendo, distribucion o
+    retencion que Pershing asento, con su ticker. Devuelve la lista completa.
+
+    POR QUE (2026-12-21, Lucas: "los dividendos tienen que estar contemplados para el retorno;
+    los fondos son acumulativos, es para los ETFs"). El Return por holding es valor de mercado
+    contra costo (UGL de Pershing): cuando un ETF paga, el precio baja y el cobro no aparecia.
+    El export de transacciones trae solo el ultimo mes, asi que cada corrida agrega lo nuevo a
+    este libro y nada se pierde. Los cobros ANTERIORES al primer export (17-Jul-2026) no estan:
+    se pueden cargar a mano desde el statement con "fuente": "statement" (no se pisan).
+    """
+    import sys as _s
+    _s.path.insert(0, str(ROOT / "scripts"))
+    from compute_holdings_returns import PERSHING_TO_MY as M
+    por_ticker = {}
+    for _k, (tk, _sl) in M.items():
+        por_ticker.setdefault(tk, tk)
+    try:
+        libro = json.loads(LIBRO_DIVIDENDOS.read_text(encoding="utf-8"))
+    except Exception:
+        libro = {"_doc": "Dividendos, distribuciones y retenciones cobrados por la cuenta del fondo (Pershing). "
+                         "neto_usd > 0 = cobro; < 0 = retencion (Non-Resident Alien Tax, 15%). "
+                         "Lo arma build_holdings_returns en cada corrida; las filas con fuente 'statement' son manuales.",
+                 "asientos": []}
+    clave = lambda a: (a["fecha"], a["tipo"], round(a["neto_usd"], 2), a.get("referencia"))
+    vistos = {clave(a) for a in libro["asientos"]}
+    for f in sorted(CANONICAL_DIR.glob("*/transactions.json")):
+        try:
+            doc = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for t in doc.get("transactions", []):
+            if t.get("is_trade"):
+                continue
+            tt = " ".join(str(t.get("transaction_type") or "").upper().split())
+            net, fecha = t.get("net_amount_base_ccy"), t.get("process_date") or t.get("settlement_date")
+            if not net or not fecha or not any(k in tt for k in _TIPOS_INGRESO):
+                continue
+            sym = t.get("symbol") or t.get("security_id") or t.get("cusip")
+            tk = M[sym][0] if sym in M else por_ticker.get(sym)
+            a = {"fecha": fecha, "ticker": tk, "simbolo": sym, "tipo": tt, "neto_usd": round(net, 2),
+                 "referencia": t.get("reference"),
+                 "nombre": " ".join(str(t.get("description") or "").split()), "fuente": "pershing"}
+            if clave(a) in vistos:
+                continue
+            vistos.add(clave(a))
+            libro["asientos"].append(a)
+    libro["asientos"].sort(key=lambda a: (a["fecha"], a.get("ticker") or "", a["tipo"]))
+    libro["actualizado"] = utc_now_iso()
+    LIBRO_DIVIDENDOS.write_text(json.dumps(libro, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return libro["asientos"]
+
+
+def _sumar_dividendos(h: dict, asientos: list[dict], anio: str) -> None:
+    """Suma al holding los dividendos NETOS de retencion cobrados desde su primera compra.
+
+    Return SI: (ganancia no realizada + dividendos netos) / costo.
+    YTD: si es "precio vs ancla 31-Dic", se le suma dividendos del anio / valor de la tenencia
+    actual a precio de ancla (aproximacion: usa la cantidad de hoy). Si el YTD es valor contra
+    costo (comprado este anio), queda igual al Return.
+    Guarda el retorno de solo precio para que se pueda ver la diferencia.
+    """
+    tk, desde = h.get("ticker"), h.get("first_buy_date") or ""
+    mios = [a for a in asientos if a.get("ticker") == tk and a["fecha"] >= desde]
+    if not mios:
+        return
+    neto = round(sum(a["neto_usd"] for a in mios), 2)
+    neto_anio = round(sum(a["neto_usd"] for a in mios if a["fecha"][:4] == anio), 2)
+    costo = h.get("cost_basis_usd")
+    h["dividendos_netos_usd"] = neto
+    h["dividendos_desde"] = min(a["fecha"] for a in mios)
+    if costo and h.get("return_pct") is not None:
+        h["return_precio_pct"] = h["return_pct"]
+        h["return_pct"] = round(((h.get("unrealized_gl_usd") or 0) + neto) / costo * 100, 2)
+        if h.get("bench_dw_pct") is not None:
+            h["alpha_real_pp"] = round(h["return_pct"] - h["bench_dw_pct"], 2)
+    if h.get("ytd_pct") is not None and neto_anio:
+        h["ytd_precio_pct"] = h["ytd_pct"]
+        if "anchor" in str(h.get("ytd_metodo") or "").lower() and h.get("mv_usd"):
+            base = h["mv_usd"] / (1 + h["ytd_pct"] / 100)
+            h["ytd_pct"] = round(h["ytd_pct"] + neto_anio / base * 100, 2)
+        elif costo:
+            h["ytd_pct"] = round(((h.get("unrealized_gl_usd") or 0) + neto_anio) / costo * 100, 2)
+        if h.get("bench_ytd_pct") is not None:
+            h["alpha_ytd_pp"] = round(h["ytd_pct"] - h["bench_ytd_pct"], 2)
+
+
 # Posiciones sin mapear vistas en esta corrida (las llena el "positions sweep"). Ver
 # _avisar_sin_mapear().
 _SIN_MAPEAR: list[dict] = []
@@ -776,6 +871,11 @@ def _load_race_by_isin(path: Path) -> dict:
 
 def build(as_of: str) -> dict:
     _SIN_MAPEAR.clear()
+    try:
+        _asientos_div = [a for a in _actualizar_libro_dividendos() if a["fecha"] <= as_of]
+    except Exception as _e:  # noqa: BLE001 -- sin libro los retornos quedan como antes, no se rompe
+        print(f"  WARN: no pude armar el libro de dividendos ({_e}); retornos sin dividendos")
+        _asientos_div = []
     # Load canonical v2
     with open(CANONICAL_DIR / as_of / "positions.json", encoding='utf-8') as f:
         positions = json.load(f)
@@ -930,6 +1030,11 @@ def build(as_of: str) -> dict:
                     "_source_note": eh.get("source"),
                     "_as_of": eh.get("as_of"),
                 })
+
+        # Dividendos cobrados (ETFs): se suman al retorno del holding. Ver _sumar_dividendos.
+        for _h in holdings_out:
+            if (_h.get("status") or "OPEN") == "OPEN":
+                _sumar_dividendos(_h, _asientos_div, as_of[:4])
 
         # Sort by MV desc
         holdings_out.sort(key=lambda h: h.get("mv_usd") or 0, reverse=True)

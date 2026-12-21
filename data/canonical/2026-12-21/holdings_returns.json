@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-21",
-  "generated_at": "2026-12-21T13:13:59Z",
+  "generated_at": "2026-12-21T18:22:29Z",
   "note": "Holdings con MV/return DIRECTO de Pershing UGL (canonical v2 pnl.json). Bench DW calculado desde buys_history + bench indices. Fixes bug de precio staleado del compute_holdings_returns.py viejo.",
   "sources": {
     "positions": "data/canonical/2026-12-21/positions.json",
@@ -148,17 +148,17 @@
           "mv_usd": 1461155.15,
           "cost_basis_usd": 1524980.92,
           "unrealized_gl_usd": -63825.77,
-          "return_pct": -4.19,
+          "return_pct": -4.01,
           "bench_label": "ACWI",
           "bench_dw_pct": -3.35,
           "bench_si_metodo": "dollar-weighted sobre lotes abiertos (UGL)",
-          "alpha_real_pp": -0.84,
-          "ytd_pct": 6.25,
+          "alpha_real_pp": -0.66,
+          "ytd_pct": 6.44,
           "ytd_metodo": "precio vs anchor 31-Dic",
           "ytd_as_of": "2026-12-18",
           "ytd_fuente": null,
           "bench_ytd_pct": 6.72,
-          "alpha_ytd_pp": -0.47,
+          "alpha_ytd_pp": -0.28,
           "first_buy_date": "2026-10-02",
           "n_trades": 10,
           "buys_history": [
@@ -203,7 +203,11 @@
               "cost": 330653.28
             }
           ],
-          "_mv_source": "pershing_ugl"
+          "_mv_source": "pershing_ugl",
+          "dividendos_netos_usd": 2680.15,
+          "dividendos_desde": "2026-12-18",
+          "return_precio_pct": -4.19,
+          "ytd_precio_pct": 6.25
         },
         {
           "ticker": "MFSCV",
@@ -305,17 +309,17 @@
           "mv_usd": 540253.18,
           "cost_basis_usd": 546872.65,
           "unrealized_gl_usd": -6619.47,
-          "return_pct": -1.21,
+          "return_pct": -0.15,
           "bench_label": "ACWI",
           "bench_dw_pct": -0.69,
           "bench_si_metodo": "dollar-weighted sobre lotes abiertos (UGL)",
-          "alpha_real_pp": -0.52,
-          "ytd_pct": -1.21,
+          "alpha_real_pp": 0.54,
+          "ytd_pct": -0.15,
           "ytd_metodo": "Pershing UGL (MV vs costo, NO es YTD de calendario)",
           "ytd_as_of": null,
           "ytd_fuente": null,
           "bench_ytd_pct": 6.72,
-          "alpha_ytd_pp": -7.93,
+          "alpha_ytd_pp": -6.87,
           "first_buy_date": "2026-11-05",
           "n_trades": 4,
           "buys_history": [
@@ -336,7 +340,11 @@
               "cost": 85968.64
             }
           ],
-          "_mv_source": "pershing_ugl"
+          "_mv_source": "pershing_ugl",
+          "dividendos_netos_usd": 5801.33,
+          "dividendos_desde": "2026-12-18",
+          "return_precio_pct": -1.21,
+          "ytd_precio_pct": -1.21
         },
         {
           "ticker": "MAGS",
@@ -430,17 +438,17 @@
           "mv_usd": 330058.12,
           "cost_basis_usd": 333929.04,
           "unrealized_gl_usd": -3870.92,
-          "return_pct": -1.16,
+          "return_pct": -0.92,
           "bench_label": "ACWI",
           "bench_dw_pct": -0.55,
           "bench_si_metodo": "dollar-weighted sobre lotes abiertos (UGL)",
-          "alpha_real_pp": -0.61,
-          "ytd_pct": 10.37,
+          "alpha_real_pp": -0.37,
+          "ytd_pct": 10.64,
           "ytd_metodo": "precio vs anchor 31-Dic",
           "ytd_as_of": "2026-12-18",
           "ytd_fuente": null,
           "bench_ytd_pct": 6.72,
-          "alpha_ytd_pp": 3.65,
+          "alpha_ytd_pp": 3.92,
           "first_buy_date": "2026-12-02",
           "n_trades": 2,
           "buys_history": [
@@ -453,7 +461,11 @@
               "cost": 84776.0
             }
           ],
-          "_mv_source": "pershing_ugl"
+          "_mv_source": "pershing_ugl",
+          "dividendos_netos_usd": 807.52,
+          "dividendos_desde": "2026-12-18",
+          "return_precio_pct": -1.16,
+          "ytd_precio_pct": 10.37
         },
         {
           "ticker": "ILF",
@@ -465,17 +477,17 @@
           "mv_usd": 194743.07,
           "cost_basis_usd": 244772.9,
           "unrealized_gl_usd": -50029.83,
-          "return_pct": -20.44,
+          "return_pct": -18.89,
           "bench_label": "ACWI",
           "bench_dw_pct": 3.75,
           "bench_si_metodo": "dollar-weighted sobre lotes abiertos (UGL)",
-          "alpha_real_pp": -24.19,
-          "ytd_pct": -2.85,
+          "alpha_real_pp": -22.64,
+          "ytd_pct": -0.96,
           "ytd_metodo": "precio vs anchor 31-Dic",
           "ytd_as_of": "2026-12-18",
           "ytd_fuente": null,
           "bench_ytd_pct": 6.72,
-          "alpha_ytd_pp": -9.57,
+          "alpha_ytd_pp": -7.68,
           "first_buy_date": "2026-02-03",
           "n_trades": 1,
           "buys_history": [
@@ -484,7 +496,11 @@
               "cost": 367141.0
             }
           ],
-          "_mv_source": "pershing_ugl"
+          "_mv_source": "pershing_ugl",
+          "dividendos_netos_usd": 3782.67,
+          "dividendos_desde": "2026-12-18",
+          "return_precio_pct": -20.44,
+          "ytd_precio_pct": -2.85
         }
       ]
     },
