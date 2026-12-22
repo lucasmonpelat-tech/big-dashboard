@@ -748,6 +748,17 @@ def _sumar_dividendos(h: dict, asientos: list[dict], anio: str) -> None:
 _SIN_MAPEAR: list[dict] = []
 
 
+def _esta_mapeado(pos: dict) -> bool:
+    """True si la posicion esta en el mapa de altas (PERSHING_TO_MY) por ISIN, ID o CUSIP."""
+    try:
+        import sys as _s
+        _s.path.insert(0, str(ROOT / "scripts"))
+        from compute_holdings_returns import PERSHING_TO_MY as M
+    except Exception:
+        return False
+    return any(pos.get(k) in M for k in ("isin", "security_id", "cusip", "symbol") if pos.get(k))
+
+
 def _avisar_sin_mapear(fecha: str) -> None:
     """Deja data/_alerts/fondo_sin_mapear_<fecha>.json si entro algo que nadie clasifico.
     El mail diario de alertas se lo manda a Lucas y Claude lo levanta al abrir la sesion:
@@ -761,6 +772,11 @@ def _avisar_sin_mapear(fecha: str) -> None:
             vistos.add(k)
             unicos.append(x)
     if not unicos:
+        # El transform corre dos veces por dia: si la primera pasada dejo una alerta que ya no
+        # corresponde, se borra para que no salga el mail.
+        if alerta.exists():
+            alerta.unlink()
+            print(f"  [alerta] {alerta.name} ya no aplica: borrada")
         return
     nombres = {"equity": "Equity", "fixed_income": "Renta Fija", "alternatives": "Alternativos"}
     alerta.parent.mkdir(parents=True, exist_ok=True)
@@ -965,11 +981,18 @@ def build(as_of: str) -> dict:
             # escribis y yo te digo donde tiene que ir". Una posicion que llega hasta aca NO esta
             # mapeada: su sleeve sale de adivinar por el nombre (4 veces cayo mal: CPER, MS EM
             # Debt, NB Commodities, Jupiter GEAR). Se muestra igual, pero se avisa.
-            _SIN_MAPEAR.append({
+            # FIX 2026-12-22: falsa alarma con MS EM Debt. Pershing le cambio el nombre
+            # ("...STANLEY INVST EMERGING...") y el fondo, que esta dado de alta desde el
+            # 17-Nov, entro por este camino porque el cruce con el legacy es por nombre.
+            # "Sin mapear" es SOLO lo que no esta en PERSHING_TO_MY (ni ISIN, ni ID, ni CUSIP).
+            if _esta_mapeado(pos):
+                pass
+            else:
+              _SIN_MAPEAR.append({
                 "nombre": (pos.get("description") or "").strip(),
                 "isin": pos.get("isin"), "id_pershing": pos.get("security_id"),
                 "mv_usd": pos.get("market_value_usd"), "sleeve_provisional": sleeve_key,
-            })
+              })
             hr_out = build_holding(h_synth, positions, pnl_agg,
                                    bench_prices, v0_by_isin, bench_label,
                                    race_by_isin, px0_by_isin)
