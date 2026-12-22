@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-22",
-  "generated_at": "2026-12-22T13:13:59Z",
+  "generated_at": "2026-12-22T17:18:11Z",
   "note": "Comparaciones portfolio vs benchmark con fechas alineadas y rebased 100 en fecha comun. Fixes bug del dashboard viejo (arrays x separados sin intersect ni rebase).",
   "comparisons": {
     "total_vs_6040": {
@@ -10998,63 +10998,63 @@
         },
         {
           "date": "2026-12-22",
-          "portfolio": 104.9653,
+          "portfolio": 105.2956,
           "benchmark": 119.4172,
-          "alpha_bp": -1445.19
+          "alpha_bp": -1412.16
         }
       ],
       "returns": {
         "1M": {
-          "portfolio_pct": -2.15,
+          "portfolio_pct": -1.84,
           "benchmark_pct": 6.02,
-          "alpha_bp": -816.5,
+          "alpha_bp": -785.7,
           "ref_date": "2026-11-21",
           "hasta": "2026-12-22"
         },
         "3M": {
-          "portfolio_pct": -6.55,
+          "portfolio_pct": -6.25,
           "benchmark_pct": -6.6,
-          "alpha_bp": 5.2,
+          "alpha_bp": 34.6,
           "ref_date": "2026-09-22",
           "hasta": "2026-12-22"
         },
         "6M": {
-          "portfolio_pct": -1.29,
+          "portfolio_pct": -0.98,
           "benchmark_pct": -4.08,
-          "alpha_bp": 278.3,
+          "alpha_bp": 309.3,
           "ref_date": "2026-06-23",
           "hasta": "2026-12-22"
         },
         "YTD": {
-          "portfolio_pct": 0.37,
+          "portfolio_pct": 0.68,
           "benchmark_pct": 7.53,
-          "alpha_bp": -716.7,
+          "alpha_bp": -685.1,
           "ref_date": "2025-12-31",
           "hasta": "2026-12-22"
         },
         "LTM": {
-          "portfolio_pct": 0.05,
+          "portfolio_pct": 0.37,
           "benchmark_pct": 7.34,
-          "alpha_bp": -729.4,
+          "alpha_bp": -697.9,
           "ref_date": "2025-12-22",
           "hasta": "2026-12-22"
         },
         "SI": {
-          "portfolio_pct": 4.97,
+          "portfolio_pct": 5.3,
           "benchmark_pct": 19.42,
-          "alpha_bp": -1445.2,
+          "alpha_bp": -1412.2,
           "ref_date": "2025-07-01",
           "hasta": "2026-12-22"
         }
       },
       "stats": {
         "n_days": 97,
-        "tracking_error_pct_ann": 16.97,
-        "info_ratio": 0.43,
-        "sharpe_portfolio": -0.893,
+        "tracking_error_pct_ann": 16.93,
+        "info_ratio": 0.479,
+        "sharpe_portfolio": -0.772,
         "sharpe_benchmark": -0.741,
-        "beta": 0.124,
-        "correlation": 0.33,
+        "beta": 0.126,
+        "correlation": 0.335,
         "volatility_portfolio_pct_ann": 6.73,
         "volatility_benchmark_pct_ann": 17.96,
         "desde": "2026-08-07",

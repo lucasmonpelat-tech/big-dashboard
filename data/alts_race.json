@@ -1,16 +1,16 @@
 {
-  "refreshedAt": "2026-12-22T13:13:57.840312",
+  "refreshedAt": "2026-12-22T14:18:22.580352",
   "inception": "2025-06-30",
   "benchmark_primary": "60/40 blend (60% ACWI + 40% AGG)",
   "benchmark_secondary": "HFRX Global HF proxy (QAI ETF)",
   "portfolio_metrics": {
-    "total_alts_usd": 8382617,
+    "total_alts_usd": 8408756,
     "sub_class_breakdown_pct": {
-      "private_equity": 41.46,
-      "crypto": 7.32,
-      "commodity": 10.27,
-      "private_credit": 22.81,
-      "private_infra": 18.02,
+      "private_equity": 41.65,
+      "crypto": 7.3,
+      "commodity": 10.24,
+      "private_credit": 22.74,
+      "private_infra": 17.96,
       "hedge_fund": 0.12
     },
     "n_holdings": 11
@@ -19,35 +19,35 @@
     "latest_month": "2026-08",
     "returns": {
       "1M": {
-        "sleeve": -1.99,
+        "sleeve": -1.68,
         "bmk6040": 1.59,
-        "alpha": -3.58
+        "alpha": -3.27
       },
       "3M": {
-        "sleeve": -5.88,
+        "sleeve": -5.58,
         "bmk6040": 0.55,
-        "alpha": -6.43
+        "alpha": -6.13
       },
       "6M": {
-        "sleeve": -0.63,
+        "sleeve": -0.32,
         "bmk6040": 4.64,
-        "alpha": -5.27
+        "alpha": -4.96
       },
       "YTD": {
-        "sleeve": 0.37,
+        "sleeve": 0.68,
         "bmk6040": 8.03,
-        "alpha": -7.66
+        "alpha": -7.35
       },
       "SI": {
-        "sleeve": 4.97,
+        "sleeve": 5.3,
         "bmk6040": 15.79,
-        "alpha": -10.82
+        "alpha": -10.49
       }
     },
     "annualized": {
-      "sleeve": 3.48,
+      "sleeve": 3.71,
       "bmk6040": 15.05,
-      "alpha": -11.57
+      "alpha": -11.34
     }
   },
   "stats_vs_hfrx": {
@@ -103,7 +103,7 @@
     "2026-09": 111.5234,
     "2026-10": 110.0802,
     "2026-11": 107.0947,
-    "2026-12": 104.9653
+    "2026-12": 105.2956
   },
   "bmk6040_index": {
     "2025-06": 100.0,
@@ -157,7 +157,7 @@
     "2026-09": 0.004374,
     "2026-10": -0.012941,
     "2026-11": -0.027121,
-    "2026-12": -0.019883
+    "2026-12": -0.016799
   },
   "holdings": [
     {
@@ -165,19 +165,19 @@
       "ticker": "CALP",
       "name": "Carlyle AlpInvest Private Markets",
       "sub_class": "private_equity",
-      "value_usd": 2804331.58,
-      "weight_pct": 33.45,
-      "si_return_pct": 12.17,
-      "ytd_return_pct": 6.45,
-      "contribution_pct": 4.07,
-      "ytd_contribution_pct": 2.16,
+      "value_usd": 2830470.49,
+      "weight_pct": 33.66,
+      "si_return_pct": 13.22,
+      "ytd_return_pct": 7.44,
+      "contribution_pct": 4.45,
+      "ytd_contribution_pct": 2.5,
       "assumed_annual_pct": 12.0,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
-      "valuation_date": "2026-09-30",
-      "days_since_valuation": 83,
+      "valuation_date": "2026-11-30",
+      "days_since_valuation": 22,
       "isin_maximus": "LU2837777825",
       "_isin_note": "CALP tiene dos ISIN dando vueltas: LU2827810776 es el del statement oficial de Carlyle y el que usan el canonical y funds_metadata.js; LU2837777825 es con el que lo dio de alta Maximus. Se unifica en el oficial. Se guarda el de Maximus para poder cruzar contra sus reportes.",
-      "ytd_as_of": "2026-09-30",
+      "ytd_as_of": "2026-11-30",
       "ytd_metodo": "statement del gestor"
     },
     {
@@ -186,11 +186,11 @@
       "name": "iShares Bitcoin Trust",
       "sub_class": "crypto",
       "value_usd": 613732.49,
-      "weight_pct": 7.32,
+      "weight_pct": 7.3,
       "si_return_pct": null,
       "ytd_return_pct": -49.1,
       "contribution_pct": null,
-      "ytd_contribution_pct": -3.59,
+      "ytd_contribution_pct": -3.58,
       "assumed_annual_pct": null,
       "source": "Pershing T-1 (2026-12-21)",
       "valuation_date": "2026-12-21",
@@ -204,7 +204,7 @@
       "name": "SPDR Gold Shares",
       "sub_class": "commodity",
       "value_usd": 685770.3,
-      "weight_pct": 8.18,
+      "weight_pct": 8.16,
       "si_return_pct": null,
       "ytd_return_pct": -16.41,
       "contribution_pct": null,
@@ -222,11 +222,11 @@
       "name": "HPS Corporate Lending Fund",
       "sub_class": "private_credit",
       "value_usd": 779217.48,
-      "weight_pct": 9.3,
+      "weight_pct": 9.27,
       "si_return_pct": 6.01,
       "ytd_return_pct": 3.82,
       "contribution_pct": 0.56,
-      "ytd_contribution_pct": 0.36,
+      "ytd_contribution_pct": 0.35,
       "assumed_annual_pct": 9.5,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-12-10",
@@ -240,10 +240,10 @@
       "name": "Barings Private Credit Corporation",
       "sub_class": "private_credit",
       "value_usd": 618233.54,
-      "weight_pct": 7.38,
+      "weight_pct": 7.35,
       "si_return_pct": 11.49,
       "ytd_return_pct": 6.33,
-      "contribution_pct": 0.85,
+      "contribution_pct": 0.84,
       "ytd_contribution_pct": 0.47,
       "assumed_annual_pct": 9.5,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
@@ -258,10 +258,10 @@
       "name": "Flex-Lexington Partners Secondaries",
       "sub_class": "private_equity",
       "value_usd": 671395.25,
-      "weight_pct": 8.01,
+      "weight_pct": 7.98,
       "si_return_pct": 6.57,
       "ytd_return_pct": 11.13,
-      "contribution_pct": 0.53,
+      "contribution_pct": 0.52,
       "ytd_contribution_pct": 0.89,
       "assumed_annual_pct": 12.0,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
@@ -277,11 +277,11 @@
       "name": "Hamilton Lane Global Private Infrastructure",
       "sub_class": "private_infra",
       "value_usd": 1510410.74,
-      "weight_pct": 18.02,
+      "weight_pct": 17.96,
       "si_return_pct": 7.89,
       "ytd_return_pct": 16.09,
       "contribution_pct": 1.42,
-      "ytd_contribution_pct": 2.9,
+      "ytd_contribution_pct": 2.89,
       "assumed_annual_pct": 11.0,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-11-30",
@@ -295,7 +295,7 @@
       "name": "Golub Capital Private Credit",
       "sub_class": "private_credit",
       "value_usd": 514692.68,
-      "weight_pct": 6.14,
+      "weight_pct": 6.12,
       "si_return_pct": 5.03,
       "ytd_return_pct": 2.9,
       "contribution_pct": 0.31,
@@ -365,7 +365,7 @@
       "ytd_metodo": "Pershing UGL (MV vs costo, NO es YTD de calendario)"
     }
   ],
-  "_daily_refresh_note": "Refresh diario 2026-12-22: 5 liquidos via Pershing T-1, 2 via Pershing T-1, 1 via Carlyle statement, 0 frozen statement. Total activo: $8,324,369.",
-  "_sync_alts_ugl_at": "2026-12-22T13:13:59.065904",
+  "_daily_refresh_note": "Refresh diario 2026-12-22: 5 liquidos via Pershing T-1, 2 via Pershing T-1, 1 via Carlyle statement, 0 frozen statement. Total activo: $8,350,508.",
+  "_sync_alts_ugl_at": "2026-12-22T14:18:24.264375",
   "_sync_alts_ugl_note": "Por holding: MV y SI (desde la compra) de Pershing UGL; YTD de calendario del canonical (anchor 31-Dic o statement del gestor). Sleeve SI/YTD: TWR de alts_sleeve_real.json."
 }

@@ -1,6 +1,6 @@
 {
   "_description": "UNICO input manual de los holdings alternativos externos a Pershing (hoy solo CALP). Historial completo de statements por ticker. Para cargar un statement nuevo: agregar la entrada aca y correr `python scripts/build_alts_external.py`, que deriva alts_external.json y el override de alts_factsheet_ytd.json. Despues `python -m dashboard_v2.transform.run_all` para regenerar el canonical (o directamente refresh_dashboard_v2.bat, que hace los dos pasos). scripts/validate_data.py bloquea el deploy si los 4 archivos quedan divergidos.",
-  "refreshedAt": "2026-08-26T00:00:00",
+  "refreshedAt": "2026-12-22T00:00:00",
   "source": "Statements oficiales Carlyle AlpInvest (PDF)",
   "statements": {
     "CALP": [
@@ -163,13 +163,45 @@
         "since_inception_date": "2025-08-29",
         "source_doc": "TVS_P122202_2026-09-31.pdf",
         "notes": "Period End 30-Sep-2026 (el archivo se llama 2026-09-31, typo: Sept tiene 30 dias). YTD vs NAV 14.11 del 31-Dic-2025 = +6.45%, valor declarado textual en el statement. SI desde compra BIG 29-Ago-2025 @ 13.39 -> 15.02 = +12.17% (Carlyle inception 28-Jun-2024 @ 10.00 = +50.20%, declarado en el statement). Sin suscripciones nuevas: shares sin cambios. No hay statement de Agosto en la carpeta."
+      },
+      {
+        "as_of": "2026-10-30",
+        "isin": "LU2827810776",
+        "fund_name": "Carlyle AlpInvest PM Sub-Fund - I - Class B1",
+        "shares": 186706.497,
+        "nav_per_share": 15.08,
+        "mv_usd": 2815533.97,
+        "ytd_return_pct": 6.87,
+        "si_return_pct": 12.62,
+        "si_return_pct_carlyle_inception": 50.8,
+        "big_cost_basis_nav": 13.39,
+        "big_purchase_date": "2025-08-29",
+        "since_inception_date": "2025-08-29",
+        "source_doc": "TVS_P122202_2026-10-30.pdf",
+        "notes": "Period End 30-Oct-2026. YTD vs NAV 14.11 del 31-Dic-2025 = +6.87%, valor declarado textual en el statement. SI desde compra BIG 29-Ago-2025 @ 13.39 -> 15.08 = +12.62% (Carlyle inception 28-Jun-2024 @ 10.00 = +50.80%, declarado). Shares sin cambios. El PDF estaba en la carpeta desde el 26-Nov y no se habia cargado: cargado el 22-Dic-2026 junto con el de noviembre."
+      },
+      {
+        "as_of": "2026-11-30",
+        "isin": "LU2827810776",
+        "fund_name": "Carlyle AlpInvest PM Sub-Fund - I - Class B1",
+        "shares": 186706.497,
+        "nav_per_share": 15.16,
+        "mv_usd": 2830470.49,
+        "ytd_return_pct": 7.44,
+        "si_return_pct": 13.22,
+        "si_return_pct_carlyle_inception": 51.6,
+        "big_cost_basis_nav": 13.39,
+        "big_purchase_date": "2025-08-29",
+        "since_inception_date": "2025-08-29",
+        "source_doc": "TVS_P122202_2026-11-30.pdf",
+        "notes": "Period End 30-Nov-2026. YTD vs NAV 14.11 del 31-Dic-2025 = +7.44%, valor declarado textual en el statement. SI desde compra BIG 29-Ago-2025 @ 13.39 -> 15.16 = +13.22% (Carlyle inception 28-Jun-2024 @ 10.00 = +51.60%, declarado). Shares sin cambios. Reenviado por Fer el 22-Dic-2026 (Apex TA)."
       }
     ]
   },
   "_ancla_ytd_2026": {
     "mv_31dic_lynk": 2500000.0,
     "mv_31dic_statement_carlyle": 2634428.67,
-    "regla": "SOLO para el TWR del sleeve Alts (alts_sleeve_real.json, punto 31-Dic con CALP a $2.5M) y la atribucion, para que el bottom-up cierre contra el YTD de Lynk. El YTD POR FONDO de CALP (ytd_return_pct de cada statement, tabla de holdings, alts_race, override) es SIEMPRE el valor textual del statement de Carlyle que esta en la carpeta (regla Lucas 2026-10-16: 'siempre tomamos el valor del factsheet'). Hoy: julio 2026, +6.17%.",
+    "regla": "SOLO para el TWR del sleeve Alts (alts_sleeve_real.json, punto 31-Dic con CALP a $2.5M) y la atribucion, para que el bottom-up cierre contra el YTD de Lynk. El YTD POR FONDO de CALP (ytd_return_pct de cada statement, tabla de holdings, alts_race, override) es SIEMPRE el valor textual del statement de Carlyle que esta en la carpeta (regla Lucas 2026-10-16: 'siempre tomamos el valor del factsheet'). Hoy: noviembre 2026, +7.44%.",
     "fuente": "Dropbox/Maximus BIG/2026/Luiquidacion Comisiones BIG/Pro Capital Desgloze Fees/ProCapital_XS3037627794_LS104 - Septiembre 2026.xlsx, hoja NAV Calculation, fila 21 (Cust. Balance 2): 2,500,000 del 29-Ago-2025 al 07-Ene-2026; 2,578,416.72 el 08-Ene; 2,634,428.67 el 23-Ene.",
     "cada_31dic": "Al cerrar cada anio, leer el CAV de diciembre y cargar aca el valor de CALP que tenia ProCapital ese dia; si ya coincide con el statement, las dos anclas son iguales."
   }
