@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2026-12-21T15:17:32.669140",
+  "refreshedAt": "2026-12-22T13:13:56.329428",
   "source": "Reconstruido desde 12 statements oficiales de Pershing (jul-2025 a jun-2026) + transacciones reales NetX360/Pershing (Modified Dietz mensual). Jul-2026 en adelante: pipeline V2 diario.",
   "sleeve": "Equity",
   "benchmark": "ACWI",
@@ -10491,6 +10491,82 @@
           "source": "daily_close"
         }
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "mv_usd": 8611739.990126427,
+      "holdings": [
+        {
+          "ticker": "THOR",
+          "qty": 18861.953,
+          "price": 43.81,
+          "mv": 826342.1609300001,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "ILF",
+          "qty": 6667.0,
+          "price": 29.59,
+          "mv": 197276.53,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "EWJ",
+          "qty": 3724.0,
+          "price": 89.44,
+          "mv": 333074.56,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "CSPX",
+          "qty": 2094.0,
+          "price": 792.91,
+          "mv": 1660353.54,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "DYNF",
+          "qty": 22615.0,
+          "price": 64.95999908447266,
+          "mv": 1469070.3792953491,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "NBGMT",
+          "qty": 58050.998,
+          "price": 26.27,
+          "mv": 1524999.71746,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "MAGS",
+          "qty": 6566.0,
+          "price": 67.0999984741211,
+          "mv": 440578.5899810791,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "ARGT",
+          "qty": 4677.0,
+          "price": 73.25,
+          "mv": 342590.25,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "MFSCV",
+          "qty": 4063.638,
+          "price": 313.17,
+          "mv": 1272609.51246,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "EMXC",
+          "qty": 6467.0,
+          "price": 84.25,
+          "mv": 544844.75,
+          "source": "daily_close"
+        }
+      ]
     }
   ],
   "twr_series": [
@@ -14707,6 +14783,14 @@
       "ingresos_netos": 25808.65,
       "twr": 0.009436440991970382,
       "index": 114.6632
+    },
+    {
+      "date": "2026-12-22",
+      "mv_usd": 8611739.990126427,
+      "flow_in": 65717.24,
+      "ingresos_netos": 25808.65,
+      "twr": 0.017425023827475065,
+      "index": 115.5706
     }
   ],
   "acwi_index_series": [
@@ -17451,6 +17535,11 @@
       "date": "2026-12-21",
       "price": 149.01,
       "index": 118.5184
+    },
+    {
+      "date": "2026-12-22",
+      "price": 150.14,
+      "index": 119.4172
     }
   ],
   "equity_flows_by_month": {
@@ -17641,7 +17730,7 @@
       "n_trades": 2
     }
   },
-  "_daily_refresh_note": "Punto 2026-12-21 recalculado con precios cierre anterior (baha+Stooq+Yahoo). qty de Pershing 2026-12-21.",
+  "_daily_refresh_note": "Punto 2026-12-22 recalculado con precios cierre anterior (baha+Stooq+Yahoo). qty de Pershing 2026-12-22.",
   "_rebuild_note": "Reconstruccion completa 2026-07-31: reemplaza integramente el pipeline legacy (portfolio_reconstructor.py / sleeve_series desincronizado). Los 12 checkpoints mensuales estan verificados al centavo contra los statements oficiales de Pershing. Flujos calculados como -sum(Net Amount) de las transacciones reales del sleeve en cada periodo (auto-neutraliza fund exchanges internos). Excepcion: 3 transacciones de ene-2026 (venta WELLCRED + compras PIMCO-INC/PIMCO-EM) reclasificadas a feb-2026 tras verificar contra el statement oficial de febrero que asi procesaron realmente (Pershing las emitio como Cancel/Correct). Periodo oct-dic-2025 combinado en un solo calculo por el retiro grande de capital que distorsionaba el corte de fin de mes. | FIX 2026-08-07: se truncaron los puntos 01-ago a 07-ago (calculados con un anchor que iba driftando dia a dia por un bug en refresh_equity_daily.py/refresh_fi_daily.py, ya corregido -- ver _find_last_real_month_end). El proximo refresh diario recalcula bien desde el anchor real de 31-jul.",
   "twr_series_original": [
     {
@@ -21692,142 +21781,179 @@
       "mv_usd": 8619189.704714008,
       "flow_in": 99892.8,
       "twr": 0.011279832170828546,
-      "index": 114.8726
+      "index": 114.8726,
+      "ingresos_netos": 0.0
     },
     {
       "date": "2026-12-02",
       "mv_usd": 8655530.287814941,
       "flow_in": 99892.8,
       "twr": 0.015593626981638216,
-      "index": 115.3626
+      "index": 115.3626,
+      "ingresos_netos": 0
     },
     {
       "date": "2026-12-03",
       "mv_usd": 8676720.441374026,
       "flow_in": 114615.08,
       "twr": 0.016296978312783022,
-      "index": 115.4425
+      "index": 115.4425,
+      "ingresos_netos": 0
     },
     {
       "date": "2026-12-04",
       "mv_usd": 8676195.101074222,
       "flow_in": 91891.43,
       "twr": 0.01887627315019413,
-      "index": 115.7355
+      "index": 115.7355,
+      "ingresos_netos": 0
     },
     {
       "date": "2026-12-05",
       "mv_usd": 8614144.518659083,
       "flow_in": 91891.43,
       "twr": 0.011546751433488878,
-      "index": 114.9029
+      "index": 114.9029,
+      "ingresos_netos": 0
     },
     {
       "date": "2026-12-06",
-      "index": 114.9023,
+      "index": 114.9021,
       "interpolated": true,
       "mv_usd": 8614144.5187,
       "flow_in": 91891.43,
-      "twr": 0.0115
+      "twr": 0.011539813139766287,
+      "ingresos_netos": 0
     },
     {
       "date": "2026-12-07",
       "mv_usd": 8614144.518659083,
       "flow_in": 91891.43,
-      "twr": 0.011534862310292847,
-      "index": 114.9016
+      "twr": 0.013034336331235507,
+      "index": 115.0719,
+      "ingresos_netos": 12736.98
     },
     {
       "date": "2026-12-08",
       "mv_usd": 8555335.938986845,
       "flow_in": 91891.43,
-      "twr": 0.004610078646336776,
-      "index": 114.115
+      "twr": 0.006110215238088243,
+      "index": 114.2854,
+      "ingresos_netos": 12736.98
     },
     {
       "date": "2026-12-09",
       "mv_usd": 8540187.750123598,
       "flow_in": 91891.43,
-      "twr": 0.0028266090572389387,
-      "index": 113.9124
+      "twr": 0.004326666719287497,
+      "index": 114.0828,
+      "ingresos_netos": 12736.98
     },
     {
       "date": "2026-12-10",
       "mv_usd": 8581661.319757573,
       "flow_in": 91891.43,
-      "twr": 0.007704794500448846,
-      "index": 114.4665
+      "twr": 0.009207250077508736,
+      "index": 114.6372,
+      "ingresos_netos": 12736.98
     },
     {
       "date": "2026-12-11",
       "mv_usd": 8519342.667177312,
       "flow_in": 91891.43,
-      "twr": 0.00037386725258088216,
-      "index": 113.6338
+      "twr": 0.0018729593099055964,
+      "index": 113.8041,
+      "ingresos_netos": 12736.98
     },
     {
       "date": "2026-12-12",
       "mv_usd": 8525558.976869695,
       "flow_in": 91891.43,
-      "twr": 0.0011048536233560328,
-      "index": 113.7168
+      "twr": 0.0026043465044556548,
+      "index": 113.8871,
+      "ingresos_netos": 12736.98
     },
     {
       "date": "2026-12-13",
-      "index": 113.7168,
+      "index": 113.8871,
       "interpolated": true,
       "mv_usd": 8525558.9769,
       "flow_in": 91891.43,
-      "twr": 0.0011
+      "twr": 0.0026042209844701477,
+      "ingresos_netos": 12736.98
     },
     {
       "date": "2026-12-14",
       "mv_usd": 8525558.976869695,
       "flow_in": 91891.43,
-      "twr": 0.001104616925179592,
-      "index": 113.7168
+      "twr": 0.0026041133989188024,
+      "index": 113.8871,
+      "ingresos_netos": 12736.98
     },
     {
       "date": "2026-12-15",
       "mv_usd": 8390672.791545637,
       "flow_in": 91891.43,
-      "twr": -0.0147533213744358,
-      "index": 111.9155
+      "twr": -0.01326649804238899,
+      "index": 112.0843,
+      "ingresos_netos": 12736.98
     },
     {
       "date": "2026-12-16",
       "mv_usd": 7798919.930085637,
       "flow_in": -435680.68,
-      "twr": -0.022297035544661822,
-      "index": 111.0586
+      "twr": -0.020817262562204373,
+      "index": 111.2266,
+      "ingresos_netos": 12736.98
     },
     {
       "date": "2026-12-17",
       "mv_usd": 8258597.435667795,
       "flow_in": 65717.24,
-      "twr": -0.027299299736436335,
-      "index": 110.4903
+      "twr": -0.025819433738260917,
+      "index": 110.6584,
+      "ingresos_netos": 12736.98
     },
     {
       "date": "2026-12-18",
       "mv_usd": 8433382.617745243,
       "flow_in": 65717.24,
-      "twr": -0.006677814575935358,
-      "index": 112.8328
+      "twr": -0.0036365668360444164,
+      "index": 113.1782,
+      "ingresos_netos": 25808.65
     },
     {
       "date": "2026-12-19",
       "mv_usd": 8461203.150086246,
       "flow_in": 65717.24,
-      "twr": -0.003395614493209912,
-      "index": 113.2056
+      "twr": -0.0003516372434733363,
+      "index": 113.5514,
+      "ingresos_netos": 25808.65
+    },
+    {
+      "date": "2026-12-20",
+      "index": 114.1073,
+      "interpolated": true,
+      "mv_usd": 8502647.952,
+      "flow_in": 65717.24,
+      "twr": 0.004542279256596999,
+      "ingresos_netos": 25808.65
     },
     {
       "date": "2026-12-21",
       "mv_usd": 8544092.753876248,
       "flow_in": 65717.24,
-      "twr": 0.006380996973198453,
-      "index": 114.3161
+      "ingresos_netos": 25808.65,
+      "twr": 0.009436440991970382,
+      "index": 114.6632
+    },
+    {
+      "date": "2026-12-22",
+      "mv_usd": 8611739.990126427,
+      "flow_in": 65717.24,
+      "ingresos_netos": 25808.65,
+      "twr": 0.017425023827475065,
+      "index": 115.5706
     }
   ],
   "acwi_index_series_original": [
@@ -24563,9 +24689,20 @@
       "index": 118.5184
     },
     {
+      "date": "2026-12-20",
+      "index": 118.5184,
+      "interpolated": true,
+      "price": 149.01
+    },
+    {
       "date": "2026-12-21",
       "price": 149.01,
       "index": 118.5184
+    },
+    {
+      "date": "2026-12-22",
+      "price": 150.14,
+      "index": 119.4172
     }
   ],
   "_july_ramp_note": "FIX 2026-08-14: se prepende el mes de rampa de capital (1-jul a 31-jul-2025). Antes la serie arrancaba el 31-jul (primer statement oficial) tratandolo como inception (index=100) -- pero la inception real de BIG es 30-jun-2025 (Lynk) y la primera plata entro el 2-jul-2025 (ver transacciones: BRK B, GLD, IBIT 2-jul; CSPX, JHGSC 3-jul; MANIG, NBGMT, PIMCO-INC, MFSCV, WELLCRED 7-jul; NBRE 9-jul; MFSCV 15-jul; TGF 16-jul; BPCC 25-jul; BRK B, IBIT, GLD 30-jul). Modified Dietz 1-jul->31-jul con mv_start=0, mv_end=$6,016,105.03 (statement oficial verificado), flows=transacciones reales: twr=+1.2374%. Toda la serie posterior a esta fecha se reescalo multiplicando el indice por (1+1.2374%) para que el nuevo 1-jul sea la base 100 real. Verificado contra el SI oficial de Lynk (409 dias): residual bajo de +0.72pp a +0.12pp con este fix.",
