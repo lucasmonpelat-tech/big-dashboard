@@ -1198,10 +1198,18 @@
         <tr class="row-alpha">  <td class="left">Alpha vs ${comp2.benchmark_name.split(" ")[0]}</td>${alpha2}</tr>`;
       }
 
+      // 2026-12-23: si el proveedor de precios no publico el ultimo cierre del benchmark, BIG se
+      // muestra igual a su ultimo NAV y se aclara hasta que fecha llega el benchmark.
+      const y = comp.returns?.YTD || {};
+      const fmtD = d => d ? d.split("-").reverse().join("/") : "";
+      const aviso = (y.bench_hasta && y.hasta && y.bench_hasta < y.hasta)
+        ? `<tr><td colspan="7" class="left" style="font-size:11px;color:var(--gold);font-style:italic;padding-top:8px">
+             BIG al ${fmtD(y.hasta)} (último NAV). Benchmark al ${fmtD(y.bench_hasta)}: el proveedor de precios todavía no publicó el cierre siguiente, así que el alpha compara fechas distintas por un día.</td></tr>`
+        : "";
       document.getElementById("perf-returns-body").innerHTML = `
         <tr class="row-big">    <td class="left">BIG (Lynk NAV)</td>${bigCells}</tr>
         <tr class="row-bmk">    <td class="left">Benchmark (${comp.benchmark_name})</td>${bmkCells}</tr>
-        <tr class="row-alpha">  <td class="left">Alpha vs ${comp.benchmark_name.split(" ")[0]}</td>${alphaCells}</tr>${extra}
+        <tr class="row-alpha">  <td class="left">Alpha vs ${comp.benchmark_name.split(" ")[0]}</td>${alphaCells}</tr>${extra}${aviso}
       `;
     }
 

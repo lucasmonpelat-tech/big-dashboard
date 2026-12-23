@@ -155,19 +155,17 @@ def _returns_by_period(port_map: dict, bench_map: dict, as_of: str) -> dict:
     inception = dates_sorted[0]
     latest = dates_sorted[-1]
 
-    # FIX 2026-12-16: si el benchmark quedo un dia atras del portfolio (Yahoo no
-    # entrego el ultimo cierre de AOR/AOM a la hora del cron), el retorno del bench
-    # se pedia en una fecha que no tiene y TODA la columna de benchmark y alpha
-    # salia vacia. Ahora los dos se miden hasta la ultima fecha que tienen en
-    # comun: un dia mas viejo, pero comparable y con numeros.
-    if bench_map:
-        ultimo_bench = max(bench_map)
-        if ultimo_bench < latest:
-            comunes = [d for d in dates_sorted if d <= ultimo_bench]
-            if comunes:
-                print(f"  AVISO: benchmark llega hasta {ultimo_bench}, portfolio hasta {latest}; "
-                      f"retornos medidos hasta {comunes[-1]}")
-                latest = comunes[-1]
+    # 2026-12-23 (Lucas: "YTD no veo actualizado BIG"). Cuando el benchmark queda atras del
+    # portfolio -- Yahoo sin el ultimo cierre; el 22-Dic-2026 directamente no publico ese dia
+    # para ningun ETF -- el retorno del PORTFOLIO se mide igual hasta su ultimo dato: es el NAV
+    # oficial y no puede quedar frenado por un proveedor de precios (el 23-Dic la tabla mostraba
+    # BIG YTD +0,15% cuando Lynk decia +0,33%). El benchmark se mide hasta su ultimo cierre
+    # disponible y se informa esa fecha en "bench_hasta" para que el front lo aclare.
+    # (El 16-Dic se habia resuelto midiendo los dos hasta la fecha comun: dejaba a BIG atrasado.)
+    bench_hasta = _find_ref_date(bench_map, latest) if bench_map else None
+    if bench_hasta and bench_hasta < latest:
+        print(f"  AVISO: benchmark llega hasta {bench_hasta}, portfolio hasta {latest}; "
+              f"el benchmark se muestra a su ultimo cierre")
 
     as_of_dt = datetime.strptime(latest, "%Y-%m-%d").date()
 
@@ -192,7 +190,7 @@ def _returns_by_period(port_map: dict, bench_map: dict, as_of: str) -> dict:
         ref_bench = _find_ref_date(bench_map, ref_target)
         p_ret = _return_between(port_map, ref_port, latest) if ref_port else None
         # el bench puede no tener punto exacto en `latest` (feriado): ultimo <= latest
-        b_ret = _return_between(bench_map, ref_bench, _find_ref_date(bench_map, latest)) if ref_bench else None
+        b_ret = _return_between(bench_map, ref_bench, bench_hasta) if (ref_bench and bench_hasta) else None
         alpha_bp = (
             (p_ret - b_ret) * 100 if (p_ret is not None and b_ret is not None) else None
         )
@@ -202,6 +200,7 @@ def _returns_by_period(port_map: dict, bench_map: dict, as_of: str) -> dict:
             "alpha_bp": round(alpha_bp, 1) if alpha_bp is not None else None,
             "ref_date": ref_port,
             "hasta": latest,
+            "bench_hasta": bench_hasta,
         }
     return out
 
