@@ -211,7 +211,13 @@ def generar(anio: int, congelar: bool):
         "criterios": {
             "retorno": "TWR del sleeve (Modified Dietz mensual encadenado), con dividendos de ETFs netos de la retencion del 15%.",
             "benchmark": "ETF en retorno total (con dividendos). Equity y Alternativos vs ACWI; Renta Fija vs AGG (IUAG).",
-            "privados": "valor que llevaba Pershing a cada fecha; CALP al valor de ProCapital/Lynk en el inicio del anio y al statement de Carlyle despues.",
+            "privados": ("DEFINITIVO (decision de Lucas, 24-Dic-2026): los alternativos privados se valuan al STATEMENT DEL GESTOR "
+                         "al 31-Dic, que llega cerca de un mes despues. PROVISORIO: valor que llevaba Pershing a la fecha; "
+                         "inicio del anio a valor Pershing / ProCapital (CALP a costo), igual que el NAV de Lynk."),
+            "privados_inicio_del_anio": ("SIN DEFINIR para el definitivo. Si el inicio de 2026 tambien va al statement del gestor "
+                                         "(CALP 2.634.428,67 / HLEND 750.536,35 / GCRED 500.182,39 en vez de 2.500.000 / 740.702,36 / 490.000), "
+                                         "Alternativos 2026 pasa de +1,87% a -0,36% (resultado +112.014 -> -42.431 USD) y deja de cerrar "
+                                         "contra el YTD de Lynk por esos USD 154.445. Calculado el 24-Dic-2026."),
             "inicio_del_anio": "verificado contra el statement de Pershing del 31-Dic anterior.",
         },
         "total_fondo": total,
