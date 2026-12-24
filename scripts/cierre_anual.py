@@ -165,6 +165,16 @@ def cerrar_sleeve(clave, nombre, archivo, bench_key, bench_nombre, canon_key, an
         flujo, flujo_mes, pnl = None, {}, None
         nota_resultado = "Sin dato: los flujos de Oct-Dic de este sleeve no reconcilian (periodo combinado). Pendiente reconstruirlos desde las transacciones de Pershing."
 
+    # Flujos reconstruidos desde el statement de Pershing (cuando existen, mandan).
+    fl_path = OUT_DIR / f"{anio}_flujos_statement.json"
+    aviso = None
+    if fl_path.exists() and clave in _j(fl_path):
+        fs = _j(fl_path)[clave]
+        flujo, flujo_mes = fs["flujo_neto_usd"], fs["por_mes_usd"]
+        pnl = fin["mv_usd"] - (0 if desde_inicio else ini["mv_usd"]) - flujo + ingresos
+        nota_resultado = "Valor de cierre menos flujo neto del statement de Pershing (todas las compras y ventas del anio)."
+        aviso = fs.get("retorno_en_revision")
+
     fondos, suma_fondos = [], 0.0
     for h in (canonical["sleeves"][canon_key]["holdings"] if canonical else []):
         suma_fondos += h.get("mv_usd") or 0
@@ -196,6 +206,7 @@ def cerrar_sleeve(clave, nombre, archivo, bench_key, bench_nombre, canon_key, an
         "dividendos_netos_usd": ingresos,
         "resultado_usd": round(pnl, 2) if pnl is not None else None,
         "resultado_nota": nota_resultado,
+        "retorno_en_revision": aviso,
         "desde_inicio_del_fondo": desde_inicio,
         "fondos": fondos,
         "control_valor_vs_fondos": {"contra": control_fuente, "suma_fondos_usd": round(suma_fondos, 2), "diferencia_usd": round(dif, 2),

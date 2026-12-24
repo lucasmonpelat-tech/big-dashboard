@@ -1,0 +1,40 @@
+{
+  "_que_es": "Flujo neto de compras y ventas de cada sleeve en 2025, por mes de liquidacion, leido del statement de Pershing 30-Jun a 31-Dic-2025 (12. BIG Pershing.pdf, paginas 10-20) el 24-Dic-2026. Control: ventas suman 13.733.007,32 = total del statement; compras 32.277.865,42 = total del statement (incluye money market, que no es de ningun sleeve). Alternativos suma Carlyle (2.500.000, Ago, fuera de Pershing).",
+  "equity": {
+    "flujo_neto_usd": 5953690.34,
+    "por_mes_usd": {
+      "2025-07": 5962744.99,
+      "2025-08": 766294.46,
+      "2025-09": 1180856.13,
+      "2025-10": 318130.77,
+      "2025-11": -1377467.57,
+      "2025-12": -896868.44
+    },
+    "resultado_usd_criterio_pershing": 475236.49,
+    "retorno_en_revision": "HALLAZGO 24-Dic-2026: el retorno de agosto-2025 de la serie (+6,66%) deja afuera dos compras liquidadas el 04-Ago (Janus 119.030 y CSPX 113.774,84) que no estaban en el valor del 31-Jul. Con los flujos del statement agosto da +3,18% y Equity 2025 +7,31% (no +10,92%). Serie diaria sin corregir hasta OK de Lucas."
+  },
+  "fixed_income": {
+    "flujo_neto_usd": 8379836.53,
+    "por_mes_usd": {
+      "2025-07": 6800376.53,
+      "2025-08": 2934100.0,
+      "2025-09": 979090.0,
+      "2025-10": 426090.0,
+      "2025-11": -499970.0,
+      "2025-12": -2259850.0
+    },
+    "resultado_usd_criterio_pershing": 400291.53
+  },
+  "alternatives": {
+    "flujo_neto_usd": 6728220.87,
+    "por_mes_usd": {
+      "2025-07": 2287589.77,
+      "2025-08": 2599060.78,
+      "2025-09": 2656960.9,
+      "2025-10": -21023.13,
+      "2025-11": -1023832.89,
+      "2025-12": 229465.44
+    },
+    "resultado_usd_criterio_pershing": 183962.16
+  }
+}

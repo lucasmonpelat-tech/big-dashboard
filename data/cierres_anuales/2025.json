@@ -2,7 +2,7 @@
   "anio": 2025,
   "estado": "provisorio",
   "anio_completo": true,
-  "generado": "2026-12-24T17:27:03+00:00",
+  "generado": "2026-12-24T17:30:59+00:00",
   "congelado_el": null,
   "foto_pershing": null,
   "criterios": {
@@ -53,11 +53,19 @@
         "valor_usd": 6428926.83,
         "indice": 110.9227
       },
-      "flujo_neto_usd": null,
-      "flujo_por_mes_usd": {},
+      "flujo_neto_usd": 5953690.34,
+      "flujo_por_mes_usd": {
+        "2025-07": 5962744.99,
+        "2025-08": 766294.46,
+        "2025-09": 1180856.13,
+        "2025-10": 318130.77,
+        "2025-11": -1377467.57,
+        "2025-12": -896868.44
+      },
       "dividendos_netos_usd": 0.0,
-      "resultado_usd": null,
-      "resultado_nota": "Sin dato: los flujos de Oct-Dic de este sleeve no reconcilian (periodo combinado). Pendiente reconstruirlos desde las transacciones de Pershing.",
+      "resultado_usd": 475236.49,
+      "resultado_nota": "Valor de cierre menos flujo neto del statement de Pershing (todas las compras y ventas del anio).",
+      "retorno_en_revision": "HALLAZGO 24-Dic-2026: el retorno de agosto-2025 de la serie (+6,66%) deja afuera dos compras liquidadas el 04-Ago (Janus 119.030 y CSPX 113.774,84) que no estaban en el valor del 31-Jul. Con los flujos del statement agosto da +3,18% y Equity 2025 +7,31% (no +10,92%). Serie diaria sin corregir hasta OK de Lucas.",
       "desde_inicio_del_fondo": true,
       "fondos": [],
       "control_valor_vs_fondos": {
@@ -83,11 +91,19 @@
         "valor_usd": 8780128.06,
         "indice": 104.1878
       },
-      "flujo_neto_usd": null,
-      "flujo_por_mes_usd": {},
+      "flujo_neto_usd": 8379836.53,
+      "flujo_por_mes_usd": {
+        "2025-07": 6800376.53,
+        "2025-08": 2934100.0,
+        "2025-09": 979090.0,
+        "2025-10": 426090.0,
+        "2025-11": -499970.0,
+        "2025-12": -2259850.0
+      },
       "dividendos_netos_usd": 0.0,
-      "resultado_usd": null,
-      "resultado_nota": "Sin dato: los flujos de Oct-Dic de este sleeve no reconcilian (periodo combinado). Pendiente reconstruirlos desde las transacciones de Pershing.",
+      "resultado_usd": 400291.53,
+      "resultado_nota": "Valor de cierre menos flujo neto del statement de Pershing (todas las compras y ventas del anio).",
+      "retorno_en_revision": null,
       "desde_inicio_del_fondo": true,
       "fondos": [],
       "control_valor_vs_fondos": {
@@ -137,9 +153,9 @@
         "valor_usd": 7066628.08,
         "indice": 104.581
       },
-      "flujo_neto_usd": 4440631.1,
+      "flujo_neto_usd": 6728220.87,
       "flujo_por_mes_usd": {
-        "2025-07": 0.0,
+        "2025-07": 2287589.77,
         "2025-08": 2599060.78,
         "2025-09": 2656960.9,
         "2025-10": -21023.13,
@@ -147,8 +163,9 @@
         "2025-12": 229465.44
       },
       "dividendos_netos_usd": 0.0,
-      "resultado_usd": 349433.23,
-      "resultado_nota": "Estimado: el primer mes se calcula como valor de fin de mes x retorno del mes (el capital inicial no figura como flujo).",
+      "resultado_usd": 338407.21,
+      "resultado_nota": "Valor de cierre menos flujo neto del statement de Pershing (todas las compras y ventas del anio).",
+      "retorno_en_revision": null,
       "desde_inicio_del_fondo": true,
       "fondos": [],
       "control_valor_vs_fondos": {
