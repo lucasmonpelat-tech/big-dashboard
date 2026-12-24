@@ -1,0 +1,167 @@
+{
+  "anio": 2025,
+  "estado": "provisorio",
+  "anio_completo": true,
+  "generado": "2026-12-24T17:27:03+00:00",
+  "congelado_el": null,
+  "foto_pershing": null,
+  "criterios": {
+    "retorno": "TWR del sleeve (Modified Dietz mensual encadenado), con dividendos de ETFs netos de la retencion del 15%.",
+    "benchmark": "ETF en retorno total (con dividendos). Equity y Alternativos vs ACWI; Renta Fija vs AGG (IUAG).",
+    "privados": "DEFINITIVO (decision de Lucas, 24-Dic-2026): los alternativos privados se valuan al STATEMENT DEL GESTOR al 31-Dic, que llega cerca de un mes despues. PROVISORIO: valor que llevaba Pershing a la fecha; inicio del anio a valor Pershing / ProCapital (CALP a costo), igual que el NAV de Lynk.",
+    "privados_inicio_del_anio": "Tambien al statement del gestor (decision de Lucas, 24-Dic-2026: 'las dos puntas'). Valores en <anio>_privados_inicio.json; cada sleeve guarda la conciliacion con el criterio Lynk.",
+    "inicio_del_anio": "verificado contra el statement de Pershing del 31-Dic anterior."
+  },
+  "total_fondo": {
+    "nav_inicio": {
+      "fecha": "2025-06-30",
+      "valor": 100
+    },
+    "nav_cierre": {
+      "fecha": "2025-12-31",
+      "valor": 103.781
+    },
+    "retorno_pct": 3.78,
+    "fuente": "NAV oficial de Lynk",
+    "benchmarks": {
+      "60/40 (AOR)": {
+        "retorno_pct": 7.94,
+        "hasta": "2025-12-31",
+        "alpha_bp": -416.2
+      },
+      "40/60 (AOM)": {
+        "retorno_pct": 6.29,
+        "hasta": "2025-12-31",
+        "alpha_bp": -250.5
+      }
+    }
+  },
+  "sleeves": {
+    "equity": {
+      "sleeve": "Equity",
+      "retorno_pct": 10.92,
+      "benchmark": "ACWI",
+      "benchmark_pct": 11.05,
+      "alpha_bp": -12.8,
+      "inicio": {
+        "fecha": "2025-07-01",
+        "valor_usd": 0.0,
+        "indice": 100.0
+      },
+      "cierre": {
+        "fecha": "2025-12-31",
+        "valor_usd": 6428926.83,
+        "indice": 110.9227
+      },
+      "flujo_neto_usd": null,
+      "flujo_por_mes_usd": {},
+      "dividendos_netos_usd": 0.0,
+      "resultado_usd": null,
+      "resultado_nota": "Sin dato: los flujos de Oct-Dic de este sleeve no reconcilian (periodo combinado). Pendiente reconstruirlos desde las transacciones de Pershing.",
+      "desde_inicio_del_fondo": true,
+      "fondos": [],
+      "control_valor_vs_fondos": {
+        "contra": "statement de Pershing del 31-Dic (+ Carlyle y ajuste a statement del gestor)",
+        "suma_fondos_usd": 6428926.83,
+        "diferencia_usd": 0.0,
+        "ok": true
+      }
+    },
+    "fixed_income": {
+      "sleeve": "Renta Fija",
+      "retorno_pct": 4.19,
+      "benchmark": "AGG (IUAG)",
+      "benchmark_pct": 3.39,
+      "alpha_bp": 79.4,
+      "inicio": {
+        "fecha": "2025-07-01",
+        "valor_usd": 0.0,
+        "indice": 100.0
+      },
+      "cierre": {
+        "fecha": "2025-12-31",
+        "valor_usd": 8780128.06,
+        "indice": 104.1878
+      },
+      "flujo_neto_usd": null,
+      "flujo_por_mes_usd": {},
+      "dividendos_netos_usd": 0.0,
+      "resultado_usd": null,
+      "resultado_nota": "Sin dato: los flujos de Oct-Dic de este sleeve no reconcilian (periodo combinado). Pendiente reconstruirlos desde las transacciones de Pershing.",
+      "desde_inicio_del_fondo": true,
+      "fondos": [],
+      "control_valor_vs_fondos": {
+        "contra": "statement de Pershing del 31-Dic (+ Carlyle y ajuste a statement del gestor)",
+        "suma_fondos_usd": 8780128.06,
+        "diferencia_usd": 0.0,
+        "ok": true
+      }
+    },
+    "alternatives": {
+      "sleeve": "Alternativos",
+      "conciliacion_con_lynk": {
+        "retorno_criterio_lynk_pct": 4.58,
+        "resultado_criterio_lynk_usd": 194988.18,
+        "ajuste_cierre_usd": 154445.05,
+        "detalle_cierre": {
+          "CALP": {
+            "pershing_lynk": 2500000.0,
+            "statement": 2634428.67,
+            "fuente": "statement Carlyle AlpInvest 31-Dic-2025"
+          },
+          "HLEND": {
+            "pershing_lynk": 740702.36,
+            "statement": 750536.35,
+            "fuente": "statement iCapital / HPS 31-Dic-2025"
+          },
+          "GCRED": {
+            "pershing_lynk": 490000.0,
+            "statement": 500182.39,
+            "fuente": "statement iCapital / Golub 31-Dic-2025"
+          }
+        },
+        "nota_cierre": "Valor que el gestor ya reconocia al 31-Dic y Pershing/Lynk cargaron despues: pertenece a este anio."
+      },
+      "criterio_privados": "statement del gestor en inicio y cierre",
+      "retorno_pct": 6.92,
+      "benchmark": "ACWI",
+      "benchmark_pct": 11.05,
+      "alpha_bp": -412.8,
+      "inicio": {
+        "fecha": "2025-07-01",
+        "valor_usd": 0.0,
+        "indice": 100.0
+      },
+      "cierre": {
+        "fecha": "2025-12-31",
+        "valor_usd": 7066628.08,
+        "indice": 104.581
+      },
+      "flujo_neto_usd": 4440631.1,
+      "flujo_por_mes_usd": {
+        "2025-07": 0.0,
+        "2025-08": 2599060.78,
+        "2025-09": 2656960.9,
+        "2025-10": -21023.13,
+        "2025-11": -1023832.89,
+        "2025-12": 229465.44
+      },
+      "dividendos_netos_usd": 0.0,
+      "resultado_usd": 349433.23,
+      "resultado_nota": "Estimado: el primer mes se calcula como valor de fin de mes x retorno del mes (el capital inicial no figura como flujo).",
+      "desde_inicio_del_fondo": true,
+      "fondos": [],
+      "control_valor_vs_fondos": {
+        "contra": "statement de Pershing del 31-Dic (+ Carlyle y ajuste a statement del gestor)",
+        "suma_fondos_usd": 7066628.08,
+        "diferencia_usd": 0.0,
+        "ok": true
+      }
+    }
+  },
+  "atribucion": null,
+  "pendientes_para_definitivo": [
+    "OK de Lucas para congelar.",
+    "Dividendos de ETFs cobrados en el anio (statement anual de Pershing): hoy no estan en el retorno."
+  ]
+}

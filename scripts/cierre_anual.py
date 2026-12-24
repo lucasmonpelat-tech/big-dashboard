@@ -86,11 +86,24 @@ def cerrar_sleeve(clave, nombre, archivo, bench_key, bench_nombre, canon_key, an
     ancla_f, fin_f = f"{anio - 1}-12-31", f"{anio}-12-31"
     ini = next((p for p in twr if p["date"] == ancla_f), None)
     fin = _ultimo_hasta(twr, fin_f)
+    desde_inicio = False
+    if not ini and twr and twr[0]["date"][:4] == str(anio):
+        ini, desde_inicio = twr[0], True          # anio en que nacio el fondo: arranca en el primer punto
+        ancla_f = ini["date"]
     if not ini or not fin:
         raise SystemExit(f"{nombre}: falta el punto de inicio ({ancla_f}) o de cierre")
     ret = (fin["index"] / ini["index"] - 1) * 100
     flujo, ingresos, flujo_mes = _flujos_del_anio(twr, anio, fin["date"])
     pnl = fin["mv_usd"] - ini["mv_usd"] - flujo + ingresos
+    nota_resultado = None
+    if desde_inicio:
+        # La serie nace con valor 0 y el capital inicial no figura como flujo: el resultado en USD se
+        # arma con el primer fin de mes (valor x r/(1+r)) + lo ganado desde ahi.
+        m1 = [p for p in twr if p["date"][:7] == ini["date"][:7] and p.get("mv_usd")][-1]
+        r1 = m1["index"] / ini["index"] - 1
+        flujo_resto = flujo - (flujo_mes.get(m1["date"][:7]) or 0)
+        pnl = m1["mv_usd"] * r1 / (1 + r1) + (fin["mv_usd"] - m1["mv_usd"] - flujo_resto + ingresos)
+        nota_resultado = "Estimado: el primer mes se calcula como valor de fin de mes x retorno del mes (el capital inicial no figura como flujo)."
 
     # Privados al STATEMENT DEL GESTOR en las dos puntas (decision de Lucas, 24-Dic-2026).
     # La serie diaria arranca a valor Pershing/Lynk; aca se corrige el INICIO y se recalcula
@@ -118,14 +131,42 @@ def cerrar_sleeve(clave, nombre, archivo, bench_key, bench_nombre, canon_key, an
             ini = dict(ini, mv_usd=ini["mv_usd"] + d0)
             pnl -= d0
 
+    # CIERRE al statement del gestor: lo que Pershing/Lynk tenian atrasado el 31-Dic de ESTE anio
+    # (es el archivo de inicio del anio siguiente). Se recalcula diciembre: r = N/D -> (N+d1)/D.
+    aj1_path = OUT_DIR / f"{anio + 1}_privados_inicio.json"
+    aj1 = (_j(aj1_path).get(clave) if aj1_path.exists() else None) or {}
+    d1 = round(sum(v["statement"] - v["pershing_lynk"] for v in aj1.values()), 2)
+    previos = [p for p in twr if p["date"] < f"{anio}-12-01" and p.get("mv_usd")]
+    if d1 and fin["date"] == fin_f and previos:
+        prev = previos[-1]
+        r_old = fin["index"] / prev["index"] - 1
+        n_ = fin["mv_usd"] - prev["mv_usd"] - (fin.get("flow_in") or 0) + (fin.get("ingresos_netos") or 0)
+        if abs(r_old) > 1e-9:
+            r_new = (n_ + d1) / (n_ / r_old)
+            c = extra.setdefault("conciliacion_con_lynk", {"retorno_criterio_lynk_pct": round(ret, 2),
+                                                           "resultado_criterio_lynk_usd": round(pnl, 2)})
+            c.update({"ajuste_cierre_usd": d1, "detalle_cierre": aj1,
+                      "nota_cierre": "Valor que el gestor ya reconocia al 31-Dic y Pershing/Lynk cargaron despues: pertenece a este anio."})
+            extra["criterio_privados"] = "statement del gestor en inicio y cierre"
+            ret = ((1 + ret / 100) * (1 + r_new) / (1 + r_old) - 1) * 100
+            fin = dict(fin, mv_usd=fin["mv_usd"] + d1)
+            pnl += d1
+
     # benchmark: la serie del propio sleeve (Alternativos usa el ACWI del archivo de Equity)
     bser = (doc.get(bench_key) if bench_key else _j(DATA / "equity_sleeve_real.json")["acwi_index_series"])
-    b0 = next((p for p in bser if p["date"] == ancla_f), None)
+    b0 = next((p for p in bser if p["date"] == ancla_f), None) or (bser[0] if desde_inicio else None)
     b1 = _ultimo_hasta(bser, fin["date"])
     bret = (b1["index"] / b0["index"] - 1) * 100 if b0 and b1 else None
 
+    # Oct-Dic 2025 de Equity y Renta Fija: el retorno se rehizo como un solo periodo (retiro grande
+    # que cruzo el fin de mes) y los flujos guardados en esos puntos NO reconcilian con los valores.
+    # El retorno es bueno; los dolares no se publican hasta reconstruirlos desde las transacciones.
+    if any("combinado" in (p.get("_note") or "") for p in twr if p["date"][:4] == str(anio)):
+        flujo, flujo_mes, pnl = None, {}, None
+        nota_resultado = "Sin dato: los flujos de Oct-Dic de este sleeve no reconcilian (periodo combinado). Pendiente reconstruirlos desde las transacciones de Pershing."
+
     fondos, suma_fondos = [], 0.0
-    for h in canonical["sleeves"][canon_key]["holdings"]:
+    for h in (canonical["sleeves"][canon_key]["holdings"] if canonical else []):
         suma_fondos += h.get("mv_usd") or 0
         fondos.append({
             "ticker": h["ticker"], "nombre": (h.get("name") or "").strip(), "valor_usd": round(h.get("mv_usd") or 0, 2),
@@ -135,6 +176,13 @@ def cerrar_sleeve(clave, nombre, archivo, bench_key, bench_nombre, canon_key, an
         })
     fondos.sort(key=lambda x: -x["valor_usd"])
     dif = fin["mv_usd"] - suma_fondos
+    control_fuente = "suma de fondos en la foto de Pershing"
+    ctl_path = OUT_DIR / f"{anio}_control_statement.json"
+    if not canonical and ctl_path.exists():
+        ct = _j(ctl_path)[clave]
+        suma_fondos = ct["statement_pershing_usd"] + ct.get("fuera_de_pershing_usd", 0) + d1
+        dif = fin["mv_usd"] - suma_fondos
+        control_fuente = "statement de Pershing del 31-Dic (+ Carlyle y ajuste a statement del gestor)"
     return {
         "sleeve": nombre, **extra,
         "retorno_pct": round(ret, 2),
@@ -146,9 +194,11 @@ def cerrar_sleeve(clave, nombre, archivo, bench_key, bench_nombre, canon_key, an
         "flujo_neto_usd": flujo,
         "flujo_por_mes_usd": flujo_mes,
         "dividendos_netos_usd": ingresos,
-        "resultado_usd": round(pnl, 2),
+        "resultado_usd": round(pnl, 2) if pnl is not None else None,
+        "resultado_nota": nota_resultado,
+        "desde_inicio_del_fondo": desde_inicio,
         "fondos": fondos,
-        "control_valor_vs_fondos": {"suma_fondos_usd": round(suma_fondos, 2), "diferencia_usd": round(dif, 2),
+        "control_valor_vs_fondos": {"contra": control_fuente, "suma_fondos_usd": round(suma_fondos, 2), "diferencia_usd": round(dif, 2),
                                     "ok": abs(dif) <= max(1.0, 0.0005 * fin["mv_usd"])},
     }
 
@@ -157,12 +207,13 @@ def cerrar_total(anio):
     ser = _j(DATA / "lynk_nav_series.json")
     nav = ser.get("navSeries") or ser.get("series")
     ancla_f, fin_f = f"{anio - 1}-12-31", f"{anio}-12-31"
-    n0, n1 = _ultimo_hasta(nav, ancla_f), _ultimo_hasta(nav, fin_f)
+    n0, n1 = _ultimo_hasta(nav, ancla_f) or nav[0], _ultimo_hasta(nav, fin_f)
+    ancla_f = max(ancla_f, n0["date"])
     out = {"nav_inicio": {"fecha": n0["date"], "valor": n0["value"]}, "nav_cierre": {"fecha": n1["date"], "valor": n1["value"]},
            "retorno_pct": round((n1["value"] / n0["value"] - 1) * 100, 2), "fuente": "NAV oficial de Lynk", "benchmarks": {}}
     for nombre, archivo in (("60/40 (AOR)", "bmk_6040.json"), ("40/60 (AOM)", "bmk_4060.json")):
         s = _j(DATA / archivo)["series"]
-        b0, b1 = _ultimo_hasta(s, ancla_f), _ultimo_hasta(s, n1["date"])
+        b0, b1 = _ultimo_hasta(s, ancla_f) or s[0], _ultimo_hasta(s, n1["date"])
         r = (b1["value"] / b0["value"] - 1) * 100
         out["benchmarks"][nombre] = {"retorno_pct": round(r, 2), "hasta": b1["date"],
                                      "alpha_bp": round((out["retorno_pct"] - r) * 100, 1)}
@@ -206,12 +257,14 @@ def generar(anio: int, congelar: bool):
 
     dirs = sorted(d for d in (DATA / "canonical").iterdir()
                   if d.is_dir() and (d / "holdings_returns.json").exists() and d.name <= f"{a.anio + 1}-01-15")
-    canon_dir = dirs[-1]
-    canonical = _j(canon_dir / "holdings_returns.json")
+    canon_dir = dirs[-1] if dirs else None
+    canonical = _j(canon_dir / "holdings_returns.json") if canon_dir else None
 
     sleeves = {c: cerrar_sleeve(c, n, f, bk, bn, ck, a.anio, canonical) for c, n, f, bk, bn, ck in SLEEVES}
     total = cerrar_total(a.anio)
     try:
+        if a.anio != datetime.now(timezone.utc).year:
+            raise KeyError("la atribucion guardada es solo del anio en curso")
         at = _j(DATA / "attribution_ytd.json")["alpha_attribution"]
         comp = {x["name"]: x for x in at.get("components", [])}
         atrib = {"ytd_lynk_pct": at.get("big_ytd"),
@@ -233,7 +286,7 @@ def generar(anio: int, congelar: bool):
         "anio_completo": anio_completo,
         "generado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "congelado_el": datetime.now(timezone.utc).date().isoformat() if a.congelar else None,
-        "foto_pershing": canon_dir.name,
+        "foto_pershing": canon_dir.name if canon_dir else None,
         "criterios": {
             "retorno": "TWR del sleeve (Modified Dietz mensual encadenado), con dividendos de ETFs netos de la retencion del 15%.",
             "benchmark": "ETF en retorno total (con dividendos). Equity y Alternativos vs ACWI; Renta Fija vs AGG (IUAG).",
@@ -248,6 +301,9 @@ def generar(anio: int, congelar: bool):
         "sleeves": sleeves,
         "atribucion": atrib,
         "pendientes_para_definitivo": [] if a.congelar else [
+            "OK de Lucas para congelar.",
+            "Dividendos de ETFs cobrados en el anio (statement anual de Pershing): hoy no estan en el retorno.",
+        ] if canonical is None else [
             "Statement de Pershing de diciembre: verificar el valor de cierre de cada sleeve al centavo.",
             "Statements de los gestores de alternativos al 31-Dic (Carlyle, iCapital HPS y Golub, Hamilton Lane, Franklin, Barings).",
             "Dividendos de ETFs cobrados antes del 17-Jul (statement anual de Pershing).",
@@ -261,7 +317,8 @@ def generar(anio: int, congelar: bool):
     print(f"  {'sleeve':13s} {'retorno':>8} {'bench':>8} {'alpha':>9} {'inicio USD':>13} {'flujo USD':>12} {'divid.':>9} {'cierre USD':>13} {'resultado':>11}  control")
     for s in sleeves.values():
         print(f"  {s['sleeve']:13s} {s['retorno_pct']:>+7.2f}% {s['benchmark_pct']:>+7.2f}% {s['alpha_bp']:>+7.0f}bp {s['inicio']['valor_usd']:>13,.0f} "
-              f"{s['flujo_neto_usd']:>12,.0f} {s['dividendos_netos_usd']:>9,.0f} {s['cierre']['valor_usd']:>13,.0f} {s['resultado_usd']:>11,.0f}  "
+              f"{(s['flujo_neto_usd'] or 0):>12,.0f} {s['dividendos_netos_usd']:>9,.0f} {s['cierre']['valor_usd']:>13,.0f} "
+              f"{(format(s['resultado_usd'], '>11,.0f') if s['resultado_usd'] is not None else '   sin dato')}  "
               f"{'OK' if s['control_valor_vs_fondos']['ok'] else 'DIF ' + format(s['control_valor_vs_fondos']['diferencia_usd'], ',.0f')}")
     if atrib:
         print(f"  Atribucion: calculo propio neto {atrib['calculo_propio_neto_pct']}% vs Lynk {atrib['ytd_lynk_pct']}% (residuo {atrib['residuo_pp']} pp)")
