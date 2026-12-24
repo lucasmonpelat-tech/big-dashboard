@@ -1,6 +1,6 @@
 {
   "_description": "NAV T-1 (aprox) de cada UCITS/ETF-DE del equity sleeve, desde el precio oficial de Pershing (custodio) via NetX360. Reemplaza el scrape de baha.com (nunca funciono en CI, ver git history pre-2026-07-28).",
-  "refreshedAt": "2026-12-24T13:13:21.620438",
+  "refreshedAt": "2026-12-24T11:52:25.380696",
   "source": "Pershing/NetX360 via canonical/2026-12-24/positions.json (sync_ucits_nav_from_pershing.py)",
   "snapshot_date": "2026-12-24",
   "navs": {
@@ -12,7 +12,7 @@
       "name": "NB Global Equity Megatrends I USD",
       "price_date": "2026-12-22",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620323"
+      "scrapedAt": "2026-12-24T11:52:25.380398"
     },
     "LU1985812756": {
       "ticker": "MFSCV",
@@ -22,7 +22,7 @@
       "name": "MFS Meridian Contrarian Value I1 USD",
       "price_date": "2026-12-23",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620344"
+      "scrapedAt": "2026-12-24T11:52:25.380475"
     },
     "IE00B6YCBF59": {
       "ticker": "THOR",
@@ -32,7 +32,7 @@
       "name": "Thornburg Equity Income Builder I Acc USD",
       "price_date": "2026-12-22",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620355"
+      "scrapedAt": "2026-12-24T11:52:25.380503"
     },
     "IE00B5BMR087": {
       "ticker": "CSPX",
@@ -42,7 +42,7 @@
       "name": "iShares Core S&P 500 UCITS ETF",
       "price_date": "2026-12-23",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620362"
+      "scrapedAt": "2026-12-24T11:52:25.380520"
     },
     "US37950E2596": {
       "ticker": "ARGT",
@@ -52,7 +52,7 @@
       "name": "Global X MSCI Argentina ETF",
       "price_date": "2026-12-23",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620367"
+      "scrapedAt": "2026-12-24T11:52:25.380530"
     },
     "US4642873909": {
       "ticker": "ILF",
@@ -62,7 +62,7 @@
       "name": "iShares Latin America 40 ETF",
       "price_date": "2026-12-23",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620371"
+      "scrapedAt": "2026-12-24T11:52:25.380540"
     },
     "US46434G8226": {
       "ticker": "EWJ",
@@ -72,7 +72,37 @@
       "name": "iShares MSCI Japan ETF",
       "price_date": "2026-12-23",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620375"
+      "scrapedAt": "2026-12-24T11:52:25.380549"
+    },
+    "US09290C1036": {
+      "ticker": "DYNF",
+      "nav": 65.21,
+      "currency": "USD",
+      "baha_fund_id": null,
+      "name": "iShares U.S. Equity Factor Rotation Active ETF",
+      "price_date": "2026-12-23",
+      "source": "pershing_netx360",
+      "scrapedAt": "2026-12-24T11:52:25.380557"
+    },
+    "US53656G4982": {
+      "ticker": "MAGS",
+      "nav": 67.43,
+      "currency": "USD",
+      "baha_fund_id": null,
+      "name": "Roundhill Magnificent Seven ETF",
+      "price_date": "2026-12-23",
+      "source": "pershing_netx360",
+      "scrapedAt": "2026-12-24T11:52:25.380566"
+    },
+    "US46434G7640": {
+      "ticker": "EMXC",
+      "nav": 82.92,
+      "currency": "USD",
+      "baha_fund_id": null,
+      "name": "iShares MSCI Emerging Markets ex China ETF",
+      "price_date": "2026-12-23",
+      "source": "pershing_netx360",
+      "scrapedAt": "2026-12-24T11:52:25.380574"
     },
     "IE000OE87WX6": {
       "ticker": "MANIG",
@@ -82,7 +112,7 @@
       "name": "Man GLG Global Investment Grade Opportunities IVY USD",
       "price_date": "2026-12-22",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620379"
+      "scrapedAt": "2026-12-24T11:52:25.380582"
     },
     "IE00B87KCF77": {
       "ticker": "PIMCO-INC",
@@ -92,7 +122,7 @@
       "name": "PIMCO GIS Income Fund Inst Acc USD",
       "price_date": "2026-12-23",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620384"
+      "scrapedAt": "2026-12-24T11:52:25.380592"
     },
     "IE00BDT57R20": {
       "ticker": "PIMCO-LD",
@@ -102,7 +132,7 @@
       "name": "PIMCO GIS Low Duration Income Inst Acc USD",
       "price_date": "2026-12-23",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620391"
+      "scrapedAt": "2026-12-24T11:52:25.380601"
     },
     "LU2049315265": {
       "ticker": "SGCB",
@@ -112,7 +142,7 @@
       "name": "Schroder GAIA Cat Bond C Acc USD",
       "price_date": "2026-12-18",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620396"
+      "scrapedAt": "2026-12-24T11:52:25.380612"
     },
     "IE00089T5MA6": {
       "ticker": "MANEM",
@@ -122,7 +152,7 @@
       "name": "Man EM Corporate Credit Alternative IV USD",
       "price_date": "2026-12-22",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620404"
+      "scrapedAt": "2026-12-24T11:52:25.380624"
     },
     "IE00BF4NG566": {
       "ticker": "NBCLO",
@@ -132,7 +162,7 @@
       "name": "Neuberger Berman CLO Income Fund I Acc USD",
       "price_date": "2026-12-22",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620408"
+      "scrapedAt": "2026-12-24T11:52:25.380639"
     },
     "LU2631835845": {
       "ticker": "MSEMD",
@@ -142,7 +172,7 @@
       "name": "Morgan Stanley INVF Emerging Markets Debt Opportunities I USD",
       "price_date": "2026-12-23",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620413"
+      "scrapedAt": "2026-12-24T11:52:25.380648"
     },
     "IE00B6WYL972": {
       "ticker": "GAMCB",
@@ -152,7 +182,7 @@
       "name": "GAM Swiss Re Cat Bond Institutional USD Acc",
       "price_date": "2026-12-22",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620417"
+      "scrapedAt": "2026-12-24T11:52:25.380656"
     },
     "XS2324777171": {
       "ticker": "TGF",
@@ -162,7 +192,7 @@
       "name": "LFEEDER DAC EMTN (Tenac)",
       "price_date": "2026-12-22",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620421"
+      "scrapedAt": "2026-12-24T11:52:25.380666"
     },
     "US46438F1012": {
       "ticker": "IBIT",
@@ -172,7 +202,7 @@
       "name": "iShares Bitcoin Trust",
       "price_date": "2026-12-23",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620428"
+      "scrapedAt": "2026-12-24T11:52:25.380675"
     },
     "US78463V1070": {
       "ticker": "GLD",
@@ -182,7 +212,7 @@
       "name": "SPDR Gold Trust",
       "price_date": "2026-12-23",
       "source": "pershing_netx360",
-      "scrapedAt": "2026-12-24T13:13:21.620432"
+      "scrapedAt": "2026-12-24T11:52:25.380683"
     }
   }
 }

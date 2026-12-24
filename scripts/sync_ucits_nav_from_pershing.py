@@ -76,6 +76,14 @@ INSTRUMENTS = {
     # 2026-12-03: EWJ (reemplaza a HEWJ desde el 02-Dec). Sin precio aca, refresh_equity_daily lo
     # omitia del MV pero SI contaba la compra como flujo: el Equity sleeve caia -2,9% falso.
     "US46434G8226": {"ticker": "EWJ",  "name": "iShares MSCI Japan ETF"},
+    # 2026-12-24 (OK de Lucas): DYNF, MAGS y EMXC eran los unicos ETFs del sleeve Equity que
+    # seguian tomando el precio SOLO de Yahoo (live_prices.json). El 22-Dic-2026 Yahoo no
+    # publico ese cierre para ningun ETF y el 23-Dic el sleeve los valuo con el precio del
+    # 21, cuando Pershing ya tenia el del 22 (64,60 / 67,09 / 82,60). Ahora salen de Pershing
+    # como el resto ("con que agarre lo ultimo que tiene Pershing"); Yahoo queda de respaldo.
+    "US09290C1036": {"ticker": "DYNF", "name": "iShares U.S. Equity Factor Rotation Active ETF"},
+    "US53656G4982": {"ticker": "MAGS", "name": "Roundhill Magnificent Seven ETF"},
+    "US46434G7640": {"ticker": "EMXC", "name": "iShares MSCI Emerging Markets ex China ETF"},
     # FI open-end funds (2026-07-28): mismo problema que las UCITS de arriba --
     # fi_fund_nav.json (baha) nunca trajo nada ("navs": {} desde siempre). NO se
     # incluyen aca TGF/BPCC (bonos, precio per-100-face, ya resueltos via
