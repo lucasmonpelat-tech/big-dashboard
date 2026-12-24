@@ -451,6 +451,13 @@ jobs:
               --archivo data/acwi_overlap.json
           fi
 
+      # Cierre anual por sleeve (2026-12-24, pedido de Lucas). Mantiene al dia la foto PROVISORIA
+      # del anio en curso en data/cierres_anuales/<anio>.json (y, hasta marzo, la del anio
+      # anterior si todavia no se congelo). Un anio congelado (--congelar, a mano) no se toca.
+      - name: Cierre anual provisorio por sleeve
+        continue-on-error: true
+        run: python scripts/cierre_anual.py --auto
+
       - name: Commit and push data/ if changed
         id: commit
         run: |

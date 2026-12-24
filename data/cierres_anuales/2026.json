@@ -1,0 +1,540 @@
+{
+  "anio": 2026,
+  "estado": "provisorio",
+  "anio_completo": false,
+  "generado": "2026-12-24T16:20:45+00:00",
+  "congelado_el": null,
+  "foto_pershing": "2026-12-24",
+  "criterios": {
+    "retorno": "TWR del sleeve (Modified Dietz mensual encadenado), con dividendos de ETFs netos de la retencion del 15%.",
+    "benchmark": "ETF en retorno total (con dividendos). Equity y Alternativos vs ACWI; Renta Fija vs AGG (IUAG).",
+    "privados": "valor que llevaba Pershing a cada fecha; CALP al valor de ProCapital/Lynk en el inicio del anio y al statement de Carlyle despues.",
+    "inicio_del_anio": "verificado contra el statement de Pershing del 31-Dic anterior."
+  },
+  "total_fondo": {
+    "nav_inicio": {
+      "fecha": "2025-12-31",
+      "valor": 103.781
+    },
+    "nav_cierre": {
+      "fecha": "2026-12-23",
+      "valor": 104.28404700850405
+    },
+    "retorno_pct": 0.48,
+    "fuente": "NAV oficial de Lynk",
+    "benchmarks": {
+      "60/40 (AOR)": {
+        "retorno_pct": 4.86,
+        "hasta": "2026-12-23",
+        "alpha_bp": -437.7
+      },
+      "40/60 (AOM)": {
+        "retorno_pct": 3.17,
+        "hasta": "2026-12-23",
+        "alpha_bp": -268.9
+      }
+    }
+  },
+  "sleeves": {
+    "equity": {
+      "sleeve": "Equity",
+      "retorno_pct": 4.67,
+      "benchmark": "ACWI",
+      "benchmark_pct": 7.98,
+      "alpha_bp": -330.8,
+      "inicio": {
+        "fecha": "2025-12-31",
+        "valor_usd": 6428926.83,
+        "indice": 110.9227
+      },
+      "cierre": {
+        "fecha": "2026-12-24",
+        "valor_usd": 8651407.65,
+        "indice": 116.1028
+      },
+      "flujo_neto_usd": 1891548.08,
+      "flujo_por_mes_usd": {
+        "2026-01": 143653.0,
+        "2026-02": 687993.14,
+        "2026-03": 24873.96,
+        "2026-04": 358151.8,
+        "2026-05": 144030.0,
+        "2026-06": 0.0,
+        "2026-07": 399787.94,
+        "2026-08": -113097.03,
+        "2026-09": 0.0,
+        "2026-10": -11632.92,
+        "2026-11": 192070.95,
+        "2026-12": 65717.24
+      },
+      "dividendos_netos_usd": 25808.65,
+      "resultado_usd": 356741.39,
+      "fondos": [
+        {
+          "ticker": "CSPX",
+          "nombre": "ISHARES VII PLC CORE S&P 500 UCITS ETF ISIN#IE00B5BMR087",
+          "valor_usd": 1660290.72,
+          "costo_usd": 1527005.07,
+          "retorno_desde_compra_pct": 9.67,
+          "ytd_pct": 7.36,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-23",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2025-07-03"
+        },
+        {
+          "ticker": "NBGMT",
+          "nombre": "NEUBERGER GLOBAL EQUITY MEGATRENDS FUND CLASS I (ACC)(USD)",
+          "valor_usd": 1536029.41,
+          "costo_usd": 1302618.18,
+          "retorno_desde_compra_pct": 17.92,
+          "ytd_pct": 14.4,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-22",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2025-07-07"
+        },
+        {
+          "ticker": "DYNF",
+          "nombre": "BLACKROCK ETF TR ISHARES U S EQUITY FACTOR ROTATION ACTIVE E",
+          "valor_usd": 1474724.15,
+          "costo_usd": 1524980.92,
+          "retorno_desde_compra_pct": -3.12,
+          "ytd_pct": 7.43,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-23",
+          "dividendos_netos_usd": 2680.15,
+          "primera_compra": "2026-10-02"
+        },
+        {
+          "ticker": "MFSCV",
+          "nombre": "MFS MERIDIAN CONTRARIAN VALUE FUND CLASS I1 (USD)",
+          "valor_usd": 1290936.52,
+          "costo_usd": 1013561.84,
+          "retorno_desde_compra_pct": 27.37,
+          "ytd_pct": 19.44,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-23",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2025-07-07"
+        },
+        {
+          "ticker": "THOR",
+          "nombre": "THORNBURG INVESTMENT INCOME BUILDER FUND CLASS I (UNHDG)(ACC",
+          "valor_usd": 833698.32,
+          "costo_usd": 810060.0,
+          "retorno_desde_compra_pct": 2.92,
+          "ytd_pct": 19.17,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-22",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-04-20"
+        },
+        {
+          "ticker": "EMXC",
+          "nombre": "ISHARES INC MSCI EMERGING MKTS EX CHINA ETF",
+          "valor_usd": 536243.64,
+          "costo_usd": 546872.65,
+          "retorno_desde_compra_pct": -0.88,
+          "ytd_pct": -0.88,
+          "ytd_metodo": "Pershing UGL (MV vs costo, NO es YTD de calendario)",
+          "ytd_al": null,
+          "dividendos_netos_usd": 5801.33,
+          "primera_compra": "2026-11-05"
+        },
+        {
+          "ticker": "MAGS",
+          "nombre": "LISTED FDS TR ROUNDHILL MAGNIFICENT SEVEN ETF",
+          "valor_usd": 442745.38,
+          "costo_usd": 440152.75,
+          "retorno_desde_compra_pct": 0.59,
+          "ytd_pct": 2.23,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-23",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-07-02"
+        },
+        {
+          "ticker": "ARGT",
+          "nombre": "GLOBAL X FDS MSCI ARGENTINA ETF",
+          "valor_usd": 343432.11,
+          "costo_usd": 427677.74,
+          "retorno_desde_compra_pct": -19.7,
+          "ytd_pct": -19.38,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-23",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-01-09"
+        },
+        {
+          "ticker": "EWJ",
+          "nombre": "ISHARES INC MSCI JAPAN ETF NEW",
+          "valor_usd": 334564.16,
+          "costo_usd": 333929.04,
+          "retorno_desde_compra_pct": 0.43,
+          "ytd_pct": 12.15,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-23",
+          "dividendos_netos_usd": 807.52,
+          "primera_compra": "2026-12-02"
+        },
+        {
+          "ticker": "ILF",
+          "nombre": "ISHARES TR LATIN AMER 40 ETF",
+          "valor_usd": 198743.27,
+          "costo_usd": 244772.9,
+          "retorno_desde_compra_pct": -17.26,
+          "ytd_pct": 1.04,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-23",
+          "dividendos_netos_usd": 3782.67,
+          "primera_compra": "2026-02-03"
+        }
+      ],
+      "control_valor_vs_fondos": {
+        "suma_fondos_usd": 8651407.68,
+        "diferencia_usd": -0.03,
+        "ok": true
+      }
+    },
+    "fixed_income": {
+      "sleeve": "Renta Fija",
+      "retorno_pct": 0.95,
+      "benchmark": "AGG (IUAG)",
+      "benchmark_pct": -1.1,
+      "alpha_bp": 205.5,
+      "inicio": {
+        "fecha": "2025-12-31",
+        "valor_usd": 8780128.06,
+        "indice": 104.1878
+      },
+      "cierre": {
+        "fecha": "2026-12-24",
+        "valor_usd": 11279294.57,
+        "indice": 105.1801
+      },
+      "flujo_neto_usd": 2410258.95,
+      "flujo_por_mes_usd": {
+        "2026-01": 282120.0,
+        "2026-02": 586270.38,
+        "2026-03": 0.0,
+        "2026-04": 658026.8,
+        "2026-05": 20030.0,
+        "2026-06": 0.0,
+        "2026-07": 500095.96,
+        "2026-08": 60.0,
+        "2026-09": 400030.04,
+        "2026-10": 350000.06,
+        "2026-11": -386374.29,
+        "2026-12": 0.0
+      },
+      "dividendos_netos_usd": 0.0,
+      "resultado_usd": 88907.56,
+      "fondos": [
+        {
+          "ticker": "PIMCO-INC",
+          "nombre": "PIMCO INCOME FUND INSTITUTIONAL CLASS (ACC)(USD)",
+          "valor_usd": 4694930.11,
+          "costo_usd": 4694047.88,
+          "retorno_desde_compra_pct": 0.02,
+          "ytd_pct": -0.55,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-21",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-07-07"
+        },
+        {
+          "ticker": "MANIG",
+          "nombre": "MAN GLG GLOBAL INVESTMENT GRADE OPPORTUNITIES FUND CLASS IVY",
+          "valor_usd": 2062892.5,
+          "costo_usd": 1993370.62,
+          "retorno_desde_compra_pct": 3.49,
+          "ytd_pct": 1.22,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-22",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2025-07-07"
+        },
+        {
+          "ticker": "PIMCO-LD",
+          "nombre": "PIMCO LOW DURATION INCOME FUND INSTITUTIONAL CLASS (ACC)(USD",
+          "valor_usd": 1245821.35,
+          "costo_usd": 1230169.87,
+          "retorno_desde_compra_pct": 1.27,
+          "ytd_pct": 1.96,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-21",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-01-30"
+        },
+        {
+          "ticker": "TGF",
+          "nombre": "LFEEDER DAC EURO MEDIUM TERM NOTE ISIN#XS2324777171 VARIABL",
+          "valor_usd": 775311.47,
+          "costo_usd": 764206.53,
+          "retorno_desde_compra_pct": 1.45,
+          "ytd_pct": -2.95,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-11",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2025-07-16"
+        },
+        {
+          "ticker": "SGCB",
+          "nombre": "SCHRODER GAIA CATASTROPHE BOND FUND CLASS C (ACC)(USD) ISIN",
+          "valor_usd": 609923.24,
+          "costo_usd": 570002.76,
+          "retorno_desde_compra_pct": 7.0,
+          "ytd_pct": 8.87,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-18",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-04-13"
+        },
+        {
+          "ticker": "MSEMD",
+          "nombre": "MORGAN STANLEY INVST EMERGING MARKETS DEBT OPPORTUNITIES FUN",
+          "valor_usd": 569199.73,
+          "costo_usd": 575030.0,
+          "retorno_desde_compra_pct": -1.01,
+          "ytd_pct": -1.01,
+          "ytd_metodo": "Pershing UGL (MV vs costo, NO es YTD de calendario)",
+          "ytd_al": null,
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-11-13"
+        },
+        {
+          "ticker": "GAMCB",
+          "nombre": "GAM SWISS RE CAT BOND FUND INSTITUTIONAL CLASS (ACC)(USD) IS",
+          "valor_usd": 560810.45,
+          "costo_usd": 550000.1,
+          "retorno_desde_compra_pct": 1.97,
+          "ytd_pct": 9.27,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-22",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-09-11"
+        },
+        {
+          "ticker": "MANEM",
+          "nombre": "MAN EMERGING MARKETS CORPORATE CREDIT ALTERNATIVE FUND CLASS",
+          "valor_usd": 460405.93,
+          "costo_usd": 470090.0,
+          "retorno_desde_compra_pct": -2.06,
+          "ytd_pct": 4.48,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-22",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-05-13"
+        },
+        {
+          "ticker": "NBCLO",
+          "nombre": "NEUBERGER CLO INCOME FUND CLASS I (ACC)(USD) ISIN IE00BF4NG5",
+          "valor_usd": 299999.99,
+          "costo_usd": 299999.99,
+          "retorno_desde_compra_pct": 0.0,
+          "ytd_pct": 0.0,
+          "ytd_metodo": "Pershing UGL (MV vs costo, NO es YTD de calendario)",
+          "ytd_al": null,
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-11-20"
+        }
+      ],
+      "control_valor_vs_fondos": {
+        "suma_fondos_usd": 11279294.77,
+        "diferencia_usd": -0.2,
+        "ok": true
+      }
+    },
+    "alternatives": {
+      "sleeve": "Alternativos",
+      "retorno_pct": 1.87,
+      "benchmark": "ACWI",
+      "benchmark_pct": 7.98,
+      "alpha_bp": -611.1,
+      "inicio": {
+        "fecha": "2025-12-31",
+        "valor_usd": 6912183.03,
+        "indice": 104.581
+      },
+      "cierre": {
+        "fecha": "2026-12-24",
+        "valor_usd": 8447556.91,
+        "indice": 106.5335
+      },
+      "flujo_neto_usd": 1423360.27,
+      "flujo_por_mes_usd": {
+        "2026-01": 0.0,
+        "2026-02": -41845.59,
+        "2026-03": 0.0,
+        "2026-04": 0.0,
+        "2026-05": 137698.7,
+        "2026-06": 589312.88,
+        "2026-07": 178608.35,
+        "2026-08": 365772.66,
+        "2026-09": 30134.04,
+        "2026-10": 99295.46,
+        "2026-11": -40471.31,
+        "2026-12": 104855.08
+      },
+      "dividendos_netos_usd": 0.0,
+      "resultado_usd": 112013.61,
+      "fondos": [
+        {
+          "ticker": "CALP",
+          "nombre": "Carlyle AlpInvest PM Sub-Fund - I - Class B1",
+          "valor_usd": 2830470.49,
+          "costo_usd": 2500000.0,
+          "retorno_desde_compra_pct": 13.22,
+          "ytd_pct": 7.44,
+          "ytd_metodo": "statement del gestor",
+          "ytd_al": "2026-11-30",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2025-08-29"
+        },
+        {
+          "ticker": "HLGPI",
+          "nombre": "HAMILTON LANE GLOBAL PRIVATE INFRASTRUCTURE FUND CLASS I (AC",
+          "valor_usd": 1510410.74,
+          "costo_usd": 1400000.29,
+          "retorno_desde_compra_pct": 7.89,
+          "ytd_pct": 16.09,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-11-30",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-05-27"
+        },
+        {
+          "ticker": "HLEND",
+          "nombre": "ICAPITAL HPS CORPORATE LENDING OFFSHORE ACCESS FUND SP1",
+          "valor_usd": 783268.95,
+          "costo_usd": 735050.0,
+          "retorno_desde_compra_pct": 6.56,
+          "ytd_pct": 4.36,
+          "ytd_metodo": "valor Pershing vs valor 31-Dic (statement)",
+          "ytd_al": "2026-12-24",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2025-09-22"
+        },
+        {
+          "ticker": "GLD",
+          "nombre": "SPDR GOLD TR GOLD SHS",
+          "valor_usd": 685811.7,
+          "costo_usd": 679720.91,
+          "retorno_desde_compra_pct": 0.9,
+          "ytd_pct": -16.4,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-23",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2025-07-02"
+        },
+        {
+          "ticker": "FLEX",
+          "nombre": "FRANKLIN LEXINGTON PE SECONDARIES FUND CLASS I (ACC)(USD) IS",
+          "valor_usd": 671395.25,
+          "costo_usd": 629999.97,
+          "retorno_desde_compra_pct": 6.57,
+          "ytd_pct": 11.13,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-10-31",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-05-07"
+        },
+        {
+          "ticker": "IBIT",
+          "nombre": "ISHARES BITCOIN TR ETF SHS BEN INT",
+          "valor_usd": 647734.29,
+          "costo_usd": 1124678.91,
+          "retorno_desde_compra_pct": -42.41,
+          "ytd_pct": -46.28,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-23",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2025-07-02"
+        },
+        {
+          "ticker": "BPCC",
+          "nombre": "PM ALPHA DAC BARINGS BPCC ETN I ACC MEDIUM TERM NOTES VARIAB",
+          "valor_usd": 618233.55,
+          "costo_usd": 554506.45,
+          "retorno_desde_compra_pct": 11.49,
+          "ytd_pct": 6.33,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-11-30",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2025-07-25"
+        },
+        {
+          "ticker": "GCRED",
+          "nombre": "GOLUB CAPITAL PRIVATE CREDIT ICAPITAL OFFSHORE ACCESS FUND S",
+          "valor_usd": 514692.68,
+          "costo_usd": 490050.0,
+          "retorno_desde_compra_pct": 5.03,
+          "ytd_pct": 2.9,
+          "ytd_metodo": "valor Pershing vs valor 31-Dic (statement)",
+          "ytd_al": "2026-12-15",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2025-09-22"
+        },
+        {
+          "ticker": "NBCOM",
+          "nombre": "NEUBERGER COMMODITIES FUND CLASS I (ACC)(USD)",
+          "valor_usd": 93119.97,
+          "costo_usd": 95030.0,
+          "retorno_desde_compra_pct": -2.01,
+          "ytd_pct": -2.01,
+          "ytd_metodo": "Pershing UGL (MV vs costo, NO es YTD de calendario)",
+          "ytd_al": null,
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-12-02"
+        },
+        {
+          "ticker": "CPER",
+          "nombre": "UNITED STS COMMODITY INDEX FDS TR COM UNIT REPSTG U S COPPER",
+          "valor_usd": 82463.36,
+          "costo_usd": 99303.2,
+          "retorno_desde_compra_pct": -16.96,
+          "ytd_pct": -6.69,
+          "ytd_metodo": "precio vs anchor 31-Dic",
+          "ytd_al": "2026-12-23",
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-10-02"
+        },
+        {
+          "ticker": "JGEAR",
+          "nombre": "JUPITER MERIAN GLOBAL EQUITY ABSOLUTE RETURN FUND CLASS I (A",
+          "valor_usd": 9955.93,
+          "costo_usd": 10030.0,
+          "retorno_desde_compra_pct": -0.74,
+          "ytd_pct": -0.74,
+          "ytd_metodo": "Pershing UGL (MV vs costo, NO es YTD de calendario)",
+          "ytd_al": null,
+          "dividendos_netos_usd": null,
+          "primera_compra": "2026-12-17"
+        }
+      ],
+      "control_valor_vs_fondos": {
+        "suma_fondos_usd": 8447556.91,
+        "diferencia_usd": 0.0,
+        "ok": true
+      }
+    }
+  },
+  "atribucion": {
+    "ytd_lynk_pct": 0.49,
+    "calculo_propio_neto_pct": 0.589,
+    "residuo_pp": 0.099,
+    "aportes_pp": {
+      "Equity": 1.421,
+      "Fixed Income": 0.378,
+      "Alternatives": 0.555,
+      "Mgmt Fee": -1.765
+    }
+  },
+  "pendientes_para_definitivo": [
+    "Statement de Pershing de diciembre: verificar el valor de cierre de cada sleeve al centavo.",
+    "Statements de los gestores de alternativos al 31-Dic (Carlyle, iCapital HPS y Golub, Hamilton Lane, Franklin, Barings).",
+    "Dividendos de ETFs cobrados antes del 17-Jul (statement anual de Pershing).",
+    "Correr scripts/reparar_escala_bench.py (benchmarks en una sola escala)."
+  ]
+}
