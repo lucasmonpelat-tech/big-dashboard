@@ -92,6 +92,32 @@ def cerrar_sleeve(clave, nombre, archivo, bench_key, bench_nombre, canon_key, an
     flujo, ingresos, flujo_mes = _flujos_del_anio(twr, anio, fin["date"])
     pnl = fin["mv_usd"] - ini["mv_usd"] - flujo + ingresos
 
+    # Privados al STATEMENT DEL GESTOR en las dos puntas (decision de Lucas, 24-Dic-2026).
+    # La serie diaria arranca a valor Pershing/Lynk; aca se corrige el INICIO y se recalcula
+    # enero (Modified Dietz: r = N/D -> (N-d0)/(D+d0)); el resto del anio encadena igual.
+    extra = {}
+    aj_path = OUT_DIR / f"{anio}_privados_inicio.json"
+    aj = (_j(aj_path).get(clave) if aj_path.exists() else None) or {}
+    d0 = round(sum(v["statement"] - v["pershing_lynk"] for v in aj.values()), 2)
+    ene = [p for p in twr if p["date"].startswith(f"{anio}-01")]
+    if d0 and ene:
+        ene = ene[-1]
+        r_old = ene["index"] / ini["index"] - 1
+        n_ = ene["mv_usd"] - ini["mv_usd"] - (ene.get("flow_in") or 0) + (ene.get("ingresos_netos") or 0)
+        if abs(r_old) > 1e-9:
+            r_new = (n_ - d0) / (n_ / r_old + d0)
+            ret_lynk = ret
+            ret = ((1 + ret / 100) * (1 + r_new) / (1 + r_old) - 1) * 100
+            extra = {"criterio_privados": "statement del gestor en inicio y cierre",
+                     "conciliacion_con_lynk": {
+                         "retorno_criterio_lynk_pct": round(ret_lynk, 2),
+                         "resultado_criterio_lynk_usd": round(pnl, 2),
+                         "ajuste_inicio_usd": d0,
+                         "detalle": aj,
+                         "nota": "Ganancia que los gestores ya reconocian al 31-Dic anterior y Pershing/Lynk cargaron en enero: con statement pertenece al anio anterior."}}
+            ini = dict(ini, mv_usd=ini["mv_usd"] + d0)
+            pnl -= d0
+
     # benchmark: la serie del propio sleeve (Alternativos usa el ACWI del archivo de Equity)
     bser = (doc.get(bench_key) if bench_key else _j(DATA / "equity_sleeve_real.json")["acwi_index_series"])
     b0 = next((p for p in bser if p["date"] == ancla_f), None)
@@ -110,7 +136,7 @@ def cerrar_sleeve(clave, nombre, archivo, bench_key, bench_nombre, canon_key, an
     fondos.sort(key=lambda x: -x["valor_usd"])
     dif = fin["mv_usd"] - suma_fondos
     return {
-        "sleeve": nombre,
+        "sleeve": nombre, **extra,
         "retorno_pct": round(ret, 2),
         "benchmark": bench_nombre,
         "benchmark_pct": round(bret, 2) if bret is not None else None,
@@ -214,10 +240,8 @@ def generar(anio: int, congelar: bool):
             "privados": ("DEFINITIVO (decision de Lucas, 24-Dic-2026): los alternativos privados se valuan al STATEMENT DEL GESTOR "
                          "al 31-Dic, que llega cerca de un mes despues. PROVISORIO: valor que llevaba Pershing a la fecha; "
                          "inicio del anio a valor Pershing / ProCapital (CALP a costo), igual que el NAV de Lynk."),
-            "privados_inicio_del_anio": ("SIN DEFINIR para el definitivo. Si el inicio de 2026 tambien va al statement del gestor "
-                                         "(CALP 2.634.428,67 / HLEND 750.536,35 / GCRED 500.182,39 en vez de 2.500.000 / 740.702,36 / 490.000), "
-                                         "Alternativos 2026 pasa de +1,87% a -0,36% (resultado +112.014 -> -42.431 USD) y deja de cerrar "
-                                         "contra el YTD de Lynk por esos USD 154.445. Calculado el 24-Dic-2026."),
+            "privados_inicio_del_anio": ("Tambien al statement del gestor (decision de Lucas, 24-Dic-2026: 'las dos puntas'). "
+                                         "Valores en <anio>_privados_inicio.json; cada sleeve guarda la conciliacion con el criterio Lynk."),
             "inicio_del_anio": "verificado contra el statement de Pershing del 31-Dic anterior.",
         },
         "total_fondo": total,

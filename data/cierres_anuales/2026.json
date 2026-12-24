@@ -2,14 +2,14 @@
   "anio": 2026,
   "estado": "provisorio",
   "anio_completo": false,
-  "generado": "2026-12-24T16:27:52+00:00",
+  "generado": "2026-12-24T16:32:34+00:00",
   "congelado_el": null,
   "foto_pershing": "2026-12-24",
   "criterios": {
     "retorno": "TWR del sleeve (Modified Dietz mensual encadenado), con dividendos de ETFs netos de la retencion del 15%.",
     "benchmark": "ETF en retorno total (con dividendos). Equity y Alternativos vs ACWI; Renta Fija vs AGG (IUAG).",
     "privados": "DEFINITIVO (decision de Lucas, 24-Dic-2026): los alternativos privados se valuan al STATEMENT DEL GESTOR al 31-Dic, que llega cerca de un mes despues. PROVISORIO: valor que llevaba Pershing a la fecha; inicio del anio a valor Pershing / ProCapital (CALP a costo), igual que el NAV de Lynk.",
-    "privados_inicio_del_anio": "SIN DEFINIR para el definitivo. Si el inicio de 2026 tambien va al statement del gestor (CALP 2.634.428,67 / HLEND 750.536,35 / GCRED 500.182,39 en vez de 2.500.000 / 740.702,36 / 490.000), Alternativos 2026 pasa de +1,87% a -0,36% (resultado +112.014 -> -42.431 USD) y deja de cerrar contra el YTD de Lynk por esos USD 154.445. Calculado el 24-Dic-2026.",
+    "privados_inicio_del_anio": "Tambien al statement del gestor (decision de Lucas, 24-Dic-2026: 'las dos puntas'). Valores en <anio>_privados_inicio.json; cada sleeve guarda la conciliacion con el criterio Lynk.",
     "inicio_del_anio": "verificado contra el statement de Pershing del 31-Dic anterior."
   },
   "total_fondo": {
@@ -349,13 +349,37 @@
     },
     "alternatives": {
       "sleeve": "Alternativos",
-      "retorno_pct": 1.87,
+      "criterio_privados": "statement del gestor en inicio y cierre",
+      "conciliacion_con_lynk": {
+        "retorno_criterio_lynk_pct": 1.87,
+        "resultado_criterio_lynk_usd": 112013.61,
+        "ajuste_inicio_usd": 154445.05,
+        "detalle": {
+          "CALP": {
+            "pershing_lynk": 2500000.0,
+            "statement": 2634428.67,
+            "fuente": "statement Carlyle AlpInvest 31-Dic-2025"
+          },
+          "HLEND": {
+            "pershing_lynk": 740702.36,
+            "statement": 750536.35,
+            "fuente": "statement iCapital / HPS 31-Dic-2025"
+          },
+          "GCRED": {
+            "pershing_lynk": 490000.0,
+            "statement": 500182.39,
+            "fuente": "statement iCapital / Golub 31-Dic-2025"
+          }
+        },
+        "nota": "Ganancia que los gestores ya reconocian al 31-Dic anterior y Pershing/Lynk cargaron en enero: con statement pertenece al anio anterior."
+      },
+      "retorno_pct": -0.36,
       "benchmark": "ACWI",
       "benchmark_pct": 7.98,
-      "alpha_bp": -611.1,
+      "alpha_bp": -833.8,
       "inicio": {
         "fecha": "2025-12-31",
-        "valor_usd": 6912183.03,
+        "valor_usd": 7066628.08,
         "indice": 104.581
       },
       "cierre": {
@@ -379,7 +403,7 @@
         "2026-12": 104855.08
       },
       "dividendos_netos_usd": 0.0,
-      "resultado_usd": 112013.61,
+      "resultado_usd": -42431.44,
       "fondos": [
         {
           "ticker": "CALP",
