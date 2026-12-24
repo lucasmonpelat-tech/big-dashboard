@@ -62,6 +62,28 @@ def latest_canonical_positions():
     return None, None
 
 
+def load_pershing_mv_privados():
+    """{ticker: mv_usd} de los alternativos tal como los valua Pershing HOY (canonical
+    holdings_returns del ultimo snapshot). Solo los que vienen del UGL de Pershing.
+
+    FIX 2026-12-24 (Lucas: "ALTS YTD esta OK? revisamos"). HLEND, GCRED y BPCC se valuaban
+    con el ultimo statement cargado a mano (iCapital 30-Abr-2026, Pershing 30-Jun-2026) y el
+    TWR del sleeve se calcula con ESTE archivo, antes de que sync_alts_ugl lo pise con
+    Pershing. Las re-marcas posteriores nunca entraron al retorno del sleeve: al 24-Dic
+    faltaban USD 62.300 (HLEND +24.097, GCRED +19.217, BPCC +18.986) = 0,74% del sleeve.
+    La tabla de holdings siempre mostro el valor bueno; el desvio era solo del sleeve.
+    """
+    try:
+        dirs = sorted(d for d in (ROOT / "data" / "canonical").iterdir()
+                      if d.is_dir() and (d / "holdings_returns.json").exists())
+        doc = json.load(open(dirs[-1] / "holdings_returns.json", encoding="utf-8"))
+        return {h["ticker"]: h["mv_usd"] for h in doc["sleeves"]["alternatives"]["holdings"]
+                if h.get("mv_usd") and h.get("_mv_source") == "pershing_ugl"}, dirs[-1].name
+    except Exception as e:  # noqa: BLE001
+        print(f"  WARN: no pude leer el valor Pershing de los privados ({e}); quedan a statement")
+        return {}, None
+
+
 def load_pershing_liquid_prices():
     """{isin: {price, mv_usd, price_date}} para IBIT/GLD via canonical
     positions.json (mismo feed Pershing/NetX360 que el resto del universo)."""
@@ -174,6 +196,7 @@ def main():
     alts_qty = {p["ticker"]: p for p in pl["positions"]
                 if p["sleeve"] == "Alternatives"}
     pershing_liquid = load_pershing_liquid_prices()  # {isin: {price, mv_usd, price_date}}
+    pershing_priv, pershing_priv_fecha = load_pershing_mv_privados()
     ytd_anchors = load_year_start_anchors()
     carlyle = load_carlyle_latest()
     icapital = load_icapital_latest()  # {HLEND: {...}, GCRED: {...}}
@@ -239,6 +262,11 @@ def main():
             h["source"] = f"iCapital statement ({st['valuation_date']})"
             h["days_since_valuation"] = days_between(
                 st["valuation_date"], today_iso)
+            # El VALOR es el de Pershing si existe (ya trae las re-marcas); el statement
+            # queda para el YTD declarado. Ver load_pershing_mv_privados().
+            if pershing_priv.get(tk):
+                h["value_usd"] = round(pershing_priv[tk], 2)
+                h["source"] = f"Valor: Pershing ({pershing_priv_fecha}) · YTD: iCapital statement ({st['valuation_date']})"
             sources_summary["icapital_statement"].append(tk)
             continue
 
@@ -255,6 +283,9 @@ def main():
             h["source"] = f"Pershing statement ({bpcc['valuation_date']})"
             h["days_since_valuation"] = days_between(
                 bpcc["valuation_date"], today_iso)
+            if pershing_priv.get(tk):
+                h["value_usd"] = round(pershing_priv[tk], 2)
+                h["source"] = f"Valor: Pershing ({pershing_priv_fecha}) · YTD: statement ({bpcc['valuation_date']})"
             sources_summary["icapital_statement"].append(tk)
             continue
 

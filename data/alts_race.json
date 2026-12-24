@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2026-12-24T13:13:25.717954",
+  "refreshedAt": "2026-12-24T12:46:47.281313",
   "inception": "2025-06-30",
   "benchmark_primary": "60/40 blend (60% ACWI + 40% AGG)",
   "benchmark_secondary": "HFRX Global HF proxy (QAI ETF)",
@@ -19,35 +19,35 @@
     "latest_month": "2026-08",
     "returns": {
       "1M": {
-        "sleeve": -1.27,
+        "sleeve": -0.52,
         "bmk6040": 1.59,
-        "alpha": -2.86
+        "alpha": -2.11
       },
       "3M": {
-        "sleeve": -5.19,
+        "sleeve": -4.47,
         "bmk6040": 0.55,
-        "alpha": -5.74
+        "alpha": -5.02
       },
       "6M": {
-        "sleeve": 0.1,
+        "sleeve": 0.85,
         "bmk6040": 4.64,
-        "alpha": -4.54
+        "alpha": -3.79
       },
       "YTD": {
-        "sleeve": 1.1,
+        "sleeve": 1.87,
         "bmk6040": 8.03,
-        "alpha": -6.93
+        "alpha": -6.16
       },
       "SI": {
-        "sleeve": 5.73,
+        "sleeve": 6.53,
         "bmk6040": 15.79,
-        "alpha": -10.06
+        "alpha": -9.26
       }
     },
     "annualized": {
-      "sleeve": 4.01,
+      "sleeve": 4.57,
       "bmk6040": 15.05,
-      "alpha": -11.04
+      "alpha": -10.48
     }
   },
   "stats_vs_hfrx": {
@@ -103,7 +103,7 @@
     "2026-09": 111.5234,
     "2026-10": 110.0802,
     "2026-11": 107.0947,
-    "2026-12": 105.7349
+    "2026-12": 106.5335
   },
   "bmk6040_index": {
     "2025-06": 100.0,
@@ -157,7 +157,7 @@
     "2026-09": 0.004374,
     "2026-10": -0.012941,
     "2026-11": -0.027121,
-    "2026-12": -0.012697
+    "2026-12": -0.005241
   },
   "holdings": [
     {
@@ -365,7 +365,7 @@
       "ytd_metodo": "Pershing UGL (MV vs costo, NO es YTD de calendario)"
     }
   ],
-  "_daily_refresh_note": "Refresh diario 2026-12-24: 5 liquidos via Pershing T-1, 2 via Pershing T-1, 1 via Carlyle statement, 0 frozen statement. Total activo: $8,385,257.",
-  "_sync_alts_ugl_at": "2026-12-24T13:13:27.128295",
+  "_daily_refresh_note": "Refresh diario 2026-12-24: 5 liquidos via Pershing T-1, 2 via Pershing T-1, 1 via Carlyle statement, 0 frozen statement. Total activo: $8,447,557.",
+  "_sync_alts_ugl_at": "2026-12-24T12:46:49.313408",
   "_sync_alts_ugl_note": "Por holding: MV y SI (desde la compra) de Pershing UGL; YTD de calendario del canonical (anchor 31-Dic o statement del gestor). Sleeve SI/YTD: TWR de alts_sleeve_real.json."
 }
