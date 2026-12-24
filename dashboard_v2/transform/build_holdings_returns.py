@@ -40,6 +40,11 @@ from dashboard_v2.transform._common import ROOT, utc_now_iso, relpath_from_root
 
 DATA_DIR = ROOT / "data"
 
+# Anio en curso y su ancla (31-Dic del anio anterior): un solo lugar, scripts/anio.py.
+import sys as _sys_anio
+_sys_anio.path.insert(0, str(ROOT / "scripts"))
+from anio import ANIO, ANCLA_YTD, CLAVE_ANCLAS, campo as _campo_ancla  # noqa: E402
+
 
 def _cargar_isin_overrides() -> dict:
     """{ticker: isin} para los holdings que Pershing entrega sin ISIN.
@@ -392,7 +397,7 @@ def build_holding(h_legacy: dict, positions_data: dict, pnl_agg: dict,
         # aunque Pershing ya tuviera una marca mas nueva: HLEND +0.62% (Mar)
         # cuando el valor de Pershing implicaba +1.40%, GCRED -1.92% vs ~0%.
         ent = _anchor_valor_31dic(isin)
-        v0 = float(ent["mv_2025_dec_31"])
+        v0 = float(ent[_campo_ancla("mv")])
         buys_ytd_total = sum(b["cost"] for b in (agg or {}).get("buys_ytd", [])) if agg else 0.0
         if v0 + buys_ytd_total > 0:
             ytd_pct = round((mv - v0 - buys_ytd_total) / (v0 + buys_ytd_total) * 100, 2)
@@ -447,7 +452,7 @@ def build_holding(h_legacy: dict, positions_data: dict, pnl_agg: dict,
             ytd_metodo = "MWR Simple Dietz (anchor de MV)"
 
     # ===== Bench YTD (Jul-2026: PRICE return desde 31-Dic-25) =====
-    bench_ytd_dw_pct = _compute_bench_price_return(bench_prices, "2025-12-31")
+    bench_ytd_dw_pct = _compute_bench_price_return(bench_prices, ANCLA_YTD)
 
     if ytd_pct is not None and bench_ytd_dw_pct is not None:
         alpha_ytd_pp = round(ytd_pct - bench_ytd_dw_pct, 2)
@@ -500,8 +505,8 @@ def _anchor_valor_31dic(isin: str | None) -> dict | None:
         _ANCHOR_VALOR_CACHE = {}
         p = DATA_DIR / "year_start_anchors.json"
         if p.exists():
-            for k, v in (json.load(open(p, encoding="utf-8")).get("anchors_2026") or {}).items():
-                if v.get("anchor_locked") and not v.get("price_2025_dec_31") and (v.get("mv_2025_dec_31") or 0) > 0:
+            for k, v in (json.load(open(p, encoding="utf-8")).get(CLAVE_ANCLAS) or {}).items():
+                if v.get("anchor_locked") and not v.get(_campo_ancla("price")) and (v.get(_campo_ancla("mv")) or 0) > 0:
                     _ANCHOR_VALOR_CACHE[k] = v
     return _ANCHOR_VALOR_CACHE.get(isin or "")
 
@@ -626,8 +631,8 @@ def _load_year_start_prices() -> dict:
         return {}
     ya = json.load(open(p, encoding='utf-8'))
     out = {}
-    for isin, v in (ya.get('anchors_2026') or {}).items():
-        px = v.get('price_2025_dec_31')
+    for isin, v in (ya.get(CLAVE_ANCLAS) or {}).items():
+        px = v.get(_campo_ancla('price'))
         if px:
             out[isin] = float(px)
     return out
@@ -639,10 +644,10 @@ def _load_year_start_anchors() -> dict:
     if not p.exists():
         return {}
     ya = json.load(open(p, encoding='utf-8'))
-    anchors = ya.get('anchors_2026', {})
+    anchors = ya.get(CLAVE_ANCLAS, {})
     out = {}
     for isin, v in anchors.items():
-        mv = v.get('mv_2025_dec_31')
+        mv = v.get(_campo_ancla('mv'))
         if mv is not None:
             out[isin] = float(mv)
     return out
@@ -1024,7 +1029,7 @@ def build(as_of: str) -> dict:
                 alpha_real_pp = None
                 if eh.get("return_pct") is not None and bench_dw_pct is not None:
                     alpha_real_pp = round(eh["return_pct"] - bench_dw_pct, 2)
-                bench_ytd_pct = _compute_bench_price_return(bench_prices, "2025-12-31")
+                bench_ytd_pct = _compute_bench_price_return(bench_prices, ANCLA_YTD)
                 alpha_ytd_pp = None
                 if eh.get("ytd_pct") is not None and bench_ytd_pct is not None:
                     alpha_ytd_pp = round(eh["ytd_pct"] - bench_ytd_pct, 2)

@@ -1725,7 +1725,7 @@
       // y FLEX, comprados en May/Jun, pesaban como si estuvieran desde Enero.
       const serie = window.__altsTwr?.twr_series || [];
       const ult = serie[serie.length - 1];
-      const dic = [...serie].reverse().find(p => p.date <= "2025-12-31");
+      const dic = [...serie].reverse().find(p => p.date <= `${new Date().getFullYear() - 1}-12-31`);   // ancla YTD = 31-Dic del anio anterior
       const twrSI = ult ? ult.index - 100 : null;
       const twrYTD = (ult && dic) ? (ult.index / dic.index - 1) * 100 : null;
       const subTwr = ult ? `TWR con statements · al ${ult.date}` : "sin serie TWR";

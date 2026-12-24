@@ -38,6 +38,9 @@ from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
+import sys as _sys_anio; _sys_anio.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'scripts'))
+from anio import ANIO, ANCLA_YTD, CLAVE_ANCLAS, campo as _campo_ancla
+
 SLEEVE_FILE = ROOT / "data" / "alts_sleeve_real.json"
 ALTS_RACE_FILE = ROOT / "data" / "alts_race.json"
 HOLDINGS_FILE = ROOT / "data" / "holdings_returns_alternatives.json"
@@ -213,7 +216,7 @@ def main():
     with open(ALTS_RACE_FILE, "w", encoding="utf-8") as f:
         json.dump(ar, f, indent=2, ensure_ascii=False)
 
-    dec_t = next((p for p in twr if p["date"] == "2025-12-31"), None)
+    dec_t = next((p for p in twr if p["date"] == ANCLA_YTD), None)
     if dec_t:
         ytd = (twr[-1]["index"] / dec_t["index"] - 1) * 100
         print(f"\n  Alts YTD: {ytd:+.2f}%")

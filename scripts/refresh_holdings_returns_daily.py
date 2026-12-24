@@ -34,6 +34,9 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
+import sys as _sys_anio; _sys_anio.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'scripts'))
+from anio import ANIO, ANCLA_YTD, CLAVE_ANCLAS, campo as _campo_ancla
+
 
 
 def _is_valid(v):
@@ -155,17 +158,17 @@ def load_ytd_per_holding():
     #    (CSPX/ARGT/ILF/4BRZ), FI open-end funds y alts liquidos (IBIT/GLD).
     try:
         navs = json.load(open(ROOT / 'data' / 'ucits_daily_nav.json', encoding='utf-8')).get('navs', {})
-        anchors = json.load(open(ROOT / 'data' / 'year_start_anchors.json', encoding='utf-8')).get('anchors_2026', {})
+        anchors = json.load(open(ROOT / 'data' / 'year_start_anchors.json', encoding='utf-8')).get(CLAVE_ANCLAS, {})
         for isin, v in navs.items():
             tk = v.get('ticker')
             nav = v.get('nav')
             anc = anchors.get(isin) or {}
-            anchor_px = anc.get('price_2025_dec_31')
+            anchor_px = anc.get(_campo_ancla('price'))
             # FIX 2026-11-30: TGF (Tenac) cotiza por 100 de nominal en Pershing (ancla 150,16)
             # pero su NAV en ucits_daily_nav es por unidad (1,4387): daba YTD -99,04%. Si el
             # ancla trae MV y cantidad, el precio por unidad sale de ahi (sin ambiguedad de unidades).
-            if anc.get('mv_2025_dec_31') and anc.get('qty_2025_dec_31') and anchor_px:
-                unit = anc['mv_2025_dec_31'] / anc['qty_2025_dec_31']
+            if anc.get(_campo_ancla('mv')) and anc.get(_campo_ancla('qty')) and anchor_px:
+                unit = anc[_campo_ancla('mv')] / anc[_campo_ancla('qty')]
                 if abs(unit / anchor_px - 0.01) < 0.0005:   # el ancla esta por 100 de nominal
                     anchor_px = unit
             if not (tk and nav and anchor_px):
@@ -181,7 +184,7 @@ def load_ytd_per_holding():
     return ytd
 
 
-def fetch_bench_ytd_spot(ticker, ytd_anchor='2025-12-31'):
+def fetch_bench_ytd_spot(ticker, ytd_anchor=ANCLA_YTD):
     """YTD spot del bench usando yfinance."""
     try:
         import yfinance as yf

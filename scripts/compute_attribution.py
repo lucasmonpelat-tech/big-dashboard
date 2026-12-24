@@ -31,9 +31,12 @@ from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
+import sys as _sys_anio; _sys_anio.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'scripts'))
+from anio import ANIO, ANCLA_YTD, CLAVE_ANCLAS, campo as _campo_ancla
+
 OUTPUT = ROOT / "data" / "attribution_ytd.json"
 
-YTD_ANCHOR = "2025-12-31"
+YTD_ANCHOR = ANCLA_YTD
 SOFR_RATE_ANNUAL = 0.0        # 2026-10-09: el cash en Pershing NO rinde (interes real $14-17/mes, ver transacciones 'INTEREST ON FREE CREDIT BALANCES'). Antes 5.3 (SOFR) sumaba +0.03pp ficticios.
 MGMT_FEE_ANNUAL = 1.8         # Lynk management fee (Lucas confirmed)
 

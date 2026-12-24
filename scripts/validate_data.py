@@ -34,6 +34,9 @@ import check_reportes_vs_datos
 import race_weights
 
 ROOT = Path(__file__).parent.parent
+import sys as _sys_anio; _sys_anio.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'scripts'))
+from anio import ANIO, ANCLA_YTD, CLAVE_ANCLAS, campo as _campo_ancla
+
 POSITIONS_JSON = ROOT / "data" / "positions_latest.json"
 
 SLEEVE_LABEL = {"equity": "Equity", "fixed_income": "Fixed Income",
@@ -650,10 +653,10 @@ def check_anchors_trabados(errors, warnings):
         print("  [WARN] no pude leerlo")
         return
 
-    anchors = doc.get("anchors_2026") or {}
+    anchors = doc.get(CLAVE_ANCLAS) or {}
     sueltos, trabados, sin_precio = [], 0, 0
     for isin, a in anchors.items():
-        precio = a.get("price_2025_dec_31")
+        precio = a.get(_campo_ancla("price"))
         if precio is None:
             sin_precio += 1
         elif a.get("anchor_locked"):

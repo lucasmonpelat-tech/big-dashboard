@@ -48,6 +48,9 @@ Usage:
     python refresh_fi_race_daily.py
 """
 import json
+import sys as _sys_anio; _sys_anio.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'scripts'))
+from anio import ANIO, ANCLA_YTD, CLAVE_ANCLAS, campo as _campo_ancla
+
 from datetime import date, datetime
 from pathlib import Path
 
@@ -79,7 +82,7 @@ NAV_DEC31 = {
     "IE00089T5MA6": 108.5400,   # MANEM      (Man EM Corporate Credit Alternative IV USD)
 }
 try:
-    _YEAR_ANCHORS = json.load(open(Path(__file__).parent.parent / "data" / "year_start_anchors.json", encoding="utf-8")).get("anchors_2026", {})
+    _YEAR_ANCHORS = json.load(open(Path(__file__).parent.parent / "data" / "year_start_anchors.json", encoding="utf-8")).get(CLAVE_ANCLAS, {})
 except Exception:
     _YEAR_ANCHORS = {}
 NAV_INCEPTION = {
@@ -317,9 +320,9 @@ def main():
         # GAMCB 8,66% contra 8,74%. TGF cotiza por 100 de nominal: se pasa a precio por unidad.
         if not dec31:
             anc = _YEAR_ANCHORS.get(isin) or {}
-            px = anc.get("price_2025_dec_31")
-            if px and anc.get("mv_2025_dec_31") and anc.get("qty_2025_dec_31"):
-                unit = anc["mv_2025_dec_31"] / anc["qty_2025_dec_31"]
+            px = anc.get(_campo_ancla("price"))
+            if px and anc.get(_campo_ancla("mv")) and anc.get(_campo_ancla("qty")):
+                unit = anc[_campo_ancla("mv")] / anc[_campo_ancla("qty")]
                 if abs(unit / px - 0.01) < 0.0005:
                     px = unit
             dec31 = px or None

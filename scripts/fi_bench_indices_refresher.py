@@ -32,6 +32,9 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
+import sys as _sys_anio; _sys_anio.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'scripts'))
+from anio import ANIO, ANCLA_YTD, CLAVE_ANCLAS, campo as _campo_ancla
+
 SLEEVE_FILE = ROOT / "data" / "fi_sleeve_real.json"
 OUTPUT_FILE = ROOT / "data" / "fi_bench_indices.json"
 
@@ -117,7 +120,7 @@ def main():
             "name": meta["name"], "ticker": meta["ticker"],
             "color": meta["color"], "series": series,
         }
-        ytd_anchor = next((p for p in series if p["date"] == "2025-12-31"), None)
+        ytd_anchor = next((p for p in series if p["date"] == ANCLA_YTD), None)
         last = series[-1]
         ytd = ((last["index"] / ytd_anchor["index"] - 1) * 100) if ytd_anchor else None
         ytd_s = f"{ytd:+.2f}%" if ytd is not None else "n/a"

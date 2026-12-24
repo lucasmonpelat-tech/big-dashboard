@@ -30,6 +30,9 @@ Usage:
 
 import argparse
 import json
+import sys as _sys_anio; _sys_anio.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'scripts'))
+from anio import ANIO, ANCLA_YTD, CLAVE_ANCLAS, campo as _campo_ancla
+
 import math
 import re
 from datetime import date, datetime, timedelta
@@ -466,7 +469,7 @@ def load_existing_ytd_per_holding():
     return ytd
 
 
-def fetch_bench_ytd_spot(ticker, ytd_anchor='2025-12-31'):
+def fetch_bench_ytd_spot(ticker, ytd_anchor=ANCLA_YTD):
     """YTD spot del bench (ACWI o AGG) usando yfinance."""
     try:
         import yfinance as yf

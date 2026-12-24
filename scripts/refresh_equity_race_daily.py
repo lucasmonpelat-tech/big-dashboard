@@ -29,6 +29,9 @@ from pathlib import Path
 import race_weights
 
 ROOT = Path(__file__).parent.parent
+import sys as _sys_anio; _sys_anio.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'scripts'))
+from anio import ANIO, ANCLA_YTD, CLAVE_ANCLAS, campo as _campo_ancla
+
 RACE_FILE = ROOT / "data" / "equity_contributions_real.json"
 SLEEVE_FILE = ROOT / "data" / "equity_sleeve_real.json"
 
@@ -134,7 +137,7 @@ def main():
         try:
             er = json.load(open(equity_race_file, encoding='utf-8'))
             navs = json.load(open(ROOT / 'data' / 'ucits_daily_nav.json', encoding='utf-8')).get('navs', {})
-            anchors = json.load(open(ROOT / 'data' / 'year_start_anchors.json', encoding='utf-8')).get('anchors_2026', {})
+            anchors = json.load(open(ROOT / 'data' / 'year_start_anchors.json', encoding='utf-8')).get(CLAVE_ANCLAS, {})
             # Fallback para los ETF listados en EE.UU.: ucits_daily_nav solo trae
             # los UCITS que llegan por Pershing, y va indexado por ISIN. MAGS y
             # HEWJ no estan ahi (no son UCITS), asi que sin esto se quedaban sin
@@ -152,7 +155,7 @@ def main():
                     p = precios_etf.get(tk) or {}
                     if not p.get('stale'):
                         nav = p.get('price')
-                anchor_px = (anchors.get(isin) or {}).get('price_2025_dec_31')
+                anchor_px = (anchors.get(isin) or {}).get(_campo_ancla('price'))
                 if not (nav and anchor_px):
                     # Sin anchor real -> se deja el YTD tal cual esta (NO se
                     # sustituye por SI: el fondo existe desde antes del 31-Dic

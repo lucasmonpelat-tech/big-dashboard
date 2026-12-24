@@ -38,6 +38,9 @@ from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
+import sys as _sys_anio; _sys_anio.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'scripts'))
+from anio import ANIO, ANCLA_YTD, CLAVE_ANCLAS, campo as _campo_ancla
+
 ALTS_FILE = ROOT / "data" / "alts_race.json"
 POSITIONS_FILE = ROOT / "data" / "positions_latest.json"
 CANONICAL_DIR = ROOT / "data" / "canonical"
@@ -106,8 +109,8 @@ def load_year_start_anchors():
     """{isin: price_2025_dec_31} para YTD spot real."""
     try:
         d = json.load(open(YEAR_START_ANCHORS_FILE, encoding="utf-8"))
-        return {isin: v.get("price_2025_dec_31")
-                for isin, v in d.get("anchors_2026", {}).items()}
+        return {isin: v.get(_campo_ancla("price"))
+                for isin, v in d.get(CLAVE_ANCLAS, {}).items()}
     except Exception:
         return {}
 

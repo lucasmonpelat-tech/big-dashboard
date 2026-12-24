@@ -29,6 +29,9 @@ _sys.path.insert(0, str(Path(__file__).parent))
 from bench_series import fetch_closes, upsert_bench_series
 
 ROOT = Path(__file__).parent.parent
+import sys as _sys_anio; _sys_anio.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[1] / 'scripts'))
+from anio import ANIO, ANCLA_YTD, CLAVE_ANCLAS, campo as _campo_ancla
+
 SLEEVE_FILE = ROOT / "data" / "equity_sleeve_real.json"
 
 
@@ -602,8 +605,8 @@ def main():
         json.dump(data, f, indent=2)
 
     # YTD para el log
-    dec_t = next((p for p in twr if p["date"] == "2025-12-31"), None)
-    dec_a = next((p for p in acwi if p["date"] == "2025-12-31"), None)
+    dec_t = next((p for p in twr if p["date"] == ANCLA_YTD), None)
+    dec_a = next((p for p in acwi if p["date"] == ANCLA_YTD), None)
     if dec_t and dec_a:
         big_ytd = (twr[-1]["index"] / dec_t["index"] - 1) * 100
         acwi_ytd = (acwi[-1]["index"] / dec_a["index"] - 1) * 100
