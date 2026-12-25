@@ -1,30 +1,30 @@
 {
   "_description": "Atribucion YTD del fondo BIG: peso x retorno por sleeve. Compara contra Lynk oficial. Residuo = inputs imperfectos (otros fees Lynk, alts data lag, cash approx).",
-  "refreshedAt": "2026-12-24T18:52:44.471978",
-  "as_of_date": "2026-12-24",
+  "refreshedAt": "2026-12-25T13:13:14.458679",
+  "as_of_date": "2026-12-25",
   "ytd_anchor": "2025-12-31",
-  "days_ytd": 358,
+  "days_ytd": 359,
   "sleeves": [
     {
       "name": "Equity",
-      "value_usd": 8651407.68,
-      "weight_pct": 30.44,
-      "ytd_pct": 4.67,
-      "contribution_pp": 1.421
+      "value_usd": 8698270.28,
+      "weight_pct": 30.51,
+      "ytd_pct": 5.24,
+      "contribution_pp": 1.598
     },
     {
       "name": "Fixed Income",
-      "value_usd": 11279294.77,
-      "weight_pct": 39.68,
-      "ytd_pct": 0.95,
-      "contribution_pp": 0.378
+      "value_usd": 11283425.78,
+      "weight_pct": 39.58,
+      "ytd_pct": 0.99,
+      "contribution_pp": 0.392
     },
     {
       "name": "Alternatives",
-      "value_usd": 8447556.9,
-      "weight_pct": 29.72,
-      "ytd_pct": 1.87,
-      "contribution_pp": 0.555
+      "value_usd": 8484484.71,
+      "weight_pct": 29.76,
+      "ytd_pct": 2.31,
+      "contribution_pp": 0.688
     },
     {
       "name": "Cash",
@@ -34,21 +34,21 @@
       "contribution_pp": 0.0
     }
   ],
-  "gross_reconstructed_pct": 2.354,
-  "mgmt_fee_pp": -1.765,
+  "gross_reconstructed_pct": 2.678,
+  "mgmt_fee_pp": -1.77,
   "mgmt_fee_rate_annual_pct": 1.8,
-  "net_reconstructed_pct": 0.589,
+  "net_reconstructed_pct": 0.908,
   "lynk_ytd_pct": 0.49,
-  "lynk_refreshed_at": "2026-12-24T13:11:38.333854",
-  "residual_pp": 0.099,
+  "lynk_refreshed_at": "2026-12-25T13:11:27.026675",
+  "residual_pp": 0.418,
   "alts_detail": [
     {
       "ticker": "CALP",
       "name": "Carlyle AlpInvest Private Markets",
       "value_usd": 2830470.49,
-      "weight_pct": 33.51,
+      "weight_pct": 33.36,
       "ytd_pct": 7.44,
-      "contribution_pp": 2.493,
+      "contribution_pp": 2.482,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-11-30"
     },
@@ -56,9 +56,9 @@
       "ticker": "HLGPI",
       "name": "Hamilton Lane Global Private Infrastructure",
       "value_usd": 1510410.74,
-      "weight_pct": 17.88,
+      "weight_pct": 17.8,
       "ytd_pct": 16.09,
-      "contribution_pp": 2.877,
+      "contribution_pp": 2.864,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-11-30"
     },
@@ -66,49 +66,49 @@
       "ticker": "HLEND",
       "name": "HPS Corporate Lending Fund",
       "value_usd": 783268.95,
-      "weight_pct": 9.27,
+      "weight_pct": 9.23,
       "ytd_pct": 4.36,
-      "contribution_pp": 0.404,
+      "contribution_pp": 0.403,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-12-24"
     },
     {
       "ticker": "GLD",
       "name": "SPDR Gold Shares",
-      "value_usd": 685811.7,
-      "weight_pct": 8.12,
-      "ytd_pct": -16.4,
-      "contribution_pp": -1.331,
-      "source": "Pershing T-1 (2026-12-23)",
-      "valuation_date": "2026-12-23"
+      "value_usd": 688150.8,
+      "weight_pct": 8.11,
+      "ytd_pct": -16.12,
+      "contribution_pp": -1.307,
+      "source": "Pershing T-1 (2026-12-24)",
+      "valuation_date": "2026-12-24"
+    },
+    {
+      "ticker": "IBIT",
+      "name": "iShares Bitcoin Trust",
+      "value_usd": 682464.7,
+      "weight_pct": 8.04,
+      "ytd_pct": -43.4,
+      "contribution_pp": -3.491,
+      "source": "Pershing T-1 (2026-12-24)",
+      "valuation_date": "2026-12-24"
     },
     {
       "ticker": "FLEX",
       "name": "Flex-Lexington Partners Secondaries",
       "value_usd": 671395.25,
-      "weight_pct": 7.95,
+      "weight_pct": 7.91,
       "ytd_pct": 11.13,
-      "contribution_pp": 0.885,
+      "contribution_pp": 0.881,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-10-31"
-    },
-    {
-      "ticker": "IBIT",
-      "name": "iShares Bitcoin Trust",
-      "value_usd": 647734.29,
-      "weight_pct": 7.67,
-      "ytd_pct": -46.28,
-      "contribution_pp": -3.549,
-      "source": "Pershing T-1 (2026-12-23)",
-      "valuation_date": "2026-12-23"
     },
     {
       "ticker": "BPCC",
       "name": "Barings Private Credit Corporation",
       "value_usd": 618233.54,
-      "weight_pct": 7.32,
+      "weight_pct": 7.29,
       "ytd_pct": 6.33,
-      "contribution_pp": 0.463,
+      "contribution_pp": 0.461,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-11-30"
     },
@@ -116,44 +116,44 @@
       "ticker": "GCRED",
       "name": "Golub Capital Private Credit",
       "value_usd": 514692.68,
-      "weight_pct": 6.09,
+      "weight_pct": 6.07,
       "ytd_pct": 2.9,
-      "contribution_pp": 0.177,
+      "contribution_pp": 0.176,
       "source": "MV y SI: Pershing UGL · YTD: canonical holdings_returns",
       "valuation_date": "2026-12-15"
     },
     {
       "ticker": "NBCOM",
       "name": "Neuberger Berman Commodities Fund",
-      "value_usd": 93119.97,
-      "weight_pct": 1.1,
+      "value_usd": 92649.96,
+      "weight_pct": 1.09,
       "ytd_pct": 0,
       "contribution_pp": 0.0,
-      "source": "Pershing T-1 (2026-12-22)",
-      "valuation_date": "2026-12-22"
+      "source": "Pershing T-1 (2026-12-23)",
+      "valuation_date": "2026-12-23"
     },
     {
       "ticker": "CPER",
       "name": "United States Copper Index Fund",
-      "value_usd": 82463.36,
+      "value_usd": 82792.0,
       "weight_pct": 0.98,
-      "ytd_pct": -6.69,
-      "contribution_pp": -0.065,
-      "source": "Pershing T-1 (2026-12-23)",
-      "valuation_date": "2026-12-23"
+      "ytd_pct": -6.32,
+      "contribution_pp": -0.062,
+      "source": "Pershing T-1 (2026-12-24)",
+      "valuation_date": "2026-12-24"
     },
     {
       "ticker": "JGEAR",
       "name": "Jupiter Merian Global Equity Absolute Return",
-      "value_usd": 9955.93,
+      "value_usd": 9955.6,
       "weight_pct": 0.12,
       "ytd_pct": 0,
       "contribution_pp": 0.0,
-      "source": "Pershing T-1 (2026-12-23)",
-      "valuation_date": "2026-12-23"
+      "source": "Pershing T-1 (2026-12-24)",
+      "valuation_date": "2026-12-24"
     }
   ],
-  "total_aum": 28422771.12,
+  "total_aum": 28510692.54,
   "alpha_attribution": {
     "_description": "Decomposicion del alpha YTD por asset class. Benchmark 40/60 (40% ACWI / 60% AGG, ETF AOM). Contribucion del bench con pesos fijos del mandato: 30% ACWI (Equity) + 40% AGG (FI) + 30% ACWI (Alts). El TOTAL es el ETF AOM; la diferencia entre la suma de las filas y el AOM va al Residual.",
     "bench_label": "40/60 (AOM)",
@@ -163,35 +163,35 @@
       "Alternatives": 0.3,
       "Cash": 0.0
     },
-    "bench_ytd_aor_etf": 3.17,
-    "acwi_ytd": 7.978,
-    "agg_ytd": -1.103,
-    "bench_eq_contrib_pp": 2.393,
-    "bench_fi_contrib_pp": -0.441,
-    "bench_alts_contrib_pp": 2.393,
+    "bench_ytd_aor_etf": 3.47,
+    "acwi_ytd": 8.831,
+    "agg_ytd": -1.097,
+    "bench_eq_contrib_pp": 2.649,
+    "bench_fi_contrib_pp": -0.439,
+    "bench_alts_contrib_pp": 2.649,
     "big_ytd": 0.49,
-    "alpha_ytd_total_pp": -2.68,
+    "alpha_ytd_total_pp": -2.98,
     "components": [
       {
         "name": "Equity",
-        "big_contrib_pp": 1.421,
-        "bench_contrib_pp": 2.393,
-        "alpha_pp": -0.972,
-        "comment": "BIG 30.4% @ +4.67% vs 30% ACWI @ +7.98%"
+        "big_contrib_pp": 1.598,
+        "bench_contrib_pp": 2.649,
+        "alpha_pp": -1.051,
+        "comment": "BIG 30.5% @ +5.24% vs 30% ACWI @ +8.83%"
       },
       {
         "name": "Fixed Income",
-        "big_contrib_pp": 0.378,
-        "bench_contrib_pp": -0.441,
-        "alpha_pp": 0.819,
-        "comment": "BIG 39.7% @ +0.95% vs 40% AGG @ -1.10%"
+        "big_contrib_pp": 0.392,
+        "bench_contrib_pp": -0.439,
+        "alpha_pp": 0.831,
+        "comment": "BIG 39.6% @ +0.99% vs 40% AGG @ -1.10%"
       },
       {
         "name": "Alternatives",
-        "big_contrib_pp": 0.555,
-        "bench_contrib_pp": 2.393,
-        "alpha_pp": -1.838,
-        "comment": "BIG 29.7% @ +1.87% vs 30% ACWI @ +7.98%"
+        "big_contrib_pp": 0.688,
+        "bench_contrib_pp": 2.649,
+        "alpha_pp": -1.961,
+        "comment": "BIG 29.8% @ +2.31% vs 30% ACWI @ +8.83%"
       },
       {
         "name": "Cash",
@@ -202,14 +202,14 @@
       },
       {
         "name": "Mgmt Fee",
-        "big_contrib_pp": -1.765,
+        "big_contrib_pp": -1.77,
         "bench_contrib_pp": 0,
-        "alpha_pp": -1.765,
+        "alpha_pp": -1.77,
         "comment": "Lynk mgmt fee 1.8%/yr (bench AOM fee 0.15% no incluido)"
       },
       {
         "name": "Nuestro Cálculo (NET)",
-        "big_contrib_pp": 0.589,
+        "big_contrib_pp": 0.908,
         "bench_contrib_pp": null,
         "alpha_pp": null,
         "is_subtotal": true,
@@ -217,10 +217,10 @@
       },
       {
         "name": "Residual",
-        "big_contrib_pp": 0.099,
+        "big_contrib_pp": 0.418,
         "bench_contrib_pp": null,
-        "alpha_pp": 1.077,
-        "comment": "Nuestro calculo (+0.59%) - Lynk oficial (+0.49%), mas la diferencia entre el bench por pesos del mandato (+4.35%) y el AOM 40/60 (+3.17%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
+        "alpha_pp": 0.972,
+        "comment": "Nuestro calculo (+0.91%) - Lynk oficial (+0.49%), mas la diferencia entre el bench por pesos del mandato (+4.86%) y el AOM 40/60 (+3.47%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
       }
     ]
   }
