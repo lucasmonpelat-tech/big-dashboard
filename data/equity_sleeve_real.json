@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2026-12-25T21:17:57.345285",
+  "refreshedAt": "2026-12-26T13:13:25.828227",
   "source": "Reconstruido desde 12 statements oficiales de Pershing (jul-2025 a jun-2026) + transacciones reales NetX360/Pershing (Modified Dietz mensual). Jul-2026 en adelante: pipeline V2 diario.",
   "sleeve": "Equity",
   "benchmark": "ACWI",
@@ -10795,6 +10795,82 @@
           "source": "daily_close"
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "mv_usd": 8698270.271259999,
+      "holdings": [
+        {
+          "ticker": "THOR",
+          "qty": 18861.953,
+          "price": 44.54,
+          "mv": 840111.38662,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "ILF",
+          "qty": 6667.0,
+          "price": 29.87,
+          "mv": 199143.29,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "EWJ",
+          "qty": 3724.0,
+          "price": 89.87,
+          "mv": 334675.88,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "CSPX",
+          "qty": 2094.0,
+          "price": 799.88,
+          "mv": 1674948.72,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "DYNF",
+          "qty": 22615.0,
+          "price": 65.67,
+          "mv": 1485127.05,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "NBGMT",
+          "qty": 58050.998,
+          "price": 26.46,
+          "mv": 1536029.40708,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "MAGS",
+          "qty": 6566.0,
+          "price": 68.0,
+          "mv": 446488.0,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "ARGT",
+          "qty": 4677.0,
+          "price": 73.89,
+          "mv": 345583.53,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "MFSCV",
+          "qty": 4063.638,
+          "price": 319.62,
+          "mv": 1298819.97756,
+          "source": "daily_close"
+        },
+        {
+          "ticker": "EMXC",
+          "qty": 6467.0,
+          "price": 83.09,
+          "mv": 537343.03,
+          "source": "daily_close"
+        }
+      ]
     }
   ],
   "twr_series": [
@@ -15044,6 +15120,14 @@
       "ingresos_netos": 25808.65,
       "twr": 0.02764484608967236,
       "index": 112.9273
+    },
+    {
+      "date": "2026-12-26",
+      "mv_usd": 8698270.271259999,
+      "flow_in": 65717.24,
+      "ingresos_netos": 25808.65,
+      "twr": 0.027645292009540724,
+      "index": 112.9273
     }
   ],
   "acwi_index_series": [
@@ -17808,6 +17892,11 @@
       "date": "2026-12-25",
       "price": 151.95,
       "index": 120.8568
+    },
+    {
+      "date": "2026-12-26",
+      "price": 151.95,
+      "index": 120.8568
     }
   ],
   "equity_flows_by_month": {
@@ -17998,7 +18087,7 @@
       "n_trades": 2
     }
   },
-  "_daily_refresh_note": "Punto 2026-12-25 recalculado con precios cierre anterior (baha+Stooq+Yahoo). qty de Pershing 2026-12-25.",
+  "_daily_refresh_note": "Punto 2026-12-26 recalculado con precios cierre anterior (baha+Stooq+Yahoo). qty de Pershing 2026-12-26.",
   "_rebuild_note": "Reconstruccion completa 2026-07-31: reemplaza integramente el pipeline legacy (portfolio_reconstructor.py / sleeve_series desincronizado). Los 12 checkpoints mensuales estan verificados al centavo contra los statements oficiales de Pershing. Flujos calculados como -sum(Net Amount) de las transacciones reales del sleeve en cada periodo (auto-neutraliza fund exchanges internos). Excepcion: 3 transacciones de ene-2026 (venta WELLCRED + compras PIMCO-INC/PIMCO-EM) reclasificadas a feb-2026 tras verificar contra el statement oficial de febrero que asi procesaron realmente (Pershing las emitio como Cancel/Correct). Periodo oct-dic-2025 combinado en un solo calculo por el retiro grande de capital que distorsionaba el corte de fin de mes. | FIX 2026-08-07: se truncaron los puntos 01-ago a 07-ago (calculados con un anchor que iba driftando dia a dia por un bug en refresh_equity_daily.py/refresh_fi_daily.py, ya corregido -- ver _find_last_real_month_end). El proximo refresh diario recalcula bien desde el anchor real de 31-jul.",
   "twr_series_original": [
     {
@@ -22247,6 +22336,14 @@
       "ingresos_netos": 25808.65,
       "twr": 0.02764484608967236,
       "index": 112.9273
+    },
+    {
+      "date": "2026-12-26",
+      "mv_usd": 8698270.271259999,
+      "flow_in": 65717.24,
+      "ingresos_netos": 25808.65,
+      "twr": 0.027645292009540724,
+      "index": 112.9273
     }
   ],
   "acwi_index_series_original": [
@@ -25009,6 +25106,11 @@
     },
     {
       "date": "2026-12-25",
+      "price": 151.95,
+      "index": 120.8568
+    },
+    {
+      "date": "2026-12-26",
       "price": 151.95,
       "index": 120.8568
     }
