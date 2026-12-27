@@ -345,6 +345,16 @@
     .page:last-child { page-break-after: auto; }
     @page { size: A4 portrait; margin: 0; }
   }
+
+  /* ====== CUADRO COMPARATIVO ====== */
+  .page.wide { width: 297mm; min-height: 210mm; }
+  .cmp { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 10.5px; }
+  .cmp th { background: #0d1b2a; color: #fff; text-align: left; padding: 6px 7px; font-size: 9.5px; letter-spacing: .4px; text-transform: uppercase; }
+  .cmp td { padding: 6px 7px; border-bottom: 1px solid #e3e1d8; vertical-align: top; }
+  .cmp td:first-child { font-weight: 700; color: #0d1b2a; }
+  .cmp tr.big td { background: #f6f1e1; }
+  .cmp-notes { font-size: 10.5px; margin: 0 0 8px 16px; line-height: 1.55; }
+  @media print { .page.wide { width: 100%; } .cmp { font-size: 8.5px; } .cmp th { font-size: 7.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
 </head>
 <body>
@@ -353,9 +363,15 @@
   <div class="nav-title">PAMPA CAPITAL · One-Pagers Alternativos BIG</div>
   <div class="nav-tabs">
     <div class="nav-group">
+      <div class="nav-group-label">Resumen</div>
+      <div class="nav-group-inner">
+        <button class="nav-tab active" onclick="showPage('cuadro', this)">Cuadro comparativo</button>
+      </div>
+    </div>
+    <div class="nav-group">
       <div class="nav-group-label">Private Equity</div>
       <div class="nav-group-inner">
-        <button class="nav-tab active" onclick="showPage('capm', this)">CAPM</button>
+        <button class="nav-tab" onclick="showPage('capm', this)">CAPM</button>
         <button class="nav-tab" onclick="showPage('flex', this)">FLEX-I</button>
         <button class="nav-tab" onclick="showPage('bxpe', this)">BXPE</button>
         <button class="nav-tab" onclick="showPage('kpec', this)">K-PEC</button>
@@ -374,9 +390,59 @@
 </nav>
 
 <!-- ============================================================== -->
+<!-- ==================== CUADRO COMPARATIVO ====================== -->
+<!-- ============================================================== -->
+<div id="cuadro" class="page wide active">
+  <div class="pampa-strip">
+    <div class="pampa-logo">PAMPA CAPITAL</div>
+    <div class="pampa-tag">Semilíquidos · Private Equity e Infraestructura · Diciembre 2026</div>
+  </div>
+
+  <div class="sect-title">Private Equity</div>
+  <table class="cmp">
+    <tr><th>Fondo</th><th>Mínimo</th><th>Gestión</th><th>Performance / hurdle</th><th>Salida anticipada</th><th>Por dónde</th><th>Target</th></tr>
+    <tr class="big"><td>FLEX (en BIG)</td><td>USD 25.000</td><td>1,25%</td><td>12,5% sobre 5%</td><td>2% antes de 1 año</td><td>Pershing</td><td>no informa</td></tr>
+    <tr class="big"><td>Carlyle CAPM (en BIG)</td><td>USD 25.000</td><td>1,25%</td><td>10%, sin hurdle en ficha</td><td>2% antes de 12 meses</td><td>BECON</td><td>no informa</td></tr>
+    <tr><td>NB Global PE Access</td><td>USD 10.000</td><td>1,50% a 2,90%</td><td>12,5% sobre 8%</td><td>posible comisión</td><td>Pershing vía BECON</td><td>no informa</td></tr>
+    <tr><td>KKR K-PEC</td><td>USD 100.000</td><td>1,25% + 0,20%</td><td>15% sobre 5%</td><td>5% hasta 2 años</td><td>iCapital</td><td>no informa</td></tr>
+    <tr><td>Blackstone BXPE</td><td>USD 25.000</td><td>1,25% + 0,10%</td><td>12,5% sobre 5%</td><td>5% antes de 24 meses</td><td>Banca privada</td><td>no informa</td></tr>
+    <tr><td>Hamilton Lane GPA</td><td>EUR 25.000</td><td>2,35% (clase A)</td><td>12,5% sobre 8%</td><td>3% antes de 12 meses</td><td>sin confirmar</td><td>no informa</td></tr>
+  </table>
+
+  <div class="sect-title">Infraestructura</div>
+  <table class="cmp">
+    <tr><th>Fondo</th><th>Mínimo</th><th>Gestión</th><th>Performance / hurdle</th><th>Salida anticipada</th><th>Por dónde</th><th>Target</th></tr>
+    <tr class="big"><td>Hamilton Lane Infra (en BIG)</td><td>USD 100.000 (clase A)</td><td>2,25% (clase A)</td><td>no tiene</td><td>3% antes de 1 año</td><td>Pershing</td><td>10% a 12%</td></tr>
+    <tr><td>KKR K-INFRA</td><td>USD 10.000 (fondo EE.UU.)</td><td>1,25%</td><td>12,5% sobre 5%</td><td>5% antes de 2 años</td><td>iCapital</td><td>no informa</td></tr>
+    <tr><td>Ares ACI (nota)</td><td>USD 50.000</td><td>1,25% + 0,50%</td><td>12,5% sobre 5%</td><td>2% antes de 1 año</td><td>ETN de PM Alpha</td><td>10%</td></tr>
+    <tr><td>Blackstone BXINFRA</td><td>USD 10.000</td><td>1,25% + 0,10%</td><td>12,5% sobre 5%</td><td>5% antes de 24 meses</td><td>Banca privada</td><td>no informa</td></tr>
+    <tr><td>Brookfield BII</td><td>EUR 25.000</td><td>1,25%</td><td>12,5% de los ingresos</td><td>2% antes de 1 año</td><td>DAVINCI, Allfunds</td><td>no informa</td></tr>
+  </table>
+
+  <div class="sect-title">Para leer el cuadro</div>
+  <ul class="cmp-notes">
+    <li>Las filas sombreadas son fondos que el BIG ya tiene.</li>
+    <li>Ninguno tiene bloqueo duro según sus fichas: hay una penalidad por salir antes y un tope de rescates, en general 5% por trimestre (3% en Blackstone). La gestora puede prorratear o suspender.</li>
+    <li>Los costos cambian según la clase: el de la tabla no siempre es el que paga el inversor.</li>
+    <li>Target return: "no informa" significa que no figura en los documentos revisados.</li>
+    <li>KKR K-INFRA: el fondo offshore va por iCapital; el mínimo y las clases de ese vehículo están sin confirmar.</li>
+    <li>Sin confirmar: disponibilidad en Pershing de Blackstone y Brookfield, y que Carlyle CAPM no tenga hurdle.</li>
+    <li>Hamilton Lane GPA sale de documentos de un distribuidor, no de la gestora.</li>
+  </ul>
+
+  <div class="pampa-footer">
+    <div class="contacto">
+      <span><b>Lucas Monpelat</b> · Wealth Management Associate</span>
+      <span><b>PAMPA CAPITAL</b> · Multi Family Office</span>
+    </div>
+    <p style="font-size:8px">Material informativo armado el 27-Dic-2026 a partir de documentos de las gestoras y distribuidores. No constituye recomendación de inversión. Las inversiones en activos alternativos involucran riesgo de pérdida de capital y liquidez limitada. Los términos deben confirmarse contra el prospecto de cada fondo antes de invertir.</p>
+  </div>
+</div>
+
+<!-- ============================================================== -->
 <!-- ====================== ONE-PAGER 1: CAPM ===================== -->
 <!-- ============================================================== -->
-<div id="capm" class="page active">
+<div id="capm" class="page">
 
   <div class="pampa-strip">
     <span class="pampa-logo">PAMPA CAPITAL</span>
