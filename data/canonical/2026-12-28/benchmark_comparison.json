@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-28",
-  "generated_at": "2026-12-28T13:13:41Z",
+  "generated_at": "2026-12-28T16:57:41Z",
   "note": "Comparaciones portfolio vs benchmark con fechas alineadas y rebased 100 en fecha comun. Fixes bug del dashboard viejo (arrays x separados sin intersect ni rebase).",
   "comparisons": {
     "total_vs_6040": {
@@ -10,8 +10,8 @@
       "portfolio_source": "data/lynk_nav_series.json",
       "benchmark_source": "data/bmk_6040.json",
       "inception": "2025-06-30",
-      "as_of": "2026-12-23",
-      "n_observations": 372,
+      "as_of": "2026-12-24",
+      "n_observations": 373,
       "correcciones_nav": [
         {
           "fecha": "2026-05-07",
@@ -2252,70 +2252,76 @@
           "portfolio": 104.284,
           "benchmark": 113.1849,
           "alpha_bp": -890.09
+        },
+        {
+          "date": "2026-12-24",
+          "portfolio": 104.6019,
+          "benchmark": 113.6275,
+          "alpha_bp": -902.55
         }
       ],
       "returns": {
         "1M": {
-          "portfolio_pct": 0.99,
-          "benchmark_pct": 1.07,
-          "alpha_bp": -8.4,
-          "ref_date": "2026-11-23",
-          "hasta": "2026-12-23",
-          "bench_hasta": "2026-12-23"
+          "portfolio_pct": 1.27,
+          "benchmark_pct": 1.77,
+          "alpha_bp": -50.2,
+          "ref_date": "2026-11-24",
+          "hasta": "2026-12-24",
+          "bench_hasta": "2026-12-24"
         },
         "3M": {
-          "portfolio_pct": -2.85,
-          "benchmark_pct": -2.63,
-          "alpha_bp": -22.3,
-          "ref_date": "2026-09-23",
-          "hasta": "2026-12-23",
-          "bench_hasta": "2026-12-23"
+          "portfolio_pct": -2.12,
+          "benchmark_pct": -1.94,
+          "alpha_bp": -18.3,
+          "ref_date": "2026-09-24",
+          "hasta": "2026-12-24",
+          "bench_hasta": "2026-12-24"
         },
         "6M": {
-          "portfolio_pct": 0.11,
-          "benchmark_pct": -1.48,
-          "alpha_bp": 159.3,
-          "ref_date": "2026-06-24",
-          "hasta": "2026-12-23",
-          "bench_hasta": "2026-12-23"
+          "portfolio_pct": 0.2,
+          "benchmark_pct": -1.32,
+          "alpha_bp": 152.2,
+          "ref_date": "2026-06-25",
+          "hasta": "2026-12-24",
+          "bench_hasta": "2026-12-24"
         },
         "YTD": {
-          "portfolio_pct": 0.48,
-          "benchmark_pct": 4.86,
-          "alpha_bp": -437.3,
+          "portfolio_pct": 0.79,
+          "benchmark_pct": 5.27,
+          "alpha_bp": -447.6,
           "ref_date": "2025-12-31",
-          "hasta": "2026-12-23",
-          "bench_hasta": "2026-12-23"
+          "hasta": "2026-12-24",
+          "bench_hasta": "2026-12-24"
         },
         "LTM": {
-          "portfolio_pct": 0.46,
-          "benchmark_pct": 4.52,
-          "alpha_bp": -405.6,
-          "ref_date": "2025-12-23",
-          "hasta": "2026-12-23",
-          "bench_hasta": "2026-12-23"
+          "portfolio_pct": 0.72,
+          "benchmark_pct": 4.62,
+          "alpha_bp": -389.9,
+          "ref_date": "2025-12-24",
+          "hasta": "2026-12-24",
+          "bench_hasta": "2026-12-24"
         },
         "SI": {
-          "portfolio_pct": 4.28,
-          "benchmark_pct": 13.18,
-          "alpha_bp": -890.1,
+          "portfolio_pct": 4.6,
+          "benchmark_pct": 13.63,
+          "alpha_bp": -902.6,
           "ref_date": "2025-06-30",
-          "hasta": "2026-12-23",
-          "bench_hasta": "2026-12-23"
+          "hasta": "2026-12-24",
+          "bench_hasta": "2026-12-24"
         }
       },
       "stats": {
-        "n_days": 371,
-        "tracking_error_pct_ann": 6.88,
-        "info_ratio": -0.859,
-        "sharpe_portfolio": 0.643,
-        "sharpe_benchmark": 0.938,
+        "n_days": 372,
+        "tracking_error_pct_ann": 6.87,
+        "info_ratio": -0.866,
+        "sharpe_portfolio": 0.686,
+        "sharpe_benchmark": 0.964,
         "beta": 0.354,
         "correlation": 0.727,
         "volatility_portfolio_pct_ann": 4.6,
-        "volatility_benchmark_pct_ann": 9.45,
+        "volatility_benchmark_pct_ann": 9.44,
         "desde": "2025-06-30",
-        "hasta": "2026-12-23",
+        "hasta": "2026-12-24",
         "historia_completa": true
       }
     },
@@ -2325,8 +2331,8 @@
       "portfolio_source": "data/lynk_nav_series.json",
       "benchmark_source": "data/bmk_4060.json",
       "inception": "2025-06-30",
-      "as_of": "2026-12-23",
-      "n_observations": 372,
+      "as_of": "2026-12-24",
+      "n_observations": 373,
       "correcciones_nav": [
         {
           "fecha": "2026-05-07",
@@ -4567,70 +4573,76 @@
           "portfolio": 104.284,
           "benchmark": 109.6533,
           "alpha_bp": -536.93
+        },
+        {
+          "date": "2026-12-24",
+          "portfolio": 104.6019,
+          "benchmark": 109.9746,
+          "alpha_bp": -537.27
         }
       ],
       "returns": {
         "1M": {
-          "portfolio_pct": 0.99,
-          "benchmark_pct": 0.82,
-          "alpha_bp": 16.6,
-          "ref_date": "2026-11-23",
-          "hasta": "2026-12-23",
-          "bench_hasta": "2026-12-23"
+          "portfolio_pct": 1.27,
+          "benchmark_pct": 1.2,
+          "alpha_bp": 6.9,
+          "ref_date": "2026-11-24",
+          "hasta": "2026-12-24",
+          "bench_hasta": "2026-12-24"
         },
         "3M": {
-          "portfolio_pct": -2.85,
-          "benchmark_pct": -1.38,
-          "alpha_bp": -147.4,
-          "ref_date": "2026-09-23",
-          "hasta": "2026-12-23",
-          "bench_hasta": "2026-12-23"
+          "portfolio_pct": -2.12,
+          "benchmark_pct": -0.73,
+          "alpha_bp": -139.4,
+          "ref_date": "2026-09-24",
+          "hasta": "2026-12-24",
+          "bench_hasta": "2026-12-24"
         },
         "6M": {
-          "portfolio_pct": 0.11,
-          "benchmark_pct": -1.33,
-          "alpha_bp": 144.3,
-          "ref_date": "2026-06-24",
-          "hasta": "2026-12-23",
-          "bench_hasta": "2026-12-23"
+          "portfolio_pct": 0.2,
+          "benchmark_pct": -1.26,
+          "alpha_bp": 145.8,
+          "ref_date": "2026-06-25",
+          "hasta": "2026-12-24",
+          "bench_hasta": "2026-12-24"
         },
         "YTD": {
-          "portfolio_pct": 0.48,
-          "benchmark_pct": 3.17,
-          "alpha_bp": -268.4,
+          "portfolio_pct": 0.79,
+          "benchmark_pct": 3.47,
+          "alpha_bp": -268.0,
           "ref_date": "2025-12-31",
-          "hasta": "2026-12-23",
-          "bench_hasta": "2026-12-23"
+          "hasta": "2026-12-24",
+          "bench_hasta": "2026-12-24"
         },
         "LTM": {
-          "portfolio_pct": 0.46,
-          "benchmark_pct": 3.0,
-          "alpha_bp": -253.3,
-          "ref_date": "2025-12-23",
-          "hasta": "2026-12-23",
-          "bench_hasta": "2026-12-23"
+          "portfolio_pct": 0.72,
+          "benchmark_pct": 2.98,
+          "alpha_bp": -225.1,
+          "ref_date": "2025-12-24",
+          "hasta": "2026-12-24",
+          "bench_hasta": "2026-12-24"
         },
         "SI": {
-          "portfolio_pct": 4.28,
-          "benchmark_pct": 9.65,
-          "alpha_bp": -536.9,
+          "portfolio_pct": 4.6,
+          "benchmark_pct": 9.97,
+          "alpha_bp": -537.3,
           "ref_date": "2025-06-30",
-          "hasta": "2026-12-23",
-          "bench_hasta": "2026-12-23"
+          "hasta": "2026-12-24",
+          "bench_hasta": "2026-12-24"
         }
       },
       "stats": {
-        "n_days": 371,
-        "tracking_error_pct_ann": 5.11,
-        "info_ratio": -0.696,
-        "sharpe_portfolio": 0.643,
-        "sharpe_benchmark": 0.915,
-        "beta": 0.451,
+        "n_days": 372,
+        "tracking_error_pct_ann": 5.1,
+        "info_ratio": -0.694,
+        "sharpe_portfolio": 0.686,
+        "sharpe_benchmark": 0.942,
+        "beta": 0.452,
         "correlation": 0.698,
         "volatility_portfolio_pct_ann": 4.6,
-        "volatility_benchmark_pct_ann": 7.12,
+        "volatility_benchmark_pct_ann": 7.11,
         "desde": "2025-06-30",
-        "hasta": "2026-12-23",
+        "hasta": "2026-12-24",
         "historia_completa": true
       }
     },
