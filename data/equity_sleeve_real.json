@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2026-12-28T13:13:37.385405",
+  "refreshedAt": "2026-12-28T22:56:00.855641",
   "source": "Reconstruido desde 12 statements oficiales de Pershing (jul-2025 a jun-2026) + transacciones reales NetX360/Pershing (Modified Dietz mensual). Jul-2026 en adelante: pipeline V2 diario.",
   "sleeve": "Equity",
   "benchmark": "ACWI",
@@ -10874,7 +10874,7 @@
     },
     {
       "date": "2026-12-28",
-      "mv_usd": 8698270.271259999,
+      "mv_usd": 8684874.331260001,
       "holdings": [
         {
           "ticker": "THOR",
@@ -10886,15 +10886,15 @@
         {
           "ticker": "ILF",
           "qty": 6667.0,
-          "price": 29.87,
-          "mv": 199143.29,
+          "price": 29.8,
+          "mv": 198676.6,
           "source": "daily_close"
         },
         {
           "ticker": "EWJ",
           "qty": 3724.0,
-          "price": 89.87,
-          "mv": 334675.88,
+          "price": 89.5,
+          "mv": 333298.0,
           "source": "daily_close"
         },
         {
@@ -10907,8 +10907,8 @@
         {
           "ticker": "DYNF",
           "qty": 22615.0,
-          "price": 65.67,
-          "mv": 1485127.05,
+          "price": 65.57,
+          "mv": 1482865.5499999998,
           "source": "daily_close"
         },
         {
@@ -10921,15 +10921,15 @@
         {
           "ticker": "MAGS",
           "qty": 6566.0,
-          "price": 68.0,
-          "mv": 446488.0,
+          "price": 67.4,
+          "mv": 442548.4,
           "source": "daily_close"
         },
         {
           "ticker": "ARGT",
           "qty": 4677.0,
-          "price": 73.89,
-          "mv": 345583.53,
+          "price": 73.23,
+          "mv": 342496.71,
           "source": "daily_close"
         },
         {
@@ -10942,8 +10942,8 @@
         {
           "ticker": "EMXC",
           "qty": 6467.0,
-          "price": 83.09,
-          "mv": 537343.03,
+          "price": 82.74,
+          "mv": 535079.58,
           "source": "daily_close"
         }
       ]
@@ -15216,11 +15216,11 @@
     },
     {
       "date": "2026-12-28",
-      "mv_usd": 8698270.271259999,
+      "mv_usd": 8684874.331260001,
       "flow_in": 65717.24,
       "ingresos_netos": 25808.65,
-      "twr": 0.027646088330801604,
-      "index": 112.9274
+      "twr": 0.026064018722781638,
+      "index": 112.7536
     }
   ],
   "acwi_index_series": [
@@ -22450,12 +22450,21 @@
       "index": 112.9273
     },
     {
-      "date": "2026-12-28",
-      "mv_usd": 8698270.271259999,
+      "date": "2026-12-27",
+      "index": 112.9274,
+      "interpolated": true,
+      "mv_usd": 8698270.2713,
       "flow_in": 65717.24,
       "ingresos_netos": 25808.65,
-      "twr": 0.027646088330801604,
-      "index": 112.9274
+      "twr": 0.0276
+    },
+    {
+      "date": "2026-12-28",
+      "mv_usd": 8684874.331260001,
+      "flow_in": 65717.24,
+      "ingresos_netos": 25808.65,
+      "twr": 0.026064018722781638,
+      "index": 112.7536
     }
   ],
   "acwi_index_series_original": [
@@ -25225,6 +25234,12 @@
       "date": "2026-12-26",
       "price": 151.95,
       "index": 120.8568
+    },
+    {
+      "date": "2026-12-27",
+      "index": 120.8568,
+      "interpolated": true,
+      "price": 151.95
     },
     {
       "date": "2026-12-28",
