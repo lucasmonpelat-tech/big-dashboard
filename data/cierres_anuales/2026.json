@@ -2,9 +2,9 @@
   "anio": 2026,
   "estado": "provisorio",
   "anio_completo": false,
-  "generado": "2026-12-28T22:56:06+00:00",
+  "generado": "2026-12-29T13:13:37+00:00",
   "congelado_el": null,
-  "foto_pershing": "2026-12-28",
+  "foto_pershing": "2026-12-29",
   "criterios": {
     "retorno": "TWR del sleeve (Modified Dietz mensual encadenado), con dividendos de ETFs netos de la retencion del 15%.",
     "benchmark": "ETF en retorno total (con dividendos). Equity y Alternativos vs ACWI; Renta Fija vs AGG (IUAG).",
@@ -18,40 +18,40 @@
       "valor": 103.781
     },
     "nav_cierre": {
-      "fecha": "2026-12-24",
-      "valor": 104.6019404635379
+      "fecha": "2026-12-28",
+      "valor": 104.50213473822004
     },
-    "retorno_pct": 0.79,
+    "retorno_pct": 0.69,
     "fuente": "NAV oficial de Lynk",
     "benchmarks": {
       "60/40 (AOR)": {
-        "retorno_pct": 5.27,
-        "hasta": "2026-12-24",
-        "alpha_bp": -447.7
+        "retorno_pct": 5.09,
+        "hasta": "2026-12-28",
+        "alpha_bp": -440.4
       },
       "40/60 (AOM)": {
-        "retorno_pct": 3.47,
-        "hasta": "2026-12-24",
-        "alpha_bp": -268.1
+        "retorno_pct": 3.32,
+        "hasta": "2026-12-28",
+        "alpha_bp": -263.0
       }
     }
   },
   "sleeves": {
     "equity": {
       "sleeve": "Equity",
-      "retorno_pct": 5.07,
+      "retorno_pct": 5.24,
       "benchmark": "ACWI",
-      "benchmark_pct": 8.83,
-      "alpha_bp": -375.6,
+      "benchmark_pct": 8.35,
+      "alpha_bp": -311.4,
       "inicio": {
         "fecha": "2025-12-31",
         "valor_usd": 6428926.83,
         "indice": 107.3078
       },
       "cierre": {
-        "fecha": "2026-12-28",
-        "valor_usd": 8684874.33,
-        "indice": 112.7536
+        "fecha": "2026-12-29",
+        "valor_usd": 8698226.06,
+        "indice": 112.9269
       },
       "flujo_neto_usd": 1891548.08,
       "flujo_por_mes_usd": {
@@ -69,7 +69,7 @@
         "2026-12": 65717.24
       },
       "dividendos_netos_usd": 25808.65,
-      "resultado_usd": 390208.07,
+      "resultado_usd": 403559.8,
       "resultado_nota": null,
       "retorno_en_revision": null,
       "desde_inicio_del_fondo": false,
@@ -89,12 +89,12 @@
         {
           "ticker": "NBGMT",
           "nombre": "NEUBERGER GLOBAL EQUITY MEGATRENDS FUND CLASS I (ACC)(USD)",
-          "valor_usd": 1536029.41,
+          "valor_usd": 1549381.14,
           "costo_usd": 1302618.18,
-          "retorno_desde_compra_pct": 17.92,
-          "ytd_pct": 14.4,
+          "retorno_desde_compra_pct": 18.94,
+          "ytd_pct": 15.39,
           "ytd_metodo": "precio vs anchor 31-Dic",
-          "ytd_al": "2026-12-22",
+          "ytd_al": "2026-12-24",
           "dividendos_netos_usd": null,
           "primera_compra": "2025-07-07"
         },
@@ -197,7 +197,7 @@
       ],
       "control_valor_vs_fondos": {
         "contra": "suma de fondos en la foto de Pershing",
-        "suma_fondos_usd": 8684874.34,
+        "suma_fondos_usd": 8698226.07,
         "diferencia_usd": -0.01,
         "ok": true
       }
@@ -207,16 +207,16 @@
       "retorno_pct": 0.99,
       "benchmark": "AGG (IUAG)",
       "benchmark_pct": -1.1,
-      "alpha_bp": 208.7,
+      "alpha_bp": 209.0,
       "inicio": {
         "fecha": "2025-12-31",
         "valor_usd": 8780128.06,
         "indice": 104.1878
       },
       "cierre": {
-        "fecha": "2026-12-28",
-        "valor_usd": 11283425.57,
-        "indice": 105.2187
+        "fecha": "2026-12-29",
+        "valor_usd": 11283812.25,
+        "indice": 105.2223
       },
       "flujo_neto_usd": 2410258.95,
       "flujo_por_mes_usd": {
@@ -234,7 +234,7 @@
         "2026-12": 0.0
       },
       "dividendos_netos_usd": 0.0,
-      "resultado_usd": 93038.56,
+      "resultado_usd": 93425.24,
       "resultado_nota": null,
       "retorno_en_revision": null,
       "desde_inicio_del_fondo": false,
@@ -302,10 +302,10 @@
         {
           "ticker": "MSEMD",
           "nombre": "MORGAN STANLEY INVST EMERGING MARKETS DEBT OPPORTUNITIES FUN",
-          "valor_usd": 569199.73,
+          "valor_usd": 569586.42,
           "costo_usd": 575030.0,
-          "retorno_desde_compra_pct": -1.01,
-          "ytd_pct": -1.01,
+          "retorno_desde_compra_pct": -0.95,
+          "ytd_pct": -0.95,
           "ytd_metodo": "Pershing UGL (MV vs costo, NO es YTD de calendario)",
           "ytd_al": null,
           "dividendos_netos_usd": null,
@@ -350,8 +350,8 @@
       ],
       "control_valor_vs_fondos": {
         "contra": "suma de fondos en la foto de Pershing",
-        "suma_fondos_usd": 11283425.78,
-        "diferencia_usd": -0.21,
+        "suma_fondos_usd": 11283812.47,
+        "diferencia_usd": -0.22,
         "ok": true
       }
     },
@@ -360,7 +360,7 @@
       "criterio_privados": "statement del gestor en inicio y cierre",
       "conciliacion_con_lynk": {
         "retorno_criterio_lynk_pct": 2.05,
-        "resultado_criterio_lynk_usd": 127295.24,
+        "resultado_criterio_lynk_usd": 126942.74,
         "ajuste_inicio_usd": 154445.05,
         "detalle": {
           "CALP": {
@@ -383,17 +383,17 @@
       },
       "retorno_pct": -0.18,
       "benchmark": "ACWI",
-      "benchmark_pct": 8.83,
-      "alpha_bp": -900.9,
+      "benchmark_pct": 8.35,
+      "alpha_bp": -853.3,
       "inicio": {
         "fecha": "2025-12-31",
         "valor_usd": 7066628.08,
         "indice": 104.581
       },
       "cierre": {
-        "fecha": "2026-12-28",
-        "valor_usd": 8462838.54,
-        "indice": 106.7267
+        "fecha": "2026-12-29",
+        "valor_usd": 8462486.04,
+        "indice": 106.7223
       },
       "flujo_neto_usd": 1423360.27,
       "flujo_por_mes_usd": {
@@ -411,7 +411,7 @@
         "2026-12": 104855.08
       },
       "dividendos_netos_usd": 0.0,
-      "resultado_usd": -27149.81,
+      "resultado_usd": -27502.31,
       "resultado_nota": null,
       "retorno_en_revision": null,
       "desde_inicio_del_fondo": false,
@@ -515,10 +515,10 @@
         {
           "ticker": "NBCOM",
           "nombre": "NEUBERGER COMMODITIES FUND CLASS I (ACC)(USD)",
-          "valor_usd": 92649.96,
+          "valor_usd": 92297.46,
           "costo_usd": 95030.0,
-          "retorno_desde_compra_pct": -2.5,
-          "ytd_pct": -2.5,
+          "retorno_desde_compra_pct": -2.88,
+          "ytd_pct": -2.88,
           "ytd_metodo": "Pershing UGL (MV vs costo, NO es YTD de calendario)",
           "ytd_al": null,
           "dividendos_netos_usd": null,
@@ -551,21 +551,21 @@
       ],
       "control_valor_vs_fondos": {
         "contra": "suma de fondos en la foto de Pershing",
-        "suma_fondos_usd": 8462838.54,
+        "suma_fondos_usd": 8462486.04,
         "diferencia_usd": -0.0,
         "ok": true
       }
     }
   },
   "atribucion": {
-    "ytd_lynk_pct": 0.8,
-    "calculo_propio_neto_pct": 0.765,
-    "residuo_pp": -0.035,
+    "ytd_lynk_pct": 0.7,
+    "calculo_propio_neto_pct": 0.81,
+    "residuo_pp": 0.11,
     "aportes_pp": {
-      "Equity": 1.548,
-      "Fixed Income": 0.392,
-      "Alternatives": 0.61,
-      "Mgmt Fee": -1.785
+      "Equity": 1.599,
+      "Fixed Income": 0.393,
+      "Alternatives": 0.608,
+      "Mgmt Fee": -1.79
     }
   },
   "pendientes_para_definitivo": [
