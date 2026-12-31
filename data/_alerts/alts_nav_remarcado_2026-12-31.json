@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-31",
+  "tipo": "alts_nav_remarcado",
+  "repetida": false,
+  "issues": [
+    "BPCC: precio 133.18 -> 133.79 (+0.46%). MV $618,233.55 -> $621,065.22. Detectado el 2026-12-31.",
+    "FLEX: precio 32.74 -> 33.71 (+2.96%). MV $671,395.25 -> $691,286.92. Detectado el 2026-12-31."
+  ],
+  "accion": "Pershing re-marco el NAV de un alternativo iliquido. Revisar que el movimiento sea razonable y, si corresponde, avisarle al equipo.",
+  "detalle": [
+    {
+      "ticker": "BPCC",
+      "senal": "precio",
+      "antes": 133.18,
+      "ahora": 133.79,
+      "var_pct": 0.46,
+      "price_date_antes": "2026-12-29",
+      "price_date_ahora": "2026-12-30",
+      "mv_antes": 618233.55,
+      "mv_ahora": 621065.22,
+      "detectado_en": "2026-12-31",
+      "contra": "2026-12-30"
+    },
+    {
+      "ticker": "FLEX",
+      "senal": "precio",
+      "antes": 32.74,
+      "ahora": 33.71,
+      "var_pct": 2.96,
+      "price_date_antes": "2026-10-31",
+      "price_date_ahora": "2026-11-30",
+      "mv_antes": 671395.25,
+      "mv_ahora": 691286.92,
+      "detectado_en": "2026-12-31",
+      "contra": "2026-12-30"
+    }
+  ]
+}
