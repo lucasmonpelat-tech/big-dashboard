@@ -1,0 +1,23 @@
+{
+  "date": "2027-01-01",
+  "source": "sync_ucits_nav_from_pershing.py",
+  "error": "El precio de Pershing (NetX360) para estos UCITS tiene mas de 5 dias habiles: THOR, MANIG, MANEM. Probable falla del download diario de NetX360 (positions.xlsx) varios dias seguidos.",
+  "accion": "Revisar netx360_download_*.json en data/_alerts/ de los ultimos dias y/o correr dashboard_v2/ingest/netx360_auto.py manualmente.",
+  "detail": {
+    "THOR": {
+      "isin": "IE00B6YCBF59",
+      "price_date": "2026-12-24",
+      "bdays_old": 6
+    },
+    "MANIG": {
+      "isin": "IE000OE87WX6",
+      "price_date": "2026-12-24",
+      "bdays_old": 6
+    },
+    "MANEM": {
+      "isin": "IE00089T5MA6",
+      "price_date": "2026-12-24",
+      "bdays_old": 6
+    }
+  }
+}
