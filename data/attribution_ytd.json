@@ -1,9 +1,9 @@
 {
   "_description": "Atribucion YTD del fondo BIG: peso x retorno por sleeve. Compara contra Lynk oficial. Residuo = inputs imperfectos (otros fees Lynk, alts data lag, cash approx).",
-  "refreshedAt": "2027-01-01T22:14:55.217181",
-  "as_of_date": "2027-01-01",
+  "refreshedAt": "2027-01-02T13:19:28.840279",
+  "as_of_date": "2027-01-02",
   "ytd_anchor": "2026-12-31",
-  "days_ytd": 1,
+  "days_ytd": 2,
   "sleeves": [
     {
       "name": "Equity",
@@ -35,12 +35,12 @@
     }
   ],
   "gross_reconstructed_pct": 0.0,
-  "mgmt_fee_pp": -0.005,
+  "mgmt_fee_pp": -0.01,
   "mgmt_fee_rate_annual_pct": 1.8,
-  "net_reconstructed_pct": -0.005,
+  "net_reconstructed_pct": -0.01,
   "lynk_ytd_pct": 0.37,
-  "lynk_refreshed_at": "2027-01-01T22:06:54.815203",
-  "residual_pp": -0.375,
+  "lynk_refreshed_at": "2027-01-02T13:11:32.944645",
+  "residual_pp": -0.38,
   "alts_detail": [
     {
       "ticker": "CALP",
@@ -202,14 +202,14 @@
       },
       {
         "name": "Mgmt Fee",
-        "big_contrib_pp": -0.005,
+        "big_contrib_pp": -0.01,
         "bench_contrib_pp": 0,
-        "alpha_pp": -0.005,
+        "alpha_pp": -0.01,
         "comment": "Lynk mgmt fee 1.8%/yr (bench AOM fee 0.15% no incluido)"
       },
       {
         "name": "Nuestro Cálculo (NET)",
-        "big_contrib_pp": -0.005,
+        "big_contrib_pp": -0.01,
         "bench_contrib_pp": null,
         "alpha_pp": null,
         "is_subtotal": true,
@@ -217,10 +217,10 @@
       },
       {
         "name": "Residual",
-        "big_contrib_pp": -0.375,
+        "big_contrib_pp": -0.38,
         "bench_contrib_pp": null,
-        "alpha_pp": -1.842,
-        "comment": "Nuestro calculo (-0.00%) - Lynk oficial (+0.37%), mas la diferencia entre el bench por pesos del mandato (-0.15%) y el AOM 40/60 (+2.07%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
+        "alpha_pp": -1.837,
+        "comment": "Nuestro calculo (-0.01%) - Lynk oficial (+0.37%), mas la diferencia entre el bench por pesos del mandato (-0.15%) y el AOM 40/60 (+2.07%). Explicado por: timing corte NAV, aprox yield cash, alts statement lag."
       }
     ]
   }

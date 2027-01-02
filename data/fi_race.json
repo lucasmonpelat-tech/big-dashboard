@@ -1,5 +1,5 @@
 {
-  "refreshedAt": "2027-01-01T22:14:52.964435",
+  "refreshedAt": "2027-01-02T13:19:27.199003",
   "inception": "2025-06-30",
   "benchmark": "Bloomberg US Aggregate (via AGG ETF)",
   "ust_reference": {
@@ -390,7 +390,7 @@
       "anchor_date": "2026-11-24"
     }
   },
-  "_daily_race_note": "Pesos y MV releidos de canonical/2026-12-31/holdings_returns.json; metricas (ytw/duration/maturity/rating) de data/funds/<TICKER>.json. Retornos por fondo recalculados 2027-01-01 con NAV vivo T-1 (baha). YTD exacto (ancla NAV 31-dic): ['PIMCO-LD', 'PIMCO-INC', 'MANIG', 'SGCB', 'MANEM', 'LU2049315265']. YTD calibrado desde mensual 2026-04: ['TGF', 'GAMCB']. Sin NAV vivo (carry/scrape): ['MSEMD', 'NBCLO', 'L6487Q587'].",
+  "_daily_race_note": "Pesos y MV releidos de canonical/2026-12-31/holdings_returns.json; metricas (ytw/duration/maturity/rating) de data/funds/<TICKER>.json. Retornos por fondo recalculados 2027-01-02 con NAV vivo T-1 (baha). YTD exacto (ancla NAV 31-dic): ['PIMCO-LD', 'PIMCO-INC', 'MANIG', 'SGCB', 'MANEM', 'LU2049315265']. YTD calibrado desde mensual 2026-04: ['TGF', 'GAMCB']. Sin NAV vivo (carry/scrape): ['MSEMD', 'NBCLO', 'L6487Q587'].",
   "_weights_source": "canonical/2026-12-31/holdings_returns.json",
   "_metrics_source": "data/funds/<TICKER>.json (fi_metrics)",
   "_nota_gamcb": "2026-10-20: GAMCB agregado a mano (el rebuild completo fi_race.py ya no corre). YTW/duration del mail del gestor.",
